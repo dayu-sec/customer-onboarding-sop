@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金刚云 · 客户接入工作指导</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #fff; --surface-2: #f8fafc; --text: #172033; --muted: #667085;
+      --line: #e4e9f2; --primary: #2457e6; --primary-soft: #eef3ff; --success: #12805c;
+      --success-soft: #e9f8f1; --warning: #b25e09; --warning-soft: #fff6e8; --danger: #c2384b;
+      --danger-soft: #fff0f2; --info: #0e7490; --info-soft: #e9f7fb; --radius: 16px;
+      --shadow: 0 10px 30px rgba(23,32,51,.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .app { display: grid; grid-template-columns: 260px minmax(0,1fr); min-height: 100%; }
+    .sidebar { position: sticky; top: 0; align-self: start; height: 100%; padding: 24px 18px; background: #101a33; color: #dbe4f7; overflow-y: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 22px; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .brand-mark { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg,#5b8cff,#2b54d8); color: #fff; font-weight: 800; font-size: 18px; }
+    .brand-title { color: #fff; font-weight: 750; }
+    .brand-sub { color: #93a4c9; font-size: 12px; margin-top: 2px; }
+    .nav { display: grid; gap: 5px; margin-top: 18px; }
+    .nav a { padding: 10px 12px; border-radius: 10px; color: #b9c6e2; font-size: 14px; }
+    .nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .nav .group { margin: 14px 12px 4px; color: #7285ad; font-size: 11px; letter-spacing: .12em; }
+    .sidebar-note { margin-top: 24px; padding: 14px; border-radius: 13px; background: rgba(255,255,255,.06); color: #aebddd; font-size: 12px; }
+    .main { min-width: 0; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: rgba(244,247,251,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar .crumb { color: var(--muted); font-size: 13px; }
+    .btn { border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 10px; padding: 8px 13px; font-size: 13px; cursor: pointer; }
+    .btn:hover { border-color: #b9c8ef; }
+    .content { max-width: 1320px; margin: 0 auto; padding: 28px; display: grid; gap: 24px; }
+    .hero { padding: 32px; border-radius: 22px; color: #fff; background: linear-gradient(125deg,#14264e,#1e3f86 58%,#2f63da); box-shadow: 0 18px 45px rgba(24,51,112,.18); }
+    .hero .eyebrow { color: #b9ceff; font-size: 12px; font-weight: 700; letter-spacing: .15em; }
+    .hero h1 { margin: 10px 0 8px; font-size: clamp(26px,3vw,38px); line-height: 1.25; }
+    .hero p { margin: 0; max-width: 850px; color: #d7e3ff; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .hero-meta span { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.11); font-size: 12px; }
+    .section { scroll-margin-top: 80px; }
+    .section-head { margin-bottom: 14px; }
+    .section-head h2 { margin: 0; font-size: 22px; }
+    .section-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-pad { padding: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 12px; }
+    .principle { padding: 18px; }
+    .principle .no { color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .principle h3 { margin: 7px 0 6px; font-size: 16px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 13px; }
+    .stage-card { padding: 18px 16px; min-height: 170px; }
+    .stage-card .num { color: var(--primary); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .stage-card h3 { margin: 8px 0 6px; font-size: 19px; }
+    .stage-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .stage-card .owner { margin-top: 14px; color: var(--info); font-size: 12px; }
+    .stage-detail { margin-top: 14px; padding: 22px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .stage-detail h3 { margin: 0 0 8px; font-size: 17px; }
+    .stage-detail ul { margin: 0; padding-left: 19px; color: var(--muted); }
+    .stage-detail li + li { margin-top: 6px; }
+    .exit { padding: 15px; border-radius: 12px; background: var(--success-soft); color: #0d6b4c; font-size: 13px; }
+    .role-card { padding: 18px; }
+    .role-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .role-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #edf0f5; }
+    th { background: #fafbfd; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .pill { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+    .pill.green { color: var(--success); background: var(--success-soft); }
+    .pill.orange { color: var(--warning); background: var(--warning-soft); }
+    .pill.blue { color: var(--primary); background: var(--primary-soft); }
+    .pill.red { color: var(--danger); background: var(--danger-soft); }
+    .pill.gray { color: var(--muted); background: #eef1f6; }
+    .callout { padding: 16px 18px; border-radius: 14px; font-size: 13px; }
+    .callout.warning { background: var(--warning-soft); border: 1px solid #f2d7a7; color: #7c470d; }
+    .callout.info { background: var(--info-soft); border: 1px solid #cfeaf2; color: #0b5d73; }
+    .callout.danger { background: var(--danger-soft); border: 1px solid #f3c5cc; color: #9f2638; }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .decision { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .decision-card { padding: 20px; }
+    .decision-card.recommended { border-color: #9db8ff; background: linear-gradient(180deg,#f7f9ff,#fff); }
+    .decision-card h3 { margin: 10px 0 8px; font-size: 18px; }
+    .decision-card p { color: var(--muted); font-size: 13px; }
+    .decision-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13px; }
+    .flow b { color: var(--primary); }
+    .flow span { color: #98a2b3; }
+    .check-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 22px; }
+    .check-list div { position: relative; padding: 9px 0 9px 24px; border-bottom: 1px solid #f0f3f8; font-size: 13px; }
+    .check-list div:before { content: "✓"; position: absolute; left: 0; top: 9px; color: var(--success); font-weight: 800; }
+    .footer { padding: 8px 28px 30px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(3,minmax(0,1fr)); } .grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; padding: 12px 14px; }
+      .brand { padding-bottom: 12px; }
+      .nav { display: flex; flex-wrap: wrap; margin-top: 10px; }
+      .nav .group, .sidebar-note { display: none; }
+      .topbar { padding: 12px 16px; }
+      .content { padding: 18px 16px; }
+      .grid-2, .grid-3, .decision, .stage-detail, .check-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) { .grid-5 { grid-template-columns: 1fr; } .hero { padding: 24px 20px; } }
+    @media print {
+      .sidebar, .topbar { display: none !important; }
+      .app { display: block; }
+      body { background: #fff; }
+      .content { max-width: none; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .hero { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">金</div>
+      <div><div class="brand-title">金刚云 · 工作指导</div><div class="brand-sub">Customer Onboarding Guide v1.0</div></div>
+    </div>
+    <nav class="nav">
+      <div class="group">总览</div>
+      <a href="#principles">核心原则</a>
+      <a href="#roles">角色与分工</a>
+      <div class="group">执行流程</div>
+      <a href="#stages">五阶段服务 SOP</a>
+      <a href="#deploy">部署执行细则</a>
+      <a href="#compatibility">兼容与容量评估</a>
+      <a href="#gateway">网关部署决策</a>
+      <div class="group">保障与运营</div>
+      <a href="#trust">数据安全与信任</a>
+      <a href="#trial">体验版策略</a>
+      <a href="#operations">组织与行动项</a>
+      <a href="#pending">待确认事项</a>
+    </nav>
+    <div class="sidebar-note">本页用于指导内部服务、实施、研发与运营团队协同工作。涉及客户敏感信息、凭据和真实资产数据时，必须存放于受控系统，不得写入本文或公开文档。</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">金刚云 / 客户接入 / 工作指导</div>
+      <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <div class="eyebrow">JINGANG CLOUD · CUSTOMER ONBOARDING GUIDE</div>
+        <h1>客户接入与网关部署工作指导</h1>
+        <p>用于统一服务、实施、研发、产品和运营团队对客户接入工作的理解与执行口径。以“部署 → 诊断 → 改进 → 持续运营 → 结束”为主线，明确每一阶段的目标、动作、责任角色和出口标准。</p>
+        <div class="hero-meta"><span>版本 v1.0</span><span>依据 12-21 研讨会结论整理</span><span>内部工作指导</span></div>
+      </section>
+
+      <section class="section" id="principles">
+        <div class="section-head"><h2>一、核心原则与交付红线</h2><p>所有接入动作均以客户价值、业务无感和可运营交付为前提。</p></div>
+        <div class="grid-3">
+          <div class="card principle"><div class="no">PRINCIPLE 01</div><h3>客户极简，我方主导</h3><p>客户只负责信息同步、资源/网络准备与成果确认；安装、适配、部署和验收由我方主导。</p></div>
+          <div class="card principle"><div class="no">PRINCIPLE 02</div><h3>业务无感</h3><p>不得影响客户现有生产业务；禁止交付初期要求客户手工修改成百上千台主机配置。</p></div>
+          <div class="card principle"><div class="no">PRINCIPLE 03</div><h3>以终为始</h3><p>接入不是终点，必须让客户清晰感知“资产清楚”和“风险可见”。</p></div>
+          <div class="card principle"><div class="no">PRINCIPLE 04</div><h3>先标准后定制</h3><p>已适配范围优先落地，未适配 OS/设备同步研发；大流量分批接入并提前扩容。</p></div>
+          <div class="card principle"><div class="no">PRINCIPLE 05</div><h3>信任透明</h3><p>客户侧网关、Agent 开源可审计、端侧脱敏和细粒度采集开关共同建立信任。</p></div>
+          <div class="card principle"><div class="no">PRINCIPLE 06</div><h3>一实例一客户</h3><p>多租户严格隔离，Agent 客户来源由网关侧附加，严禁混用同一网关实例。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="roles">
+        <div class="section-head"><h2>二、角色与分工</h2><p>每个阶段必须明确唯一负责人，避免“大家都在跟、实际没人负责”。</p></div>
+        <div class="grid-3">
+          <div class="card role-card"><h3>实施 / 服务组</h3><ul><li>客户调研与基本资料建档</li><li>网关、Agent、设备日志部署</li><li>数据链路验收与交付</li><li>客户日常服务与问题协调</li></ul></div>
+          <div class="card role-card"><h3>研发组</h3><ul><li>OS、安全设备、云产品兼容性评估</li><li>未适配项开发与版本发布</li><li>解析、标准化、脱敏与批量能力支持</li><li>容量与性能问题技术保障</li></ul></div>
+          <div class="card role-card"><h3>产品 / 运营组</h3><ul><li>租户、账号与体验版策略</li><li>SOP 可视化与运营系统支撑</li><li>安全报告、客户话术与培训</li><li>持续运营和退场管理</li></ul></div>
+        </div>
+      </section>
+
+      <section class="section" id="stages">
+        <div class="section-head"><h2>三、五阶段服务 SOP</h2><p>阶段推进以出口标准为准，不以“安装完成”代替“服务生效”。</p></div>
+        <div class="grid-5">
+          <div class="card stage-card"><div class="num">STAGE 01</div><h3>部署</h3><p>建档、开通、通链路、全量布探针</p><div class="owner">实施 / 服务组 + 研发组</div></div>
+          <div class="card stage-card"><div class="num">STAGE 02</div><h3>诊断</h3><p>让客户看到资产清楚、风险可见</p><div class="owner">客户服务小团队</div></div>
+          <div class="card stage-card"><div class="num">STAGE 03</div><h3>改进</h3><p>从发现风险走向收敛风险</p><div class="owner">客户服务小团队</div></div>
+          <div class="card stage-card"><div class="num">STAGE 04</div><h3>持续运营</h3><p>常态监测与主动价值触达</p><div class="owner">安全运营 / 服务组</div></div>
+          <div class="card stage-card"><div class="num">STAGE 05</div><h3>结束</h3><p>体面退场并保留复购通道</p><div class="owner">客户服务组</div></div>
+        </div>
+
+        <div class="card stage-detail">
+          <div><h3>阶段 1：部署</h3><ul><li>环境调研并形成客户基本资料。</li><li>完成兼容性与日志量评估，未适配项同步研发。</li><li>开通客户账号、租户并登记主力 IM。</li><li>客户侧与我方侧双轨准备。</li><li>按优先级完成网关安装。</li><li>按“控制网关 → Agent → 绑定客户 ID → 中心校验”顺序接入。</li></ul></div>
+          <div class="exit"><strong>阶段出口</strong><br>目标集合内全部探针与数据源部署完成。</div>
+        </div>
+        <div class="card stage-detail">
+          <div><h3>阶段 2：诊断</h3><ul><li>每日核验数据准确入库、解析成功率与安全告警。</li><li>确认漏洞扫描、资产扫描能够产出结果。</li><li>核对网络拓扑、资产归属和风险清单。</li><li>向客户呈现“资产清楚、风险可见”的阶段性价值。</li></ul></div>
+          <div class="exit"><strong>阶段出口</strong><br>数据准确、告警正常、风险清单清晰可呈报。</div>
+        </div>
+        <div class="card stage-detail">
+          <div><h3>阶段 3：改进</h3><ul><li>基于诊断结果输出安全改进计划。</li><li>建议开通 WAF、主机安全等能力。</li><li>明确加固策略、阶段目标与双方责任。</li></ul></div>
+          <div class="exit"><strong>阶段出口</strong><br>双方确认阶段性改进目标与执行计划。</div>
+        </div>
+        <div class="card stage-detail">
+          <div><h3>阶段 4：持续运营</h3><ul><li>每周输出安全报告 / 安全特征。</li><li>针对热点漏洞主动全库筛查。</li><li>有风险给修复建议，无风险主动向客户报平安。</li></ul></div>
+          <div class="exit"><strong>阶段出口</strong><br>持续交付周报与主动漏洞预警 / 安全确认。</div>
+        </div>
+        <div class="card stage-detail">
+          <div><h3>阶段 5：结束</h3><ul><li>停费 / 退订后继续提供 1 个月过渡服务。</li><li>告知剩余风险与处理方式。</li><li>停止数据采集，Agent 低功耗保留。</li><li>保留官网快速重连能力。</li></ul></div>
+          <div class="exit"><strong>阶段出口</strong><br>风险交底完成、采集停止、保留快速重连能力。</div>
+        </div>
+      </section>
+
+      <section class="section" id="deploy">
+        <div class="section-head"><h2>四、部署执行细则</h2><p>部署阶段的标准动作、先后顺序和检查要点。</p></div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>环节</th><th>标准动作</th><th>检查要点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>环境调研</strong></td><td>收集云服务商、区域、VPC、主机 OS/架构、业务系统、安全设备和网络合规边界。</td><td>最终必须形成一份标准化客户基本资料，不能散落在聊天记录中。</td></tr>
+              <tr><td><strong>兼容与容量</strong></td><td>研发确认 OS、设备、云产品适配结论；估算日志规模与峰值 EPS。</td><td>未适配项必须有研发任务；大流量必须提前分批并评估扩容。</td></tr>
+              <tr><td><strong>账号开通</strong></td><td>登记客户简称 + 全称，生成客户 ID，登记主力 IM 并验证登录。</td><td>客户 ID 唯一，租户归属清晰。</td></tr>
+              <tr><td><strong>双边准备</strong></td><td>客户准备网关、网络和变更窗口；我方准备租户、适配版本和扩容资源。</td><td>准备事项双向确认，责任到人。</td></tr>
+              <tr><td><strong>网关安装</strong></td><td>优先客户授予临时控制权远程安装；其次远程账号协助；最后上门安装。</td><td>网关注册、租户绑定、TLS 和控制/数据通道全部验证。</td></tr>
+              <tr><td><strong>Agent 接入</strong></td><td>先控制网关，再网关下发 Agent，再绑定客户 ID，最后中心校验在线。</td><td>先已适配范围，未适配项待研发验证后补齐。</td></tr>
+              <tr><td><strong>验收交付</strong></td><td>验证数据、解析、告警、资产、风险、隔离与脱敏。</td><td>输出接入清单、遗留项和运维联系人。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger" style="margin-top:14px"><strong>业务无感红线</strong>交付初期不得要求客户对数百台主机逐台修改审计日志等系统配置；此类能力应由 Agent 批量下发或后续标准化基线解决。</div>
+      </section>
+
+      <section class="section" id="compatibility">
+        <div class="section-head"><h2>五、兼容性与容量评估</h2><p>在部署前完成，避免到现场才发现无法安装、无法解析或平台容量不足。</p></div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>评估对象</th><th>需确认信息</th><th>研发输出</th></tr></thead>
+            <tbody>
+              <tr><td>主机操作系统</td><td>发行版、版本、CPU 架构</td><td>Agent 安装与采集兼容性</td></tr>
+              <tr><td>安全设备</td><td>厂商、产品、型号、版本</td><td>日志接入方式、解析规则</td></tr>
+              <tr><td>云安全产品</td><td>云厂商、产品名称、版本</td><td>API / 日志服务接入能力</td></tr>
+              <tr><td>容器环境</td><td>Docker / K8s 类型与版本</td><td>采集组件兼容性</td></tr>
+              <tr><td>数据库 / 中间件</td><td>类型、版本、日志格式</td><td>日志采集与解析能力</td></tr>
+              <tr><td>业务系统</td><td>技术架构、脱敏日志样本</td><td>业务日志解析与指标适配</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card card-pad"><h3 style="margin-top:0">兼容性结论分级</h3><p><span class="pill green">已适配</span> 可直接实施</p><p><span class="pill orange">部分适配</span> 需要调整配置或规则</p><p><span class="pill red">未适配</span> 进入研发任务并明确版本</p><p><span class="pill gray">信息不足</span> 必须补充样本或设备信息</p></div>
+          <div class="card card-pad"><h3 style="margin-top:0">容量评估口径</h3><div class="check-list"><div>日均日志量</div><div>平均单条大小</div><div>峰值 EPS</div><div>带宽与出站路径</div><div>解析与存储资源</div><div>分批接入与扩容阈值</div></div></div>
+        </div>
+        <div class="callout warning" style="margin-top:14px"><strong>大流量处理原则</strong>已适配优先级高的数据源先接入，按批次放量；同步观察解析反压、丢弃率、Kafka 积压和 Doris 入库延迟。流量超过当前承载能力时，先完成金刚云扩容，再继续放量。</div>
+      </section>
+
+      <section class="section" id="gateway">
+        <div class="section-head"><h2>六、网关部署决策</h2><p>优先客户侧部署；客户无法自备网关时采用官方托管。</p></div>
+        <div class="decision">
+          <div class="card decision-card recommended"><span class="pill green">首选方案</span><h3>客户侧部署</h3><p>部署于客户 VPC / 内网，由客户自主配置安全组。</p><ul><li>数据控制权清晰，客户可随时收回权限。</li><li>更容易通过客户安全审批。</li><li>日志在 D 端完成解析与脱敏后上行。</li><li>需要客户准备符合规格的网关宿主机。</li></ul></div>
+          <div class="card decision-card"><span class="pill orange">兜底方案</span><h3>官方托管（北京六区）</h3><p>客户不愿自备网关时，由我方部署；同区可通过对等连接走纯内网。</p><ul><li>降低客户准入门槛，我方运维更方便。</li><li>包月带宽成本相对服务年费可控。</li><li>Agent 具备指令能力，客户可能拒绝审批对等连接。</li><li>必须做好托管节点归属、到期和释放台账。</li></ul></div>
+        </div>
+        <div class="card card-pad" style="margin-top:14px">
+          <h3 style="margin-top:0">D 端网关核心能力</h3>
+          <div class="grid-3"><div><strong>采集与审计</strong><p style="color:var(--muted);font-size:13px">接收主机、安全设备与业务日志。</p></div><div><strong>安全处置</strong><p style="color:var(--muted);font-size:13px">在授权范围内执行指令与响应动作。</p></div><div><strong>设备日志接入</strong><p style="color:var(--muted);font-size:13px">支持 Syslog、OnePass 等已有集成。</p></div></div>
+          <div class="flow" style="margin-top:14px"><b>客户内网</b><span>→</span>单向 NAT 出网<span>→</span><b>Agent 主动轮询</b><span>→</span><b>控制网关</b><span>→</span>TLS 双向证书认证<span>→</span><b>金刚云平台</b></div>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:0">Agent 轮询周期为 30 秒～1 分钟；严格“一实例一客户”，严禁多客户混用同一网关实例。</p>
+        </div>
+      </section>
+
+      <section class="section" id="trust">
+        <div class="section-head"><h2>七、数据安全与客户信任</h2><p>用可验证的技术证据回应客户对数据、权限和隐私的顾虑。</p></div>
+        <div class="grid-2">
+          <div class="card card-pad"><h3 style="margin-top:0">客户敏感度分层</h3><p><span class="pill gray">低敏感 / 体验型</span> 免费体验或官方托管快速接入</p><p><span class="pill blue">常规 To B</span> 客户侧网关 + 端侧脱敏 + 细粒度开关 + 开源审计</p><p><span class="pill red">极度敏感</span> 私有化部署方案</p></div>
+          <div class="card card-pad"><h3 style="margin-top:0">四项信任抓手</h3><div class="check-list"><div>Agent 源码开源可审计</div><div>安装包 MD5 与 GitHub 一致</div><div>端侧可配置敏感字段脱敏</div><div>TLS 双向认证与密钥升级</div></div></div>
+        </div>
+        <div class="callout info" style="margin-top:14px"><strong>客户沟通口径</strong>优先强调“客户掌握控制权、代码可审计、数据出域前脱敏、采集权限可逐项关闭”。对等连接、Agent 指令能力和托管节点等敏感问题，必须使用统一话术，不得现场随意承诺。</div>
+      </section>
+
+      <section class="section" id="trial">
+        <div class="section-head"><h2>八、体验版策略</h2><p>用于降低首次体验门槛，试用结束后必须按规则重置、迁移或回收。</p></div>
+        <div class="card table-wrap">
+          <table><thead><tr><th>控制项</th><th>规则</th></tr></thead><tbody>
+            <tr><td>试用周期</td><td>7 天</td></tr><tr><td>资产上限</td><td>1 个办公室，服务器 2～3 台；个人办公电脑可适当放宽</td></tr>
+            <tr><td>到期控制</td><td>网关端控制到期重置下架；Agent 通信受授权校验管控</td></tr>
+            <tr><td>转正迁移</td><td>客户付费后，由试用节点平滑迁移至正式资源节点</td></tr>
+            <tr><td>自助流程</td><td>选择使用性质 → 输入名称 → 选择部署方式 → 绑定办公电脑（可跳过）</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+
+      <section class="section" id="operations">
+        <div class="section-head"><h2>九、组织与行动项</h2><p>能力补齐与近期落地任务，按产品/研发、实施/运营分类推进。</p></div>
+        <div class="grid-2">
+          <div class="card card-pad"><h3 style="margin-top:0">产品 / 研发</h3><div class="check-list"><div>脱敏统计报告</div><div>密钥体系升级至 300+ 位</div><div>Agent 批量配置下发</div><div>标准安全基线设计</div><div>SOP 系统可视化</div><div>公共安全节点多实例管理</div><div>Mac 端 Gateway Bug 排查</div></div></div>
+          <div class="card card-pad"><h3 style="margin-top:0">实施 / 运营 / 文档</h3><div class="check-list"><div>内部全链路演练与数据双发验证</div><div>试点客户落地</div><div>未适配项专项适配</div><div>客户常见疑虑标准话术</div><div>数据安全白皮书</div><div>流量与成本口径回测</div><div>下载页客服入口上线</div><div>内部部署参考文档</div></div></div>
+        </div>
+        <div class="callout info" style="margin-top:14px"><strong>组织演进方向</strong>成立专门服务组织，对客户效果和五阶段 SOP 负责；团队逐步分化为客户服务、底层平台开发和项目级开发。先在内部和试点客户跑通，再向海外区域复制。</div>
+      </section>
+
+      <section class="section" id="pending">
+        <div class="section-head"><h2>十、待确认事项</h2><p>以下事项确认后，再冻结为 v1.1 正式版。</p></div>
+        <div class="grid-2">
+          <div class="callout warning"><strong>负责人与截止日期</strong>核对听记中的同音姓名，补齐每项行动的唯一 Owner 和 DDL。</div>
+          <div class="callout warning"><strong>流量与扩容阈值</strong>回测日均日志量、单条大小和 EPS，明确分批接入与平台扩容触发条件。</div>
+          <div class="callout warning"><strong>体验版节点细则</strong>明确 7 天到期后的数据保留、账号回收和试用转正迁移步骤。</div>
+          <div class="callout warning"><strong>托管节点台账</strong>明确北京六区节点的归属人、到期时间和释放动作，避免闲置或失管。</div>
+        </div>
+      </section>
+
+      <footer class="footer">金刚云 · 客户接入工作指导｜依据《金刚云客户接入与网关部署工作指导手册 v1.0》整理</footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

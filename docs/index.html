@@ -1,3 +1,1386 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>金刚云 · 客户接入步骤框架</title><style>:root{--bg:#f6f8fc;--surface:rgba(255,255,255,.86);--surface-solid:#fff;--surface-soft:#f8faff;--text:#111827;--text-soft:#344054;--muted:#7b8497;--line:rgba(15,23,42,.08);--primary:#4f46e5;--primary-2:#7c6cf5;--primary-soft:#eef0ff;--success:#0f9f76;--success-soft:#e8f8f2;--warning:#d97706;--warning-soft:#fff7e8;--danger:#e11d48;--danger-soft:#fff0f3;--info:#0891b2;--info-soft:#e8f8fc;--radius-lg:26px;--radius:18px;--radius-sm:12px;--shadow-sm:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04);--shadow-md:0 18px 50px rgba(30,41,59,.10);--shadow-primary:0 18px 45px rgba(79,70,229,.24)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 84% 4%,rgba(124,108,245,.11),transparent 26%),radial-gradient(circle at 4% 30%,rgba(8,145,178,.07),transparent 22%),var(--bg);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:12px 30px;background:rgba(255,255,255,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(24px)}.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:850;font-size:17px;background:linear-gradient(135deg,#6366f1,#4338ca);box-shadow:0 10px 24px rgba(79,70,229,.24)}.brand-title{font-size:14px;font-weight:760;letter-spacing:-.01em}.brand-sub{font-size:10px;color:#98a2b3;margin-top:1px;letter-spacing:.04em}.menu{display:flex;align-items:center;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{position:relative;padding:8px 12px;border-radius:10px;color:#667085;font-size:12px;font-weight:600;white-space:nowrap;transition:.18s ease}.menu a:hover{color:var(--primary);background:rgba(79,70,229,.06)}.menu a.active{color:var(--primary);background:var(--primary-soft)}.menu a.active:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:99px;background:var(--primary)}.print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475467;border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:650;cursor:pointer}.print-btn:hover{color:var(--primary);border-color:rgba(79,70,229,.25)}.page{max-width:1280px;margin:0 auto;padding:30px;display:grid;gap:26px}.hero{position:relative;overflow:hidden;isolation:isolate;padding:40px 42px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#171942 0%,#312e81 48%,#4f46e5 100%);box-shadow:var(--shadow-primary)}.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-130px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}.hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;left:36%;bottom:-300px;border-radius:50%;border:75px solid rgba(255,255,255,.06)}.eyebrow{color:#c7d2fe;font-size:10.5px;font-weight:750;letter-spacing:.18em}.hero h1{margin:12px 0 10px;font-size:clamp(29px,3.4vw,44px);line-height:1.16;letter-spacing:-.04em;font-weight:790}.hero p{margin:0;max-width:900px;color:#dbe3ff;font-size:14px;line-height:1.85}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-meta span{padding:6px 11px;border-radius:999px;color:#e7ebff;font-size:11px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12.5px}.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}.pill.gray{color:#98a2b3;background:#f2f4f7}.pill.blue{color:var(--primary);background:var(--primary-soft)}.pill.green{color:var(--success);background:var(--success-soft)}.stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.stage-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:230px;padding:22px 19px;border-radius:20px;transition:.2s ease}.stage-card:after{content:"↗";position:absolute;right:18px;bottom:16px;color:#c7cdda;font-size:17px;transition:.2s ease}.stage-card:hover{transform:translateY(-5px);border-color:rgba(79,70,229,.22);box-shadow:var(--shadow-md)}.stage-card:hover:after{color:var(--primary);transform:translate(2px,-2px)}.stage-card .stage-no{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 9px 20px rgba(79,70,229,.2)}.stage-card h3{margin:18px 0 7px;font-size:19px;letter-spacing:-.02em}.stage-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}.stage-card .count{margin-top:auto;padding-top:18px;color:var(--primary);font-size:11px;font-weight:700}.stage-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 18px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid var(--line)}.stage-path a{padding:6px 10px;border-radius:9px;color:#667085;font-size:11.5px;font-weight:650}.stage-path a:hover{color:var(--primary);background:var(--primary-soft)}.stage-path a.active{color:#fff;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 8px 18px rgba(79,70,229,.2)}.stage-path span{color:#cbd2df;font-size:12px}.steps{display:grid;gap:14px}.step-detail{overflow:hidden;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.2s ease}.step-detail[open]{border-color:rgba(79,70,229,.18);box-shadow:0 16px 40px rgba(30,41,59,.08)}.step-detail summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px}.step-detail summary::-webkit-details-marker{display:none}.step-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--primary);background:var(--primary-soft);font-size:11px;font-weight:800;letter-spacing:.05em}.step-summary h3{margin:0 0 4px;font-size:16px;letter-spacing:-.015em}.step-summary p{margin:0;color:var(--muted);font-size:12.5px}.chevron{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#98a2b3;background:#f5f7fa;transition:.2s ease}.step-detail[open] .chevron{transform:rotate(180deg);color:var(--primary);background:var(--primary-soft)}.step-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 22px 22px 92px}.placeholder{padding:17px;border:1px dashed rgba(100,116,139,.22);border-radius:14px;background:linear-gradient(145deg,rgba(248,250,252,.92),rgba(255,255,255,.72));color:#98a2b3;font-size:12.5px;line-height:1.75}.placeholder strong{display:block;color:#475467;margin-bottom:5px;font-size:12.5px}.callout{padding:17px 19px;border-radius:16px;font-size:12.5px;line-height:1.75;background:var(--warning-soft);border:1px solid rgba(217,119,6,.14);color:#92400e}.callout strong{display:block;margin-bottom:4px;color:#7c2d12}.footer{padding:8px 30px 32px;color:#a0a8b8;font-size:11px;text-align:center}@media(max-width:1100px){.stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topnav{gap:14px;padding:11px 20px}.brand-sub{display:none}}@media(max-width:820px){.topnav{flex-wrap:wrap;gap:10px;padding:11px 16px}.menu{order:3;width:100%;margin-left:0;padding-bottom:2px}.print-btn{margin-left:auto}.page{padding:20px 16px}.hero{padding:32px 24px;border-radius:22px}.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step-body{grid-template-columns:1fr;padding-left:22px}.step-detail summary{grid-template-columns:46px minmax(0,1fr) auto;padding:18px;gap:12px}.step-badge{width:40px;height:40px}.section-head{align-items:flex-start;flex-direction:column}}@media(max-width:560px){.stage-grid{grid-template-columns:1fr}.stage-card{min-height:190px}.brand-title{font-size:13px}.hero h1{font-size:29px}.step-summary p{font-size:12px}}@media print{.topnav,.stage-path{display:none!important}.page{max-width:none;padding:0}.hero,.stage-card,.step-detail{box-shadow:none;break-inside:avoid}.step-body{display:grid!important}.step-detail:not([open]) .step-body{display:none!important}}
-</style></head><body><header class="topnav"><a class="brand" href="index.html"><div class="brand-mark">金</div><div><div class="brand-title">金刚云 · 接入步骤框架</div><div class="brand-sub">Customer Onboarding Steps</div></div></a><nav class="menu"><a href="index.html" class="active">总览</a><a href="stage-01.html" class="">01 部署</a><a href="stage-02.html" class="">02 诊断</a><a href="stage-03.html" class="">03 改进</a><a href="stage-04.html" class="">04 持续运营</a><a href="stage-05.html" class="">05 结束</a></nav><button class="print-btn" onclick="window.print()">打印 / PDF</button></header><main class="page"><section class="hero"><div class="eyebrow">JINGANG CLOUD · ONBOARDING STEP FRAMEWORK</div><h1>客户接入步骤框架</h1><p>按“部署 → 诊断 → 改进 → 持续运营 → 结束”五个阶段组织工作。每个阶段一个页面，阶段内以可展开步骤卡片呈现；当前先建立结构，具体执行细节后续逐项补充。</p><div class="hero-meta"><span>5 个阶段</span><span>25 个步骤</span><span>每阶段独立页面</span><span>细节待补充</span></div></section><section><div class="section-head"><div><h2>选择阶段</h2><p>点击阶段卡片进入对应工作页面。</p></div><span class="pill gray">框架版 v0.2</span></div><div class="stage-grid"><a class="card stage-card" href="stage-01.html"><div class="stage-no">01</div><h3>部署</h3><p>建档、开通、通链路、全量布探针</p><div class="count">10 个步骤 · 进入阶段 →</div></a><a class="card stage-card" href="stage-02.html"><div class="stage-no">02</div><h3>诊断</h3><p>让客户看到资产清楚、风险可见</p><div class="count">4 个步骤 · 进入阶段 →</div></a><a class="card stage-card" href="stage-03.html"><div class="stage-no">03</div><h3>改进</h3><p>从发现风险走向收敛风险</p><div class="count">3 个步骤 · 进入阶段 →</div></a><a class="card stage-card" href="stage-04.html"><div class="stage-no">04</div><h3>持续运营</h3><p>常态化监测与主动价值触达</p><div class="count">4 个步骤 · 进入阶段 →</div></a><a class="card stage-card" href="stage-05.html"><div class="stage-no">05</div><h3>结束</h3><p>体面退场并保留复购通道</p><div class="count">4 个步骤 · 进入阶段 →</div></a></div></section><div class="callout"><strong>当前交付范围</strong>本版仅搭建阶段框架和页面结构，不定义具体执行细节。后续按阶段补充步骤目标、角色、前置条件、输入、操作、输出物、验收标准和常见问题。</div><footer class="footer">金刚云 · 客户接入步骤框架｜v0.2</footer></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>总览 · 金刚云客户接入工作指导</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-tinted: #f4f6ff;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #eef2f7;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+
+      --info: #0369a1;
+      --info-soft: #f0f9ff;
+      --info-border: #bae6fd;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 88% -8%, rgba(79, 70, 229, 0.08), transparent 65%),
+        radial-gradient(700px 380px at 6% 14%, rgba(14, 165, 233, 0.05), transparent 60%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* ===== Top Navigation ===== */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 62px;
+      padding: 0 28px;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu a {
+      position: relative;
+      padding: 7px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.06);
+    }
+
+    .menu a.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .print-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ===== Main Container ===== */
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ===== Overview Header ===== */
+    .stage-header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stage-version {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stage-header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .stage-header .lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 660px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .principle-card {
+      background: linear-gradient(180deg, #f8faff 0%, #f1f5ff 100%);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .principle-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .principle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .principle-list {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ===== Lifecycle Quick Path (5 Stages) ===== */
+    .lifecycle-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .panel-head p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      white-space: nowrap;
+    }
+
+    .lifecycle-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stage-quick-card {
+      min-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 16px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .stage-quick-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-quick-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-no-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+      box-shadow: 0 5px 12px rgba(79, 70, 229, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .stage-step-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stage-quick-card h3 {
+      margin: 4px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .stage-quick-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .stage-quick-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .stage-quick-card:hover .stage-quick-arrow {
+      transform: translateX(3px);
+    }
+
+    .stage-quick-arrow {
+      transition: transform 0.16s ease;
+    }
+
+    /* ===== Role Filter Toolbar ===== */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .role-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .role-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .role-chip:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .role-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .role-summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .role-summary.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== Stage Detail Cards ===== */
+    .stage-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-detail-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .stage-detail-card.stage-match-lead {
+      border-color: var(--primary-border);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
+    }
+
+    .stage-detail-card.stage-match-collab {
+      border-color: var(--info-border);
+    }
+
+    .stage-detail-card.stage-dim {
+      opacity: 0.45;
+    }
+
+    .stage-detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stage-detail-title-wrap {
+      min-width: 0;
+      flex: 1 1 480px;
+    }
+
+    .stage-detail-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .stage-code-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .owner-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .csc-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--info);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .stage-role-badge {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .stage-role-badge.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .stage-role-badge.is-lead {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+    }
+
+    .stage-role-badge.is-collab {
+      color: var(--info);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+    }
+
+    .stage-detail-head h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .stage-detail-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .enter-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.2);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .enter-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Step Chips Grid inside Stage Detail */
+    .step-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .step-chip {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .step-chip:hover {
+      background: var(--surface);
+      border-color: var(--primary-border);
+    }
+
+    .step-chip-left {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .step-chip-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .step-chip-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .step-chip-owner {
+      flex: 0 0 auto;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .step-chip.role-lead {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .step-chip.role-lead .step-chip-owner {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .step-chip.role-collab {
+      background: var(--info-soft);
+      border-color: var(--info-border);
+    }
+
+    .step-chip.role-collab .step-chip-owner {
+      color: var(--info);
+      font-weight: 600;
+    }
+
+    .step-chip.role-dim {
+      opacity: 0.38;
+    }
+
+    /* Stage Bottom Meta: Deliverables + Exit Gate */
+    .stage-meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .stage-meta-box {
+      min-width: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stage-meta-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-meta-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 8px 0 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1080px) {
+      .stage-header {
+        grid-template-columns: 1fr;
+      }
+
+      .lifecycle-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topnav {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        gap: 10px;
+      }
+
+      .menu {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .print-btn {
+        margin-left: auto;
+      }
+
+      .page {
+        padding: 18px 16px 40px;
+      }
+
+      .stage-header {
+        padding: 22px 20px;
+      }
+
+      .lifecycle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stage-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .lifecycle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .stage-header h1 {
+        font-size: 23px;
+      }
+    }
+
+    @media print {
+      .topnav,
+      .filter-toolbar {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+
+      .stage-header,
+      .lifecycle-panel,
+      .stage-detail-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .stage-detail-card.stage-dim,
+      .step-chip.role-dim {
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">金</div>
+      <div>
+        <div class="brand-title">金刚云 · 客户接入 SOP</div>
+        <div class="brand-sub">Customer Onboarding Guide</div>
+      </div>
+    </a>
+    <nav class="menu">
+      <a href="index.html" class="active">总览</a>
+      <a href="stage-01.html">01 部署</a>
+      <a href="stage-02.html">02 诊断</a>
+      <a href="stage-03.html">03 改进</a>
+      <a href="stage-04.html">04 持续运营</a>
+      <a href="stage-05.html">05 结束</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </header>
+
+  <main class="page">
+
+    <!-- 1. Overview Header -->
+    <section class="stage-header">
+      <div>
+        <div class="stage-kicker">
+          <span class="stage-tag">FULL LIFECYCLE · 客户全生命周期指南</span>
+          <span class="stage-version">标准执行指南 v1.0</span>
+        </div>
+        <h1>金刚云客户接入与运营工作指导</h1>
+        <p class="lead">
+          按“部署 → 诊断 → 改进 → 持续运营 → 结束”五个阶段统一团队执行标准。每个阶段均明确标准操作步骤、角色协同、输入产出、出口门禁及企业安全中心（CSC）对应页面与边界。
+        </p>
+        <div class="header-meta">
+          <span class="meta-chip"><strong>5</strong> 个核心阶段</span>
+          <span class="meta-chip"><strong>28</strong> 个标准步骤</span>
+          <span class="meta-chip"><strong>6</strong> 类内部角色协同</span>
+          <span class="meta-chip"><strong>CSC</strong> 实操页面对照</span>
+        </div>
+      </div>
+
+      <div class="principle-card">
+        <div class="principle-title"><span class="principle-dot"></span>全局执行原则</div>
+        <ul class="principle-list">
+          <li>我方主导推进、客户极简配合；各阶段验收与小结均由内部闭环并向客户书面周知，不要求繁琐双签。</li>
+          <li>严禁虚报未适配设备能力或将占位指标当作真实数据，所有交付口径须与真实样本及 CSC 所见一致。</li>
+          <li>涉及生产网络、安全组、防护切拦截或停采操作，必须遵循变更窗口、灰度验证与回滚预案。</li>
+          <li>任何阶段发现正在发生的入侵或失陷迹象，须立即应急通报并响应，严禁拖延至例行汇报。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. Five-Stage Lifecycle Quick Path -->
+    <section class="lifecycle-panel">
+      <div class="panel-head">
+        <div>
+          <h2>五阶段全流程导航</h2>
+          <p>点击任意阶段卡片直接进入对应标准执行页面。</p>
+        </div>
+        <span class="status-pill">全流程 5 阶段已完备 · 共 28 步</span>
+      </div>
+
+      <div class="lifecycle-grid">
+        <a class="stage-quick-card" href="stage-01.html">
+          <div class="stage-quick-top">
+            <span class="stage-no-badge">01</span>
+            <span class="stage-step-count">10 步</span>
+          </div>
+          <h3>部署</h3>
+          <p>建档评估、租户开通、网关部署及探针/云与安全设备接入，打通端到端数据链路。</p>
+          <div class="stage-quick-foot">
+            <span>进入部署阶段</span>
+            <span class="stage-quick-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="stage-quick-card" href="stage-02.html">
+          <div class="stage-quick-top">
+            <span class="stage-no-badge">02</span>
+            <span class="stage-step-count">4 步</span>
+          </div>
+          <h3>诊断</h3>
+          <p>依托 CSC 核验数据完整、解析与告警有效性，完成资产归属与风险诊断呈报。</p>
+          <div class="stage-quick-foot">
+            <span>进入诊断阶段</span>
+            <span class="stage-quick-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="stage-quick-card" href="stage-03.html">
+          <div class="stage-quick-top">
+            <span class="stage-no-badge">03</span>
+            <span class="stage-step-count">5 步</span>
+          </div>
+          <h3>改进</h3>
+          <p>围绕暴露面治理、网络分域、安全组最小权限与防护产品补齐，推动风险实质收敛。</p>
+          <div class="stage-quick-foot">
+            <span>进入改进阶段</span>
+            <span class="stage-quick-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="stage-quick-card" href="stage-04.html">
+          <div class="stage-quick-top">
+            <span class="stage-no-badge">04</span>
+            <span class="stage-step-count">5 步</span>
+          </div>
+          <h3>持续运营</h3>
+          <p>常态化监测与采集保活、周期周月报输出、热点漏洞双向主动守护及续期回顾。</p>
+          <div class="stage-quick-foot">
+            <span>进入持续运营</span>
+            <span class="stage-quick-arrow">→</span>
+          </div>
+        </a>
+
+        <a class="stage-quick-card" href="stage-05.html">
+          <div class="stage-quick-top">
+            <span class="stage-no-badge">05</span>
+            <span class="stage-step-count">4 步</span>
+          </div>
+          <h3>结束</h3>
+          <p>停费确认与 1 个月过渡服务、风险交底停采，按意愿静默保留 Agent 或零残留退场。</p>
+          <div class="stage-quick-foot">
+            <span>进入结束阶段</span>
+            <span class="stage-quick-arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Role Perspective Filter -->
+    <section class="filter-toolbar" aria-label="按角色筛选全流程步骤">
+      <div class="role-filter-group">
+        <span class="filter-label">按角色视角查看分工：</span>
+        <button class="role-chip active" data-role="all">全部角色</button>
+        <button class="role-chip" data-role="delivery">客户经理</button>
+        <button class="role-chip" data-role="architect">解决方案架构师</button>
+        <button class="role-chip" data-role="implementation">实施工程师</button>
+        <button class="role-chip" data-role="secops">安全运营</button>
+        <button class="role-chip" data-role="rd">研发工程师</button>
+        <button class="role-chip" data-role="sre">平台运维</button>
+      </div>
+      <div class="role-summary" id="roleSummary"></div>
+    </section>
+
+    <!-- 4. Stage Execution Overview & Step Directory -->
+    <section class="stage-detail-list" aria-label="各阶段步骤与交付总览">
+
+      <!-- STAGE 01 -->
+      <article class="stage-detail-card" data-stage="01">
+        <div class="stage-detail-head">
+          <div class="stage-detail-title-wrap">
+            <div class="stage-detail-kicker">
+              <span class="stage-code-pill">STAGE 01 · 部署</span>
+              <span class="owner-pill">核心主责：实施工程师 / 客户经理 / 解决方案架构师 / 平台运维</span>
+              <span class="stage-role-badge" data-stage-badge="01"></span>
+            </div>
+            <h3>把客户环境平稳接入金刚云</h3>
+            <p>完成客户环境建档、兼容与容量双维评估、租户开通、网关“一实例一客户”部署及探针、云安全与非云安全设备接入，最终完成链路验收并移交诊断。</p>
+          </div>
+          <a class="enter-btn" href="stage-01.html">进入 01 部署 →</a>
+        </div>
+
+        <div class="step-chips-grid">
+          <a class="step-chip" href="stage-01.html#step-01-01" data-lead="delivery" data-collab="architect">
+            <div class="step-chip-left"><span class="step-chip-no">01-01</span><span class="step-chip-name">客户环境调研与建档</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-02" data-lead="architect" data-collab="rd implementation">
+            <div class="step-chip-left"><span class="step-chip-no">01-02</span><span class="step-chip-name">兼容性评估与研发适配</span></div>
+            <span class="step-chip-owner">架构师</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-03" data-lead="architect" data-collab="sre rd">
+            <div class="step-chip-left"><span class="step-chip-no">01-03</span><span class="step-chip-name">日志量与容量评估</span></div>
+            <span class="step-chip-owner">架构师</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-04" data-lead="sre" data-collab="delivery">
+            <div class="step-chip-left"><span class="step-chip-no">01-04</span><span class="step-chip-name">客户账号与租户开通</span></div>
+            <span class="step-chip-owner">平台运维</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-05" data-lead="implementation" data-collab="delivery architect sre">
+            <div class="step-chip-left"><span class="step-chip-no">01-05</span><span class="step-chip-name">实施方案确认与双边准备</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-06" data-lead="implementation" data-collab="sre rd">
+            <div class="step-chip-left"><span class="step-chip-no">01-06</span><span class="step-chip-name">网关部署与租户绑定</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-07" data-lead="implementation" data-collab="rd sre">
+            <div class="step-chip-left"><span class="step-chip-no">01-07</span><span class="step-chip-name">Agent 部署与采集接入</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-08" data-lead="implementation" data-collab="rd sre">
+            <div class="step-chip-left"><span class="step-chip-no">01-08</span><span class="step-chip-name">云上安全设备与日志服务接入</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-09" data-lead="implementation" data-collab="rd sre">
+            <div class="step-chip-left"><span class="step-chip-no">01-09</span><span class="step-chip-name">非云安全设备与软件接入</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+          <a class="step-chip" href="stage-01.html#step-01-10" data-lead="delivery" data-collab="implementation sre">
+            <div class="step-chip-left"><span class="step-chip-no">01-10</span><span class="step-chip-name">数据链路验收与交付</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+        </div>
+
+        <div class="stage-meta-grid">
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">核心交付物</div>
+            <p>《客户基本资料》、兼容与容量评估结论、租户与专属网关环境、资产与日志源接入台账、《部署阶段验收单》（内部闭环并周知客户）</p>
+          </div>
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">阶段出口门禁</div>
+            <p>目标探针与数据源完成部署、网关租户绑定与 TLS 校验通过、端到端入库与端侧脱敏正常、验收单与遗留清单闭环移交。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 02 -->
+      <article class="stage-detail-card" data-stage="02">
+        <div class="stage-detail-head">
+          <div class="stage-detail-title-wrap">
+            <div class="stage-detail-kicker">
+              <span class="stage-code-pill">STAGE 02 · 诊断</span>
+              <span class="owner-pill">核心主责：安全运营 / 客户经理</span>
+              <span class="csc-pill">CSC 实操对照</span>
+              <span class="stage-role-badge" data-stage-badge="02"></span>
+            </div>
+            <h3>依托 CSC 让客户看到“资产清楚、风险可见”</h3>
+            <p>以 CSC 客户可见页面为主工作台，连续核验入库完整性、字段解析与告警链路，完成待编排主机归属、暴露面与致命组合研判，输出脱敏诊断报告并沉淀 03 改进输入。</p>
+          </div>
+          <a class="enter-btn" href="stage-02.html">进入 02 诊断 →</a>
+        </div>
+
+        <div class="step-chips-grid">
+          <a class="step-chip" href="stage-02.html#step-02-01" data-lead="secops" data-collab="sre implementation">
+            <div class="step-chip-left"><span class="step-chip-no">02-01</span><span class="step-chip-name">数据完整性核验</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-02.html#step-02-02" data-lead="secops" data-collab="rd sre">
+            <div class="step-chip-left"><span class="step-chip-no">02-02</span><span class="step-chip-name">解析与告警验证</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-02.html#step-02-03" data-lead="secops" data-collab="delivery implementation">
+            <div class="step-chip-left"><span class="step-chip-no">02-03</span><span class="step-chip-name">资产与风险诊断</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-02.html#step-02-04" data-lead="delivery" data-collab="secops">
+            <div class="step-chip-left"><span class="step-chip-no">02-04</span><span class="step-chip-name">诊断报告交付</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+        </div>
+
+        <div class="stage-meta-grid">
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">核心交付物</div>
+            <p>数据质量与断流核验记录、解析与告警复核记录、业务归属与资产风险研判底稿、《阶段安全诊断报告》及 03 改进输入清单</p>
+          </div>
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">阶段出口门禁</div>
+            <p>CSC 数据监控无盲区与未解释断流、日志解析与脱敏复核通过、初期误报收敛、待编排资产与致命组合核清、诊断报告完成呈报与内部闭环。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 03 -->
+      <article class="stage-detail-card" data-stage="03">
+        <div class="stage-detail-head">
+          <div class="stage-detail-title-wrap">
+            <div class="stage-detail-kicker">
+              <span class="stage-code-pill">STAGE 03 · 改进</span>
+              <span class="owner-pill">核心主责：安全运营 / 客户经理</span>
+              <span class="csc-pill">CSC 实操对照</span>
+              <span class="stage-role-badge" data-stage-badge="03"></span>
+            </div>
+            <h3>基于诊断证据，推动客户落地网络、暴露面与防护体系改进</h3>
+            <p>区分零预算立即整改项与需预算立项的防护产品，围绕暴露面治理、网络分域与安全组最小权限建设、WAF/主机安全等防线补齐并行推进，并在 CSC 逐项复测验证断链收敛。</p>
+          </div>
+          <a class="enter-btn" href="stage-03.html">进入 03 改进 →</a>
+        </div>
+
+        <div class="step-chips-grid">
+          <a class="step-chip" href="stage-03.html#step-03-01" data-lead="delivery" data-collab="secops implementation">
+            <div class="step-chip-left"><span class="step-chip-no">03-01</span><span class="step-chip-name">改进方案与采购建议确认</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+          <a class="step-chip" href="stage-03.html#step-03-02" data-lead="secops" data-collab="delivery">
+            <div class="step-chip-left"><span class="step-chip-no">03-02</span><span class="step-chip-name">暴露面治理与高危脆弱性收敛</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-03.html#step-03-03" data-lead="secops" data-collab="implementation delivery">
+            <div class="step-chip-left"><span class="step-chip-no">03-03</span><span class="step-chip-name">网络区域划分与安全组建设</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-03.html#step-03-04" data-lead="delivery" data-collab="secops implementation rd">
+            <div class="step-chip-left"><span class="step-chip-no">03-04</span><span class="step-chip-name">安全防护产品补齐与策略上线</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+          <a class="step-chip" href="stage-03.html#step-03-05" data-lead="secops" data-collab="delivery implementation">
+            <div class="step-chip-left"><span class="step-chip-no">03-05</span><span class="step-chip-name">改进复测与风险收敛确认</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+        </div>
+
+        <div class="stage-meta-grid">
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">核心交付物</div>
+            <p>改进与采购建议方案、暴露面与安全组最小权限整改清单、新防线切拦截验收记录、《残余风险与分期改进清单》、《阶段安全改进复测小结》</p>
+          </div>
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">阶段出口门禁</div>
+            <p>高危公网暴露面收口、核心业务分域与安全组生效、立项防线切拦截并接入 CSC、核心致命组合复测断链且业务平稳、复测小结内部闭环并周知。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 04 -->
+      <article class="stage-detail-card" data-stage="04">
+        <div class="stage-detail-head">
+          <div class="stage-detail-title-wrap">
+            <div class="stage-detail-kicker">
+              <span class="stage-code-pill">STAGE 04 · 持续运营</span>
+              <span class="owner-pill">核心主责：安全运营 / 客户经理</span>
+              <span class="csc-pill">CSC 实操对照</span>
+              <span class="stage-role-badge" data-stage-badge="04"></span>
+            </div>
+            <h3>常态化监测值守、热点主动预警与周期价值沉淀</h3>
+            <p>以 CSC 为客户可见窗口，形成日常监测与采集保活、周月报与安全特征输出、重大热点漏洞“有风险预警 / 无风险报平安”双向触达及周期运营回顾与续期规划的长期循环。</p>
+          </div>
+          <a class="enter-btn" href="stage-04.html">进入 04 持续运营 →</a>
+        </div>
+
+        <div class="step-chips-grid">
+          <a class="step-chip" href="stage-04.html#step-04-01" data-lead="secops" data-collab="sre implementation rd delivery">
+            <div class="step-chip-left"><span class="step-chip-no">04-01</span><span class="step-chip-name">日常监测、事件响应与采集巡检</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-04.html#step-04-02" data-lead="secops" data-collab="delivery">
+            <div class="step-chip-left"><span class="step-chip-no">04-02</span><span class="step-chip-name">周报与安全特征输出</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-04.html#step-04-03" data-lead="secops" data-collab="rd delivery">
+            <div class="step-chip-left"><span class="step-chip-no">04-03</span><span class="step-chip-name">热点漏洞主动筛查</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-04.html#step-04-04" data-lead="secops" data-collab="delivery">
+            <div class="step-chip-left"><span class="step-chip-no">04-04</span><span class="step-chip-name">风险预警、修复跟踪与安全确认</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-04.html#step-04-05" data-lead="delivery" data-collab="secops implementation">
+            <div class="step-chip-left"><span class="step-chip-no">04-05</span><span class="step-chip-name">客户运营回顾与续期规划</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+        </div>
+
+        <div class="stage-meta-grid">
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">核心交付物</div>
+            <p>事件响应与事件报告、周期周报/月报（配 30 秒管理层摘要）、热点漏洞预警单与《安全确认函》、月度/季度运营回顾与续期建议</p>
+          </div>
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">阶段出口门禁</div>
+            <p>真事件按 SLA 闭环、核心源无超 24 小时静默断流、周期报告准时触达、热点漏洞 100% 双向触达、合同期满前平稳承接续约升级或转入 05 退场。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 05 -->
+      <article class="stage-detail-card" data-stage="05">
+        <div class="stage-detail-head">
+          <div class="stage-detail-title-wrap">
+            <div class="stage-detail-kicker">
+              <span class="stage-code-pill">STAGE 05 · 结束</span>
+              <span class="owner-pill">核心主责：客户经理 / 安全运营 / 实施工程师</span>
+              <span class="csc-pill">CSC 实操对照</span>
+              <span class="stage-role-badge" data-stage-badge="05"></span>
+            </div>
+            <h3>停费有过渡、风险有交底、退场留口碑与重连通道</h3>
+            <p>坚持不断崖、不遗留隐患：明确退订与停费节点后提供 1 个月托底过渡服务与历史成果归档，随后风险交底、停采与回收云权限，并按客户意愿切换 Agent 低功耗静默待机或零残留卸载。</p>
+          </div>
+          <a class="enter-btn" href="stage-05.html">进入 05 结束 →</a>
+        </div>
+
+        <div class="step-chips-grid">
+          <a class="step-chip" href="stage-05.html#step-05-01" data-lead="delivery" data-collab="secops implementation sre">
+            <div class="step-chip-left"><span class="step-chip-no">05-01</span><span class="step-chip-name">退订与停费确认</span></div>
+            <span class="step-chip-owner">客户经理</span>
+          </a>
+          <a class="step-chip" href="stage-05.html#step-05-02" data-lead="secops" data-collab="delivery">
+            <div class="step-chip-left"><span class="step-chip-no">05-02</span><span class="step-chip-name">一个月过渡服务</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-05.html#step-05-03" data-lead="secops" data-collab="implementation sre delivery">
+            <div class="step-chip-left"><span class="step-chip-no">05-03</span><span class="step-chip-name">风险交底与停止采集</span></div>
+            <span class="step-chip-owner">安全运营</span>
+          </a>
+          <a class="step-chip" href="stage-05.html#step-05-04" data-lead="implementation" data-collab="sre delivery secops rd">
+            <div class="step-chip-left"><span class="step-chip-no">05-04</span><span class="step-chip-name">Agent 保留与重连准备</span></div>
+            <span class="step-chip-owner">实施</span>
+          </a>
+        </div>
+
+        <div class="stage-meta-grid">
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">核心交付物</div>
+            <p>《退订与过渡期服务确认函》、历史报告与合规留痕归档包、《退场风险交底清单》、停采与权限回收记录、脱敏快速重连档案与退场周知</p>
+          </div>
+          <div class="stage-meta-box">
+            <div class="stage-meta-label">阶段出口门禁</div>
+            <p>1 个月过渡服务与历史归档交付完成、未闭环风险书面交底、全量采集归零且云凭据回收、Agent 静默待机或彻底卸载零影响、网关槽位释放销号。</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer class="footer">
+      金刚云 · 客户接入标准执行指南 ｜ 全生命周期总览（v1.0）｜ 覆盖部署、诊断、改进、持续运营与结束 5 个阶段 28 个步骤
+    </footer>
+
+  </main>
+
+  <script>
+    const roleChips = [...document.querySelectorAll('.role-chip')];
+    const stageCards = [...document.querySelectorAll('.stage-detail-card')];
+    const roleSummary = document.getElementById('roleSummary');
+
+    function applyRoleFilter(role) {
+      roleChips.forEach(c => c.classList.toggle('active', c.dataset.role === role));
+
+      if (role === 'all') {
+        stageCards.forEach(card => {
+          card.classList.remove('stage-match-lead', 'stage-match-collab', 'stage-dim');
+          const badge = card.querySelector('.stage-role-badge');
+          if (badge) {
+            badge.classList.remove('visible', 'is-lead', 'is-collab');
+            badge.textContent = '';
+          }
+          card.querySelectorAll('.step-chip').forEach(chip => {
+            chip.classList.remove('role-lead', 'role-collab', 'role-dim');
+          });
+        });
+        roleSummary.classList.remove('visible');
+        roleSummary.textContent = '';
+        return;
+      }
+
+      let totalLead = 0;
+      let totalCollab = 0;
+      let coveredStages = 0;
+
+      stageCards.forEach(card => {
+        let stageLead = 0;
+        let stageCollab = 0;
+
+        card.querySelectorAll('.step-chip').forEach(chip => {
+          const isLead = chip.dataset.lead === role;
+          const collabs = (chip.dataset.collab || '').split(' ').filter(Boolean);
+          const isCollab = !isLead && collabs.includes(role);
+
+          chip.classList.toggle('role-lead', isLead);
+          chip.classList.toggle('role-collab', isCollab);
+          chip.classList.toggle('role-dim', !isLead && !isCollab);
+
+          if (isLead) stageLead++;
+          if (isCollab) stageCollab++;
+        });
+
+        totalLead += stageLead;
+        totalCollab += stageCollab;
+        const involved = stageLead > 0 || stageCollab > 0;
+        if (involved) coveredStages++;
+
+        card.classList.toggle('stage-match-lead', stageLead > 0);
+        card.classList.toggle('stage-match-collab', stageLead === 0 && stageCollab > 0);
+        card.classList.toggle('stage-dim', !involved);
+
+        const badge = card.querySelector('.stage-role-badge');
+        if (badge) {
+          if (involved) {
+            const parts = [];
+            if (stageLead) parts.push(`主责 ${stageLead} 步`);
+            if (stageCollab) parts.push(`协作 ${stageCollab} 步`);
+            badge.textContent = parts.join(' · ');
+            badge.classList.add('visible');
+            badge.classList.toggle('is-lead', stageLead > 0);
+            badge.classList.toggle('is-collab', stageLead === 0 && stageCollab > 0);
+          } else {
+            badge.classList.remove('visible', 'is-lead', 'is-collab');
+            badge.textContent = '';
+          }
+        }
+      });
+
+      const label = roleChips.find(c => c.dataset.role === role)?.textContent || '';
+      const parts = [];
+      if (totalLead) parts.push(`主责 ${totalLead} 步`);
+      if (totalCollab) parts.push(`协作 ${totalCollab} 步`);
+      parts.push(`涉及 ${coveredStages} 个阶段`);
+      roleSummary.textContent = `${label}：${parts.join(' · ')}`;
+      roleSummary.classList.add('visible');
+    }
+
+    roleChips.forEach(chip => {
+      chip.addEventListener('click', () => applyRoleFilter(chip.dataset.role));
+    });
+  </script>
+</body>
+</html>

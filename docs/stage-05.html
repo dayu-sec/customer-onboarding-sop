@@ -1,3 +1,2122 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAGE 05 结束 · 金刚云接入步骤</title><style>:root{--bg:#f6f8fc;--surface:rgba(255,255,255,.86);--surface-solid:#fff;--surface-soft:#f8faff;--text:#111827;--text-soft:#344054;--muted:#7b8497;--line:rgba(15,23,42,.08);--primary:#4f46e5;--primary-2:#7c6cf5;--primary-soft:#eef0ff;--success:#0f9f76;--success-soft:#e8f8f2;--warning:#d97706;--warning-soft:#fff7e8;--danger:#e11d48;--danger-soft:#fff0f3;--info:#0891b2;--info-soft:#e8f8fc;--radius-lg:26px;--radius:18px;--radius-sm:12px;--shadow-sm:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04);--shadow-md:0 18px 50px rgba(30,41,59,.10);--shadow-primary:0 18px 45px rgba(79,70,229,.24)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 84% 4%,rgba(124,108,245,.11),transparent 26%),radial-gradient(circle at 4% 30%,rgba(8,145,178,.07),transparent 22%),var(--bg);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:12px 30px;background:rgba(255,255,255,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(24px)}.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:850;font-size:17px;background:linear-gradient(135deg,#6366f1,#4338ca);box-shadow:0 10px 24px rgba(79,70,229,.24)}.brand-title{font-size:14px;font-weight:760;letter-spacing:-.01em}.brand-sub{font-size:10px;color:#98a2b3;margin-top:1px;letter-spacing:.04em}.menu{display:flex;align-items:center;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{position:relative;padding:8px 12px;border-radius:10px;color:#667085;font-size:12px;font-weight:600;white-space:nowrap;transition:.18s ease}.menu a:hover{color:var(--primary);background:rgba(79,70,229,.06)}.menu a.active{color:var(--primary);background:var(--primary-soft)}.menu a.active:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:99px;background:var(--primary)}.print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475467;border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:650;cursor:pointer}.print-btn:hover{color:var(--primary);border-color:rgba(79,70,229,.25)}.page{max-width:1280px;margin:0 auto;padding:30px;display:grid;gap:26px}.hero{position:relative;overflow:hidden;isolation:isolate;padding:40px 42px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#171942 0%,#312e81 48%,#4f46e5 100%);box-shadow:var(--shadow-primary)}.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-130px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}.hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;left:36%;bottom:-300px;border-radius:50%;border:75px solid rgba(255,255,255,.06)}.eyebrow{color:#c7d2fe;font-size:10.5px;font-weight:750;letter-spacing:.18em}.hero h1{margin:12px 0 10px;font-size:clamp(29px,3.4vw,44px);line-height:1.16;letter-spacing:-.04em;font-weight:790}.hero p{margin:0;max-width:900px;color:#dbe3ff;font-size:14px;line-height:1.85}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-meta span{padding:6px 11px;border-radius:999px;color:#e7ebff;font-size:11px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12.5px}.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}.pill.gray{color:#98a2b3;background:#f2f4f7}.pill.blue{color:var(--primary);background:var(--primary-soft)}.pill.green{color:var(--success);background:var(--success-soft)}.stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.stage-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:230px;padding:22px 19px;border-radius:20px;transition:.2s ease}.stage-card:after{content:"↗";position:absolute;right:18px;bottom:16px;color:#c7cdda;font-size:17px;transition:.2s ease}.stage-card:hover{transform:translateY(-5px);border-color:rgba(79,70,229,.22);box-shadow:var(--shadow-md)}.stage-card:hover:after{color:var(--primary);transform:translate(2px,-2px)}.stage-card .stage-no{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 9px 20px rgba(79,70,229,.2)}.stage-card h3{margin:18px 0 7px;font-size:19px;letter-spacing:-.02em}.stage-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}.stage-card .count{margin-top:auto;padding-top:18px;color:var(--primary);font-size:11px;font-weight:700}.stage-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 18px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid var(--line)}.stage-path a{padding:6px 10px;border-radius:9px;color:#667085;font-size:11.5px;font-weight:650}.stage-path a:hover{color:var(--primary);background:var(--primary-soft)}.stage-path a.active{color:#fff;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 8px 18px rgba(79,70,229,.2)}.stage-path span{color:#cbd2df;font-size:12px}.steps{display:grid;gap:14px}.step-detail{overflow:hidden;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.2s ease}.step-detail[open]{border-color:rgba(79,70,229,.18);box-shadow:0 16px 40px rgba(30,41,59,.08)}.step-detail summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px}.step-detail summary::-webkit-details-marker{display:none}.step-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--primary);background:var(--primary-soft);font-size:11px;font-weight:800;letter-spacing:.05em}.step-summary h3{margin:0 0 4px;font-size:16px;letter-spacing:-.015em}.step-summary p{margin:0;color:var(--muted);font-size:12.5px}.chevron{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#98a2b3;background:#f5f7fa;transition:.2s ease}.step-detail[open] .chevron{transform:rotate(180deg);color:var(--primary);background:var(--primary-soft)}.step-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 22px 22px 92px}.placeholder{padding:17px;border:1px dashed rgba(100,116,139,.22);border-radius:14px;background:linear-gradient(145deg,rgba(248,250,252,.92),rgba(255,255,255,.72));color:#98a2b3;font-size:12.5px;line-height:1.75}.placeholder strong{display:block;color:#475467;margin-bottom:5px;font-size:12.5px}.callout{padding:17px 19px;border-radius:16px;font-size:12.5px;line-height:1.75;background:var(--warning-soft);border:1px solid rgba(217,119,6,.14);color:#92400e}.callout strong{display:block;margin-bottom:4px;color:#7c2d12}.footer{padding:8px 30px 32px;color:#a0a8b8;font-size:11px;text-align:center}@media(max-width:1100px){.stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topnav{gap:14px;padding:11px 20px}.brand-sub{display:none}}@media(max-width:820px){.topnav{flex-wrap:wrap;gap:10px;padding:11px 16px}.menu{order:3;width:100%;margin-left:0;padding-bottom:2px}.print-btn{margin-left:auto}.page{padding:20px 16px}.hero{padding:32px 24px;border-radius:22px}.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step-body{grid-template-columns:1fr;padding-left:22px}.step-detail summary{grid-template-columns:46px minmax(0,1fr) auto;padding:18px;gap:12px}.step-badge{width:40px;height:40px}.section-head{align-items:flex-start;flex-direction:column}}@media(max-width:560px){.stage-grid{grid-template-columns:1fr}.stage-card{min-height:190px}.brand-title{font-size:13px}.hero h1{font-size:29px}.step-summary p{font-size:12px}}@media print{.topnav,.stage-path{display:none!important}.page{max-width:none;padding:0}.hero,.stage-card,.step-detail{box-shadow:none;break-inside:avoid}.step-body{display:grid!important}.step-detail:not([open]) .step-body{display:none!important}}
-</style></head><body><header class="topnav"><a class="brand" href="index.html"><div class="brand-mark">金</div><div><div class="brand-title">金刚云 · 接入步骤框架</div><div class="brand-sub">Customer Onboarding Steps</div></div></a><nav class="menu"><a href="index.html" class="">总览</a><a href="stage-01.html" class="">01 部署</a><a href="stage-02.html" class="">02 诊断</a><a href="stage-03.html" class="">03 改进</a><a href="stage-04.html" class="">04 持续运营</a><a href="stage-05.html" class="active">05 结束</a></nav><button class="print-btn" onclick="window.print()">打印 / PDF</button></header><main class="page"><section class="hero"><div class="eyebrow">STAGE 05 · 结束</div><h1>结束</h1><p>体面退场并保留复购通道。本阶段共 4 个步骤，点击步骤卡片展开查看待补充结构。</p><div class="hero-meta"><span>4 个步骤</span><span>细节待补充</span></div></section><div class="stage-path"><a href="stage-01.html" class="">01 部署</a><span>→</span><a href="stage-02.html" class="">02 诊断</a><span>→</span><a href="stage-03.html" class="">03 改进</a><span>→</span><a href="stage-04.html" class="">04 持续运营</a><span>→</span><a href="stage-05.html" class="active">05 结束</a></div><section><div class="section-head"><div><h2>阶段步骤</h2><p>步骤按执行顺序排列，后续逐项补充可落地细节。</p></div><span class="pill blue">STAGE 05</span></div><div class="steps"><details class="step-detail"><summary><div class="step-badge">05-01</div><div class="step-summary"><h3>退订与停费确认</h3><p>确认客户退订、停费或服务终止的具体范围和时间。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details><details class="step-detail"><summary><div class="step-badge">05-02</div><div class="step-summary"><h3>一个月过渡服务</h3><p>在过渡期内继续提供服务并告知剩余风险。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details><details class="step-detail"><summary><div class="step-badge">05-03</div><div class="step-summary"><h3>风险交底与停止采集</h3><p>完成风险交底，停止数据采集并确认业务影响。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details><details class="step-detail"><summary><div class="step-badge">05-04</div><div class="step-summary"><h3>Agent 保留与重连准备</h3><p>保留低功耗 Agent 和快速重连能力，完成节点回收或归档。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details></div></section><div class="callout"><strong>阶段出口</strong>风险交底完成、采集停止、保留快速重连能力。</div><footer class="footer">金刚云 · 客户接入步骤框架｜STAGE 05 结束</footer></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 结束 · 金刚云客户接入工作指导</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-tinted: #f4f6ff;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #eef2f7;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+
+      --info: #0369a1;
+      --info-soft: #f0f9ff;
+      --info-border: #bae6fd;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 88% -8%, rgba(79, 70, 229, 0.08), transparent 65%),
+        radial-gradient(700px 380px at 6% 14%, rgba(14, 165, 233, 0.05), transparent 60%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* ===== Top Navigation ===== */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 62px;
+      padding: 0 28px;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu a {
+      position: relative;
+      padding: 7px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.06);
+    }
+
+    .menu a.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .print-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ===== Main Container ===== */
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ===== Stage Header ===== */
+    .stage-header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stage-version {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stage-header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .stage-header .lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 920px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ===== Execution Blueprint (3-Group Route Map) ===== */
+    .blueprint {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px 22px;
+    }
+
+    .blueprint-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .blueprint-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .blueprint-head p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .place-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-cloud { background: #0284c7; }
+    .dot-ours { background: #4f46e5; }
+    .dot-client { background: #d97706; }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .route-col {
+      position: relative;
+      min-width: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route-col:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      z-index: 2;
+    }
+
+    .route-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-letter {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .parallel-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--info);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .route-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .route-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: all 0.16s ease;
+    }
+
+    .route-node:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-tinted);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .route-node-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .route-node-left > div {
+      min-width: 0;
+    }
+
+    .place-bar {
+      width: 3px;
+      height: 28px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .bar-client { background: #d97706; }
+    .bar-ours { background: #4f46e5; }
+    .bar-cloud { background: #0284c7; }
+
+    .route-node-no {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .route-node-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .route-node-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .route-node-owner {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== Role Filter Bar ===== */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .role-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .role-chip {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .role-chip:hover {
+      background: var(--surface-subtle);
+      color: var(--primary);
+    }
+
+    .role-chip.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .role-summary {
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .role-summary.visible {
+      display: inline-flex;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ===== Phase Sections ===== */
+    .phase {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 2px 2px;
+      flex-wrap: wrap;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .phase-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .phase-head .phase-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .phase-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      min-width: 40px;
+    }
+
+    /* ===== Executable Step Accordion ===== */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exec-step {
+      scroll-margin-top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .exec-step[open] {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exec-step.role-lead {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.14), var(--shadow-sm);
+    }
+
+    .exec-step.role-collab {
+      border-color: #93c5fd;
+    }
+
+    .exec-step.role-dim {
+      opacity: 0.34;
+    }
+
+    .exec-step.role-dim:hover {
+      opacity: 0.78;
+    }
+
+    .exec-step.pulse {
+      animation: focusPulse 1.1s ease;
+    }
+
+    @keyframes focusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.12); }
+      100% { box-shadow: var(--shadow-md); }
+    }
+
+    .exec-step summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      transition: background 0.15s ease;
+    }
+
+    .exec-step summary:hover {
+      background: #fafbff;
+    }
+
+    .exec-step[open] summary {
+      background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .exec-step summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(79, 70, 229, 0.12);
+    }
+
+    .exec-step[open] .step-num {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-head-main {
+      min-width: 0;
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-row h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .role-flag {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .exec-step.role-lead .role-flag.lead-flag {
+      display: inline-flex;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .exec-step.role-collab .role-flag.collab-flag {
+      display: inline-flex;
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+
+    .step-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .tag-owner {
+      background: var(--primary-soft);
+      color: #3730a3;
+      border-color: rgba(79, 70, 229, 0.14);
+    }
+
+    .tag-place-client {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag-place-ours {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border-color: var(--line);
+    }
+
+    .tag-place-cloud {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag-output {
+      background: var(--success-soft);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+
+    .chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      transition: transform 0.2s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .exec-step[open] .chevron {
+      transform: rotate(180deg);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* ===== Step Body: Clean 2-Column Split ===== */
+    .exec-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.92fr);
+    }
+
+    .exec-main {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exec-side {
+      padding: 22px 24px;
+      background: var(--surface-subtle);
+      border-left: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* CSC Page Entry Strip */
+    .csc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+    }
+
+    .csc-strip-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--info);
+      margin-right: 2px;
+    }
+
+    .csc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid #bae6fd;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0c4a6e;
+    }
+
+    .csc-pill small {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .csc-gap-note {
+      width: 100%;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 6px 10px;
+      line-height: 1.55;
+    }
+
+    .csc-gap-note strong {
+      color: #78350f;
+    }
+
+    .sub-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px;
+    }
+
+    .sub-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Numbered Timeline Flow */
+    .flow-list {
+      counter-reset: step;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .flow-list::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: var(--line);
+    }
+
+    .flow-list li {
+      position: relative;
+      counter-increment: step;
+      padding-left: 34px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .flow-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .flow-list li strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    /* Decision Branches */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .branch-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-left-width: 3.5px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .branch-card strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .branch-green { border-left-color: var(--success); background: #f4fdf9; }
+    .branch-green strong { color: #065f46; }
+
+    .branch-orange { border-left-color: #d97706; background: #fffcf2; }
+    .branch-orange strong { color: #92400e; }
+
+    .branch-red { border-left-color: var(--danger); background: #fff5f7; }
+    .branch-red strong { color: #9f1239; }
+
+    .branch-blue { border-left-color: var(--primary); background: #f6f7ff; }
+    .branch-blue strong { color: #3730a3; }
+
+    /* Side Panel Sections */
+    .side-section + .side-section {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .role-kv {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .role-kv-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 8px;
+      font-size: 12.8px;
+      line-height: 1.55;
+    }
+
+    .role-kv-row dt {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .role-kv-row dd {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .io-col h5 {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .io-col ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .io-col li + li {
+      margin-top: 3px;
+    }
+
+    .dod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dod-item {
+      position: relative;
+      padding-left: 20px;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .dod-item::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Full-width Redline Footer inside each Step */
+    .step-redline {
+      grid-column: 1 / -1;
+      padding: 13px 24px;
+      background: var(--danger-soft);
+      border-top: 1px solid var(--danger-border);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-redline-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--danger);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-redline-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 12.5px;
+      color: #881337;
+    }
+
+    .step-redline-items span {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .step-redline-items span::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    /* ===== Exit Gate ===== */
+    .exit-gate {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.6fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .exit-gate h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #064e3b;
+    }
+
+    .exit-gate p {
+      margin: 0;
+      font-size: 13px;
+      color: #335c50;
+    }
+
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 20px;
+      margin-top: 14px;
+    }
+
+    .gate-item {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0f3d2e;
+    }
+
+    .gate-item::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .next-stage-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .next-stage-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .next-stage-card small {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .next-stage-card strong {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .next-stage-card span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1080px) {
+      .route-grid {
+        grid-template-columns: 1fr;
+      }
+      .route-col:not(:last-child)::after {
+        display: none;
+      }
+      .exec-body {
+        grid-template-columns: 1fr;
+      }
+      .exec-side {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+      }
+      .exit-gate {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .topnav {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 18px;
+        gap: 10px;
+      }
+      .menu {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        padding-bottom: 2px;
+      }
+      .print-btn {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 18px 16px 40px;
+      }
+      .stage-header {
+        padding: 22px 20px;
+      }
+      .branch-grid,
+      .io-grid,
+      .gate-grid {
+        grid-template-columns: 1fr;
+      }
+      .exec-step summary {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        padding: 16px;
+        gap: 12px;
+      }
+      .step-num {
+        width: 44px;
+        height: 44px;
+        font-size: 12px;
+      }
+      .exec-main,
+      .exec-side {
+        padding: 18px 16px;
+      }
+      .step-redline {
+        padding: 12px 16px;
+      }
+      .bar-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media print {
+      .topnav,
+      .control-bar {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+      .stage-header,
+      .blueprint,
+      .exec-step,
+      .exit-gate {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .exec-step.role-dim {
+        opacity: 1;
+      }
+      .exec-step:not([open]) .exec-body {
+        display: grid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">金</div>
+      <div>
+        <div class="brand-title">金刚云 · 客户接入 SOP</div>
+        <div class="brand-sub">Customer Onboarding Guide</div>
+      </div>
+    </a>
+    <nav class="menu">
+      <a href="index.html">总览</a>
+      <a href="stage-01.html">01 部署</a>
+      <a href="stage-02.html">02 诊断</a>
+      <a href="stage-03.html">03 改进</a>
+      <a href="stage-04.html">04 持续运营</a>
+      <a href="stage-05.html" class="active">05 结束</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </header>
+
+  <main class="page">
+
+    <!-- 1. Stage Header -->
+    <section class="stage-header">
+      <div>
+        <div class="stage-kicker">
+          <span class="stage-tag">STAGE 05 · 结束</span>
+          <span class="stage-version">体面退场与复购通道留存 · 对照 CSC v1.1</span>
+        </div>
+        <h1>停费有过渡、风险有交底、退场留口碑与重连通道</h1>
+        <p class="lead">
+          当客户因合同到期不续、试点结束或预算调整进入退订流程时，坚持<strong>“不突然断崖、不甩手推诿、不遗留隐患”</strong>的原则：先确认退订范围与停费节点，再提供 <strong>1 个月过渡服务</strong> 协助客户平滑交接并导出历史成果，随后完成剩余风险交底、权限回收与停止采集，最后按客户意愿实施 <strong>Agent 低功耗静默保留（快速重连）</strong> 或彻底卸载，并完成网关节点回收与档案归档。
+        </p>
+        <div class="header-meta">
+          <span class="meta-chip"><strong>4</strong> 个标准步骤</span>
+          <span class="meta-chip"><strong>3</strong> 组有序退场</span>
+          <span class="meta-chip"><strong>5</strong> 类角色协同</span>
+          <span class="meta-chip">过渡承诺：<strong>停费后提供 1 个月过渡服务</strong></span>
+          <span class="meta-chip">退场目标：<strong>业务零影响 + 保留快速复购重连能力</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Execution Blueprint (3-Group Route Map) -->
+    <section class="blueprint">
+      <div class="blueprint-head">
+        <div>
+          <h2>有序退场路线图（对照 CSC 与资源回收动作）</h2>
+          <p>点击任意步骤节点直接定位并展开；从停费确认与 1 个月过渡守护起步，过渡期满后完成风险交底、停采与 Agent 留存/节点回收。</p>
+        </div>
+        <div class="place-legend">
+          <span class="legend-pill"><span class="legend-dot dot-client"></span>退订确认与资料交付</span>
+          <span class="legend-pill"><span class="legend-dot dot-cloud"></span>CSC 过渡守护与风险交底</span>
+          <span class="legend-pill"><span class="legend-dot dot-ours"></span>停采回收与静默重连留存</span>
+        </div>
+      </div>
+
+      <div class="route-grid">
+        <!-- Group A -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">A</span>退订确认与过渡守护</div>
+            <span class="parallel-badge">1 个月缓冲</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-05-01" data-jump="step-05-01">
+              <div class="route-node-left">
+                <span class="place-bar bar-client"></span>
+                <div>
+                  <div class="route-node-no">05-01</div>
+                  <div class="route-node-name">退订与停费确认</div>
+                  <div class="route-node-sub">范围与停费日 / 原因复盘 / 数据与 Agent 处置意愿</div>
+                </div>
+              </div>
+              <span class="route-node-owner">客户经理</span>
+            </a>
+            <a class="route-node" href="#step-05-02" data-jump="step-05-02">
+              <div class="route-node-left">
+                <span class="place-bar bar-cloud"></span>
+                <div>
+                  <div class="route-node-no">05-02</div>
+                  <div class="route-node-name">一个月过渡服务</div>
+                  <div class="route-node-sub">持续值守托底 / 历史报告导出 / 剩余风险提前提示</div>
+                </div>
+              </div>
+              <span class="route-node-owner">安全运营</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group B -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">B</span>交底与停采</div>
+            <span class="parallel-badge">零业务影响</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-05-03" data-jump="step-05-03">
+              <div class="route-node-left">
+                <span class="place-bar bar-ours"></span>
+                <div>
+                  <div class="route-node-no">05-03</div>
+                  <div class="route-node-name">风险交底与停止采集</div>
+                  <div class="route-node-sub">风险交底清单 / 停止拉取与转发 / 回收云权限</div>
+                </div>
+              </div>
+              <span class="route-node-owner">安全运营</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group C -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">C</span>留存与归档</div>
+            <span class="parallel-badge">快速重连</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-05-04" data-jump="step-05-04">
+              <div class="route-node-left">
+                <span class="place-bar bar-ours"></span>
+                <div>
+                  <div class="route-node-no">05-04</div>
+                  <div class="route-node-name">Agent 保留与重连准备</div>
+                  <div class="route-node-sub">低功耗静默或卸载 / 网关节点回收 / 档案归档</div>
+                </div>
+              </div>
+              <span class="route-node-owner">实施工程师</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Role Filter & Toolbar -->
+    <div class="control-bar" aria-label="角色筛选与视图控制">
+      <div class="role-group">
+        <span class="control-label">按角色聚焦：</span>
+        <button type="button" class="role-chip active" data-role="all">全部角色</button>
+        <button type="button" class="role-chip" data-role="secops">安全运营</button>
+        <button type="button" class="role-chip" data-role="delivery">客户经理</button>
+        <button type="button" class="role-chip" data-role="implementation">实施工程师</button>
+        <button type="button" class="role-chip" data-role="rd">研发工程师</button>
+        <button type="button" class="role-chip" data-role="sre">平台运维</button>
+      </div>
+      <div class="bar-right">
+        <span class="role-summary" id="roleSummary"></span>
+        <button type="button" class="tool-btn" id="expandAll">全部展开</button>
+        <button type="button" class="tool-btn" id="collapseAll">全部收起</button>
+      </div>
+    </div>
+
+    <!-- 4. Detailed Steps -->
+    <!-- GROUP A -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP A</span>
+        <h2>退订确认与过渡守护</h2>
+        <span class="phase-desc">书面确认退订边界与停费节点，通过 1 个月有温度的过渡服务完成报告导出与风险平稳衔接</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 05-01 -->
+        <details class="exec-step" id="step-05-01" data-lead="delivery" data-collab="secops implementation sre" open>
+          <summary>
+            <div class="step-num">05-01</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>退订与停费确认</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">与客户明确退订/停费的具体范围、生效日期、过渡期起止日、历史资料导出需求及 Agent 处置意愿。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：客户经理</span>
+                <span class="meta-tag tag-place-client">执行面：客户沟通 + CSC 客户服务 / 用户管理</span>
+                <span class="meta-tag tag-output">产出：《退订与过渡期服务确认函》与内部排期单</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 核对入口</span>
+                <span class="csc-pill">服务管理 → 客户服务 <small>/customer-service</small></span>
+                <span class="csc-pill">系统设置 → 用户与权限 → 用户管理 <small>/system/users</small></span>
+                <span class="csc-pill">资产管理 → 服务器 <small>/asset-ledger/servers</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>当前 CSC「客户服务」仅展示套餐有效期与续费/升级意向，尚无“退订审批状态与 30 天过渡期倒计时”标记；退订范围、停费生效日与过渡期排期需通过商务/CRM 及书面纪要同步确认。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>核实退订类型与精确范围：</strong>客户经理核对 CSC <code>客户服务</code> 套餐信息与合同台账，书面确认本次属于<strong>“整租户合同到期终止”“试点/体验版结束”</strong>还是<strong>“部分业务线缩容减配”</strong>，明确受影响账号、主机范围与停费生效日期。</li>
+                  <li><strong>同步 1 个月过渡服务政策并敲定时间表：</strong>向客户清晰说明停费后我方仍将免费提供 <strong>1 个月过渡服务</strong>（不突然断崖），书面明确三个关键日期——① <strong>停费生效日</strong>；② <strong>过渡服务截止日（停费日 + 30 天）</strong>；③ <strong>停止采集与权限/节点回收窗口</strong>。</li>
+                  <li><strong>前置确认两项关键意愿：</strong>
+                    ① <strong>历史资料归档需求</strong>：确认客户需在过渡期内导出哪些周期报告、事件报告、合规证据或指定时间段日志；
+                    ② <strong>Agent 处置方式</strong>：说明“低功耗静默保留（不采日志、极低占用，未来复购可快速重连）”与“彻底卸载清理”两种方式，尊重客户合规要求并登记选择。</li>
+                  <li><strong>客观记录退订原因与内部同步：</strong>以开放、不施压的态度了解退订主因（预算收缩、业务下线、自建替代、产品/服务体验短板），沉淀至内部复盘档案；同时向安全运营、实施工程师与平台运维派发退场排期，确认托管网关节点（如北京六区官方托管节点或自建区域网关）的后续回收计划。</li>
+                  <li><strong>发布《退订与过渡期服务确认函》：</strong>汇总时间表、过渡服务边界、资料导出项与联系人，内部对齐后向客户书面周知，正式进入 1 个月过渡期。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">退订场景分流处理</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-blue">
+                    <strong>合同到期不续 / 试点结束（标准退场）</strong>
+                    执行完整 1 个月过渡服务 → 风险交底停采 → Agent 静默保留（优先建议）或卸载 → 网关回收。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>仅部分业务缩容 / 阶段性暂停预算</strong>
+                    按缩容清单保留核心业务继续在 STAGE 04 运行，仅对退订业务线执行停采与配额调整，避免整租户误关停。
+                  </div>
+                  <div class="branch-card branch-red">
+                    <strong>客户因合规要求立即停采断连（放弃过渡期）</strong>
+                    尊重客户书面要求，跳过 1 个月等待，立即先做风险交底与历史报告导出，随后执行停采、回收凭证与彻底卸载。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>因短期预算卡壳但对服务认可</strong>
+                    重点推荐保留低功耗静默 Agent 与客户档案，待新财年预算批复时可直接从原档案快速重连，免去二次全量调研部署。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>客户经理</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>安全运营、实施工程师、平台运维</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人确认停费范围、资料导出清单与 Agent 留存/卸载意愿</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>客户退订/不续确认通知或合同到期记录</li>
+                      <li>CSC 客户服务套餐与当前纳管资产清单</li>
+                      <li>阶段部署台账（网关模式/接入方式/云权限）</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《退订与过渡期服务确认函》（含三项时间节点）</li>
+                      <li>客户资料导出需求与 Agent 处置意愿记录</li>
+                      <li>退订原因客观复盘记录与内部回收排期单</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">退订范围（整租户或部分业务）、停费日与过渡期截止日已书面明确无歧义</div>
+                  <div class="dod-item">客户历史资料导出需求与 Agent 处置意愿（静默保留 / 彻底卸载）已登记确认</div>
+                  <div class="dod-item">运营、实施与平台运维已同步收到退场排期，无擅自提前停服或漏收资源风险</div>
+                  <div class="dod-item">退订原因已客观留档，用于内部产品与服务改进</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁在未书面确认范围与日期的情况下提前关停客户门户或强断采集，防止引发业务纠纷</span>
+                <span>严禁因客户退订就降低服务态度、冷处理群内消息，退场口碑直接决定未来复购与转介绍</span>
+                <span>若为部分业务缩容，务必核清租户与资产边界，严禁误删仍在服业务的配置</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- STEP 05-02 -->
+        <details class="exec-step" id="step-05-02" data-lead="secops" data-collab="delivery">
+          <summary>
+            <div class="step-num">05-02</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>一个月过渡服务</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">停费后持续提供 1 个月托底监测与高危风险告知，协助客户完整导出历史报告与合规留痕，平稳交接给客户自管或新团队。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：安全运营</span>
+                <span class="meta-tag tag-place-cloud">执行面：CSC 服务报告 / 事件报告 / 安全响应 / 合规中心</span>
+                <span class="meta-tag tag-output">产出：过渡期风险提示记录 + 历史报告/证据归档包</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 导出与过渡入口</span>
+                <span class="csc-pill">服务管理 → 服务报告 <small>/reports/service</small></span>
+                <span class="csc-pill">安全智能 → 事件报告 <small>/reports/incidents</small></span>
+                <span class="csc-pill">安全智能 → 安全响应 <small>/security-operations/security-response</small></span>
+                <span class="csc-pill">合规中心 → 资产及风险 / 安全事件 <small>/compliance/evidence/asset-risk</small></span>
+                <span class="csc-pill">日志中心 <small>/logs</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>CSC 目前缺少“单租户历史服务报告 + 事件报告 + 合规证据一键全量打包导出”按钮，须在过渡期内分模块逐份导出 HTML/PDF 与 CSV/XLSX 归档，切勿拖到停服前最后一天临时处理。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>保持 1 个月高危兜底监测与告警告知：</strong>过渡期内继续值守该租户的高危入侵告警与重大热点 0day 风险，确保客户在过渡衔接期不出现突然的安全真空；如有未闭环的 <code>安全响应</code> 处置项，继续推动完成验证关闭。</li>
+                  <li><strong>分批协助客户导出历史运营成果包：</strong>在过渡期前 2 周即启动资料整理，依托 CSC <code>服务报告</code>（导出关键月报/周报 HTML/PDF）、<code>事件报告</code>（下载已发布调查报告）、<code>合规中心 → 资产及风险</code> 与 <code>合规中心 → 安全事件</code>（<code>/compliance/evidence/security-events</code>）以及客户指定的 <code>日志中心</code> 关键审计检索结果（CSV/XLSX），打包交付给客户留存备查。</li>
+                  <li><strong>提前梳理并告知全量剩余风险：</strong>在过渡期第 3 周对 CSC <code>资产风险</code>（<code>/asset-ledger/risks</code>）、未完成的 03 阶段分期加固项、即将到期的风险豁免项及新近出现的暴露面做一次终版盘点，提前发给客户技术负责人，预留窗口让客户趁过渡期仍在服务中完成最后一批高危收口。</li>
+                  <li><strong>开展友好回访与复续窗口确认：</strong>在过渡期结束前 7～10 天，由客户经理对客户做一次不带压迫感的过渡回访，核实历史资料包已完整收妥、确认是否临时改为续约或转为轻量套餐；如确认按期退场，锁定 <code>05-03</code> 停采操作窗口。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">过渡期动态分流</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-green">
+                    <strong>客户在过渡期内回心转意 / 批准续约</strong>
+                    直接无缝切换回 STAGE 04 持续运营，无需停采、无需重装 Agent，客户零感知恢复正式服务。
+                  </div>
+                  <div class="branch-card branch-red">
+                    <strong>过渡期内突发高危入侵或重大 0day 命中</strong>
+                    仍按正式服务标准第一时间预警并协助应急遏制，兑现“过渡期绝不敷衍”的承诺（往往是最强的口碑与回流触点）。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>客户计划切换至内部自建运维或第三方团队</strong>
+                    开放交接答疑，将高危风险上下文、关键监控指标与合规留痕材料移交到位，体现专业大厂气度。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>过渡期倒计时 7 天客户尚未导出资料</strong>
+                    主动帮客户打包导出关键报告与风险清单并书面提醒历史数据留存截止日，避免退场后追讨数据。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>安全运营</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>客户经理</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>接收并校验历史报告与合规留痕包，确认剩余风险清单与停采时间</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>《退订与过渡期服务确认函》</li>
+                      <li>CSC 历史服务报告、事件报告与合规证据</li>
+                      <li>CSC 资产风险与往期豁免/残余风险清单</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《历史安全运营成果归档包》（脱敏完整版）</li>
+                      <li>过渡期高危告警与风险提示记录</li>
+                      <li>终版剩余风险底稿（输入 05-03 交底）</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">过渡期内高危告警与重大热点漏洞均保持正常监测与即时告知</div>
+                  <div class="dod-item">客户所需的历史服务报告、事件报告与合规证据已完成导出并交付签收/周知</div>
+                  <div class="dod-item">过渡期结束前 7 天已完成剩余风险盘点与最终停采窗口确认</div>
+                  <div class="dod-item">所有进行中的 CSC「安全响应」事件均已闭环或明确交接状态</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁过渡期“挂名不值守”，若过渡期内漏报高危入侵将彻底破坏历史积累的品牌信任</span>
+                <span>历史成果包导出必须提前启动，严禁拖到停服清理后再发现数据已过期或被截断</span>
+                <span>导出的历史报告与日志归档包须严格脱敏，仅通过客户指定安全渠道交付授权联系人</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- GROUP B -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP B</span>
+        <h2>交底与停采</h2>
+        <span class="phase-desc">正式完成风险交底划清责任边界，有序停止各类日志采集与云权限访问，确保客户生产业务零扰动</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 05-03 -->
+        <details class="exec-step" id="step-05-03" data-lead="secops" data-collab="implementation sre delivery">
+          <summary>
+            <div class="step-num">05-03</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>风险交底与停止采集</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">正式发出《退场风险交底清单》，分类型停止主机、云服务与安全设备日志采集并回收云账号只读权限，核验业务零影响。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：安全运营</span>
+                <span class="meta-tag tag-place-ours">执行面：CSC 资产风险 / 数据监控 + 客户云/设备端</span>
+                <span class="meta-tag tag-output">产出：《退场风险交底清单》与停采/权限回收核验记录</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 交底与停采核验入口</span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <span class="csc-pill">安全合规 → 数据管理 <small>/compliance/data</small></span>
+                <span class="csc-pill">监控中心 → 数据监控 <small>/monitoring/data</small></span>
+                <span class="csc-pill">日志中心 <small>/logs</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>CSC「数据管理」与「数据监控」可用于核验各 <code>log_type</code> 采集量是否归零，但停止云日志拉取、移除 Syslog 转发、吊销云平台只读 AK/SK 以及历史数据按约清理/冻结必须在客户云控制台与我方后台同步执行。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>正式交付《退场风险交底清单》：</strong>结合 CSC <code>资产风险</code> 与过渡期终版盘点，清晰列明退场时点尚未消除的<strong>高危暴露面、致命组合、未修补漏洞、防护缺口及既往豁免项</strong>，并给出后续客户自管期的重点关注建议；由客户经理协同安全运营正式发送给客户项目负责人与技术接口人，<strong>内部闭环并向客户书面周知</strong>（明晰停服后的安全责任边界）。</li>
+                  <li><strong>停止云上安全设备与云日志拉取并回收云权限：</strong>对照 <code>STAGE 01</code> 的接入台账，逐一停用我方对客户云日志服务（CLS/SLS/VPC 流日志/云 WAF/主机安全 API）的拉取任务，随后<strong>主动提醒并核验客户在云控制台禁用或删除授权给我方的只读 RAM/CAM 子账号及 AK/SK</strong>，严禁长期留存客户云凭据。</li>
+                  <li><strong>关闭非云安全设备与软件日志外发：</strong>协助客户运维在防火墙、独立 WAF、堡垒机、IDS 或业务中间件中移除指向金刚云网关的 Syslog/TCP/HTTP 转发目标，确保操作不影响设备原有本地日志落盘或其他 SIEM 转发。</li>
+                  <li><strong>停采主机日志并核验入库归零：</strong>实施工程师与平台运维下发主机停采策略（配合 <code>05-04</code> 切入低功耗静默态或卸载）；在 CSC <code>数据管理</code> 与 <code>数据监控</code> 连续观察确认该租户各数据源接入量归零，同时确认客户核心业务无异常波动。</li>
+                  <li><strong>按协议处理门户权限与历史数据生命周期：</strong>根据合同约定的数据保留期，明确通知客户 CSC 账号何时切为只读/停用以及平台侧历史日志何时到期销毁；到期执行数据清理时保留后台清理审计记录。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">停采与权限回收核查要点</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-red">
+                    <strong>客户忘记吊销云只读 AK/SK</strong>
+                    我方必须先在后台删除对应密钥配置，同时书面提醒客户在云控制台彻底禁用/删除该子账号并截屏确认，杜绝遗留凭据风险。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>安全设备移除 Syslog 后需确认不丢本地日志</strong>
+                    提醒客户仅删除指向金刚云网关的那一条目标配置，切勿误关设备全局日志开关或原有审计转发。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>客户仍有等保审计期需短期查阅历史报告</strong>
+                    提前在 05-02 导出全部离线 PDF/HTML 交付包；若合同约定了只读保留窗，明确只读截止日后自动关闭访问。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>停采后复核 CSC 数据监控归零</strong>
+                    核查 <code>数据监控</code> 与网关流量均已停止接收该客户新数据，防止“名义停服、后台仍在持续吃存储和带宽”。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>安全运营</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>实施工程师、平台运维、客户经理</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>接收风险交底清单、在云控制台吊销我方只读 AK/SK、移除设备 Syslog 转发并确认业务正常</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>05-02 终版剩余风险底稿与 CSC 资产风险</li>
+                      <li>STAGE 01 接入资产、设备与云权限台账</li>
+                      <li>合同数据保留与停服约定条款</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《退场风险交底清单》（已周知留痕）</li>
+                      <li>全链路停采与云权限回收核验记录</li>
+                      <li>历史数据到期销毁与账号停用排期记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">《退场风险交底清单》已准确覆盖全部未闭环中高危风险并书面周知客户</div>
+                  <div class="dod-item">云日志拉取、安全设备转发与主机日志上报已全部停止，CSC 数据监控核验归零</div>
+                  <div class="dod-item">我方后台已清理客户云凭据，并已书面提醒/确认客户侧完成 AK/SK 回收</div>
+                  <div class="dod-item">停采全过程未引发客户任何业务中断或原有日志功能异常</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁在未完成书面风险交底前草率撤出，避免客户后续发生安全事件时出现责任扯皮</span>
+                <span>严禁在停服后继续私自保留或使用客户云账号 AK/SK、只读 Token 或未授权持续采集日志</span>
+                <span>历史数据必须严格按协议期限处置，既不能提前误删客户约定保留期数据，也不能超期违规留存</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- GROUP C -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP C</span>
+        <h2>留存与归档</h2>
+        <span class="phase-desc">落实低功耗 Agent 静默保留（或按需彻底卸载），完成网关节点释放与客户档案沉淀，打通未来极速复购重连通道</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 05-04 -->
+        <details class="exec-step" id="step-05-04" data-lead="implementation" data-collab="sre delivery secops rd">
+          <summary>
+            <div class="step-num">05-04</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>Agent 保留与重连准备</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">按客户意愿将 Agent 切换为低功耗静默待机以保留快速重连能力（或彻底卸载），完成网关资源回收与退场全套归档。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：实施工程师</span>
+                <span class="meta-tag tag-place-ours">执行面：采集管理面 / 网关资源池 + 客户主机</span>
+                <span class="meta-tag tag-output">产出：《退场资源回收与重连归档单》</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 对照入口</span>
+                <span class="csc-pill">资产管理 → 服务器 <small>/asset-ledger/servers</small></span>
+                <span class="csc-pill">监控中心 → 数据监控 <small>/monitoring/data</small></span>
+                <span class="csc-pill">服务管理 → 客户服务 <small>/customer-service</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>当前 CSC 尚无“单租户 Agent 一键切低功耗待机 / 唤醒重连 / 卸载校验”页面能力；Agent 静默切换或卸载清理由实施工程师与平台运维通过采集管理面/标准化脚本操作并留存核验台账。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>分支 A · 客户同意保留（推荐）：切换 Agent 至低功耗静默待机态：</strong>在征得客户书面同意的前提下，将客户主机 Agent 统一切换为<strong>停采低功耗静默模式</strong>——停止所有日志文件读取与业务数据外发、关闭高频指标采集、仅保留极低资源占用（CPU/内存与网络开销接近零）的轻量待机配置，并同步告知客户<strong>随时可自查资源占用及随时一键彻底卸载的方法</strong>，确保透明可信。</li>
+                  <li><strong>分支 B · 客户要求彻底清除（合规强管控）：执行全量卸载与零残留核验：</strong>若客户明确要求彻底清理，提供标准化一键卸载命令，协助客户运维按 <code>服务器</code> 台账逐台执行卸载，核验无残留进程、无开机自启服务、无残留定时任务或临时日志占满磁盘，并将卸载完成清单反馈客户确认。</li>
+                  <li><strong>回收网关与平台侧计算/槽位资源：</strong>对照 <code>STAGE 01</code> 网关部署模式执行对应回收——
+                    ① <strong>我方在客户同区域自建网关 / 官方托管槽位</strong>：由平台运维在停采确认后按排期停止网关实例、注销路由配置并释放云主机/槽位资源，防止产生闲置计费；
+                    ② <strong>客户侧申请机器部署的网关</strong>：协助客户停止并卸载网关容器/服务，同步清理对应端口安全组放通规则，释放客户自有机资源。</li>
+                  <li><strong>沉淀可复用的“快速重连档案”：</strong>将脱敏后的客户架构画像（非敏感网络拓扑摘要、曾接入的日志源类型与已适配的 WPL/OML 规则清单、历史风险特征及静默 Agent 清单）归档至内部客户档案库；一旦客户未来在官网或联系客户经理复购重启，可直接复用历史画像与静默 Agent 极速恢复接入，大幅压缩 <code>STAGE 01</code> 周期。</li>
+                  <li><strong>正式退场周知与礼貌告别：</strong>客户经理汇总《退场与资源回收完成确认》（写明停采生效、凭据已清理、Agent 处置状态、网关已回收及未来随时复连方式），<strong>内部闭环并向客户书面周知</strong>；按客户习惯保留低打扰联系通道（如仅保留客户经理对接，经同意后再归档或退出专项服务群）。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">Agent 与网关处置对照</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-green">
+                    <strong>低功耗静默保留（首选复购通道）</strong>
+                    严格做到“零日志外发、极低资源占用、随时可验证可卸载”，未来客户回归时只需重新下发配置即可快速重连上线。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>彻底卸载（金融/政务等强合规客户）</strong>
+                    不强劝保留；第一时间交付一键卸载脚本并配合逐台验收到无进程/无自启/无残留，用坦荡专业赢得下一次合作机会。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>我方自建区域网关 / 托管槽位回收</strong>
+                    确认停采归零后 7 天内由平台运维完成实例释放与台账销号，避免持续空烧云资源成本。
+                  </div>
+                  <div class="branch-card branch-red">
+                    <strong>客户侧自供网关主机清理</strong>
+                    须协助客户停服卸载并提醒撤销当初为网关放通的公网/内网安全组入站端口，不给客户留下多余开放端口。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>平台运维、客户经理、安全运营、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>确认 Agent 处置结果、清理客户侧网关主机及对应安全组端口</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>05-01 登记的 Agent 处置意愿</li>
+                      <li>05-03 停采归零核验记录</li>
+                      <li>STAGE 01 网关与主机部署台账</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>Agent 静默待机或彻底卸载核验清单</li>
+                      <li>网关实例/托管槽位回收销号记录</li>
+                      <li>《客户快速重连归档档案》（脱敏）与退场完成周知</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">主机 Agent 已按客户意愿完成低功耗静默切换（零采集外发）或彻底卸载（零残留）</div>
+                  <div class="dod-item">我方自建/托管网关节点已完成注销释放，客户侧网关主机与放通端口已协助清理</div>
+                  <div class="dod-item">脱敏版客户重连档案已归档，支持未来复购时快速复用规则与重连恢复</div>
+                  <div class="dod-item">《退场与资源回收完成确认》已完成内部闭环并向客户书面周知</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>保留低功耗静默 Agent 必须事先征得客户明确同意且严禁偷偷外发任何业务日志，否则构成严重合规事故</span>
+                <span>严禁遗忘回收我方自建区域网关或托管节点，避免退订客户长期产生隐性云资源账单</span>
+                <span>归档的复购重连档案严禁包含客户密钥、真实凭据或未脱敏业务日志</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. Stage Exit Gate -->
+    <section class="exit-gate">
+      <div>
+        <h2>阶段出口门禁（Exit Gate）</h2>
+        <p>以下 6 项硬条件全部达标，即视为 <strong>STAGE 05 结束</strong> 圆满闭环，实现体面退场与复购通道留存：</p>
+        <div class="gate-grid">
+          <div class="gate-item">退订范围、停费日与 1 个月过渡期时间表已书面确认，退订原因已客观复盘留档</div>
+          <div class="gate-item">已完成 1 个月过渡期兜底守护，并将历史服务报告、事件报告与合规证据归档交付客户</div>
+          <div class="gate-item">《退场风险交底清单》已准确覆盖未闭环风险并向客户书面周知，责任边界清晰</div>
+          <div class="gate-item">主机、云服务与安全设备采集已全部停止且 CSC 数据监控归零，客户云 AK/SK 已回收</div>
+          <div class="gate-item">Agent 已按客户意愿完成低功耗静默保留（零外发）或彻底卸载（零残留），业务零影响</div>
+          <div class="gate-item">网关节点/托管槽位已完成释放销号，脱敏快速重连档案已归档并向客户完成退场周知</div>
+        </div>
+      </div>
+
+      <a class="next-stage-card" href="index.html">
+        <small>全生命周期闭环 · 5 / 5 阶段</small>
+        <strong>返回全流程总览 →</strong>
+        <span>已完成「部署 → 诊断 → 改进 → 持续运营 → 结束」完整闭环；客户后续回归复购时，可基于留存档案快速重启 STAGE 01。</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      金刚云 · 客户接入标准执行指南 ｜ STAGE 05 结束 ｜ 体面退场并保留快速重连复购通道
+    </footer>
+
+  </main>
+
+  <script>
+    const roleChips = [...document.querySelectorAll('.role-chip')];
+    const stepCards = [...document.querySelectorAll('.exec-step')];
+    const roleSummary = document.getElementById('roleSummary');
+
+    function applyRoleFilter(role) {
+      roleChips.forEach(c => c.classList.toggle('active', c.dataset.role === role));
+
+      if (role === 'all') {
+        stepCards.forEach(step => {
+          step.classList.remove('role-lead', 'role-collab', 'role-dim');
+        });
+        roleSummary.classList.remove('visible');
+        roleSummary.textContent = '';
+        return;
+      }
+
+      let leadCount = 0;
+      let collabCount = 0;
+
+      stepCards.forEach(step => {
+        const isLead = step.dataset.lead === role;
+        const collabs = (step.dataset.collab || '').split(' ').filter(Boolean);
+        const isCollab = !isLead && collabs.includes(role);
+
+        step.classList.toggle('role-lead', isLead);
+        step.classList.toggle('role-collab', isCollab);
+        step.classList.toggle('role-dim', !isLead && !isCollab);
+
+        if (isLead) leadCount++;
+        if (isCollab) collabCount++;
+      });
+
+      const activeLabel = roleChips.find(c => c.dataset.role === role)?.textContent || '';
+      const parts = [];
+      if (leadCount) parts.push(`主责 ${leadCount} 步`);
+      if (collabCount) parts.push(`协作 ${collabCount} 步`);
+      roleSummary.textContent = `${activeLabel}：${parts.join(' · ') || '暂无直接步骤'}`;
+      roleSummary.classList.add('visible');
+    }
+
+    roleChips.forEach(chip => {
+      chip.addEventListener('click', () => applyRoleFilter(chip.dataset.role));
+    });
+
+    // Blueprint route node click -> expand target step & subtle focus pulse
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.jump;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.remove('pulse');
+        void target.offsetWidth;
+        target.classList.add('pulse');
+      });
+    });
+
+    document.getElementById('expandAll').addEventListener('click', () => {
+      stepCards.forEach(s => { s.open = true; });
+    });
+
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      stepCards.forEach(s => { s.open = false; });
+    });
+
+    // Expand all steps when printing, restore afterwards
+    let savedOpenState = [];
+    window.addEventListener('beforeprint', () => {
+      savedOpenState = stepCards.map(s => s.open);
+      stepCards.forEach(s => { s.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      stepCards.forEach((s, i) => { s.open = savedOpenState[i] ?? false; });
+    });
+  </script>
+</body>
+</html>

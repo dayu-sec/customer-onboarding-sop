@@ -364,13 +364,14 @@
 
     .route-grid {
       display: grid;
-      grid-template-columns: 0.92fr 1.05fr 1.05fr 1.18fr;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.18fr);
       gap: 14px;
       align-items: stretch;
     }
 
     .route-col {
       position: relative;
+      min-width: 0;
       background: var(--surface-subtle);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
@@ -441,6 +442,7 @@
       gap: 7px;
       flex: 1;
       justify-content: center;
+      min-width: 0;
     }
 
     .route-node {
@@ -448,6 +450,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
       padding: 9px 10px;
       border-radius: 10px;
       background: var(--surface);
@@ -466,6 +469,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .route-node-left > div {
       min-width: 0;
     }
 
@@ -2026,7 +2034,7 @@
                 <dl class="role-kv">
                   <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
                   <div class="role-kv-row"><dt>协作</dt><dd>客户经理、架构师、平台运维</dd></div>
-                  <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人（审批）、运维、网络管理员</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人、运维、网络管理员</dd></div>
                 </dl>
               </div>
 
@@ -2204,7 +2212,7 @@
       <div><h4 class="sub-title">接入策略与分支</h4><div class="branch-grid"><div class="branch-card branch-green"><strong>已适配主机</strong>直接试点后分批推广。</div><div class="branch-card branch-orange"><strong>未适配主机</strong>等待研发版本验证后增量接入，不阻塞主线。</div><div class="branch-card branch-blue"><strong>办公终端（如涉及）</strong>内网部署办公侧安全控制器，逻辑与服务器侧一致。</div><div class="branch-card branch-blue"><strong>主机审计日志</strong>使用标准审计基线，不随意复制非标规则。</div></div></div>
     </div>
     <div class="exec-side">
-      <div class="side-section"><h4 class="sub-title">角色协同</h4><dl class="role-kv"><div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div><div class="role-kv-row"><dt>协作</dt><dd>研发工程师（解析排障）、平台运维</dd></div><div class="role-kv-row"><dt>客户侧</dt><dd>运维配合主机执行与授权</dd></div></dl></div>
+      <div class="side-section"><h4 class="sub-title">角色协同</h4><dl class="role-kv"><div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div><div class="role-kv-row"><dt>协作</dt><dd>研发工程师、平台运维</dd></div><div class="role-kv-row"><dt>客户侧</dt><dd>运维配合主机执行与授权</dd></div></dl></div>
       <div class="side-section"><h4 class="sub-title">输入与产出</h4><div class="io-grid"><div class="io-col"><h5>输入材料</h5><ul><li>网关签发的安装码</li><li>目标主机清单</li><li>已验证的规则版本</li><li>标准审计基线（如需要）</li></ul></div><div class="io-col"><h5>阶段产出</h5><ul><li>Agent 在线清单</li><li>客户 ID 绑定记录</li><li>采集项授权记录</li><li>样本与上行回执</li></ul></div></div></div>
       <div class="side-section"><h4 class="sub-title">过关验收标准</h4><div class="dod-list"><div class="dod-item">目标 Agent 全部在线且心跳稳定</div><div class="dod-item">真实样本与上行回执正常</div><div class="dod-item">解析规则加载并回放验证通过</div><div class="dod-item">无大面积丢弃、重复或解析失败</div></div></div>
     </div>
@@ -2243,14 +2251,14 @@
     <div class="step-num">01-09</div>
     <div class="step-head-main">
       <div class="step-title-row"><h3>非云安全设备与软件接入</h3><span class="role-flag lead-flag">本角色主责</span><span class="role-flag collab-flag">本角色协作</span></div>
-      <p class="step-desc">接入客户自建或软件形态的安全设备，如软件 WAF、防火墙、IDS/IPS、堡垒机、DLP、数据库审计等。</p>
+      <p class="step-desc">wparse 具备通用 Syslog / TCP / HTTP / Kafka 接入能力，但通用安全设备解析包有限；未适配设备需提供型号、版本和脱敏原始日志样本，研发补充规则并回放验证后再接入。</p>
       <div class="step-meta-row"><span class="meta-tag tag-owner">主责：实施工程师</span><span class="meta-tag tag-place-client">地点：客户机房 / VPC / 主机</span><span class="meta-tag tag-output">产出：非云安全设备接入台账 + 日志上行</span></div>
     </div>
     <div class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
   </summary>
   <div class="exec-body">
     <div class="exec-main">
-      <div><h4 class="sub-title">标准操作步骤</h4><ol class="flow-list"><li><strong>确认设备形态与版本</strong>：区分硬件设备、虚拟机、主机软件和容器化部署，记录厂商、型号、版本与日志格式。</li><li><strong>确认日志外发方式</strong>：优先使用 Syslog，其次文件采集、API 或 Kafka；同一日志源只选择一种主通道，避免重复。</li><li><strong>配置外发与网络放通</strong>：将设备日志发送到 D 端网关，按变更窗口配置防火墙、安全组和证书。</li><li><strong>验证样本与解析</strong>：抽查真实样本、时间戳、tenant_id 和关键字段，确认解析规则命中且无重复入库。</li><li><strong>登记资产与日志源</strong>：将设备、软件实例、日志类型、采集方式和负责人登记到接入台账。</li></ol></div>
+      <div><h4 class="sub-title">标准操作步骤</h4><ol class="flow-list"><li><strong>先查兼容矩阵</strong>：确认设备是否已有现成 WPL / OML；已适配直接配置外发，未适配需提供厂商、型号、版本和 20～50 条脱敏原始日志样本，由研发补充规则并回放验证。</li><li><strong>确认设备形态与版本</strong>：区分硬件设备、虚拟机、主机软件和容器化部署，记录厂商、型号、版本与日志格式。</li><li><strong>确认日志外发方式</strong>：优先使用 Syslog，其次文件采集、API 或 Kafka；同一日志源只选择一种主通道，避免重复。</li><li><strong>配置外发与网络放通</strong>：将设备日志发送到 D 端网关，按变更窗口配置防火墙、安全组和证书。</li><li><strong>验证样本与解析</strong>：抽查真实样本、时间戳、tenant_id 和关键字段，确认解析规则命中且无重复入库。</li><li><strong>登记资产与日志源</strong>：将设备、软件实例、日志类型、采集方式和负责人登记到接入台账。</li></ol></div>
       <div><h4 class="sub-title">接入策略与分支</h4><div class="branch-grid"><div class="branch-card branch-blue"><strong>Syslog 设备</strong>同一设备仅启用 TCP 或 UDP 之一，严禁双开重复。</div><div class="branch-card branch-green"><strong>软件 WAF / 主机软件</strong>按文件或 Syslog 接入，确认日志路径与轮转。</div><div class="branch-card branch-blue"><strong>API / Kafka 设备</strong>确认接口权限、topic 与消费组。</div><div class="branch-card branch-orange"><strong>无法导出日志</strong>记录原因，评估改造或本期不接入。</div></div></div>
     </div>
     <div class="exec-side">
@@ -2292,7 +2300,7 @@
                   <li><strong>逐层内部验收留证</strong>：依次核查源主机/设备 → Agent → D 端网关 → 中心接入与入库 → 控制台页面，确保每层都有真实数据流转证据。</li>
                   <li><strong>核验数据质量与安全边界</strong>：抽查租户归属正确性、时间戳准确度、解析成功率、脱敏效果及多租户严格隔离，无跨租户泄露。</li>
                   <li><strong>客户侧成果演示确认</strong>：向客户演示已覆盖资产清单、日志可检索性及基础安全告警连通性，同步首批覆盖范围与待补齐项。</li>
-                  <li><strong>签收验收单并移交诊断</strong>：双方签署《部署阶段验收单》，将遗留项（如待研发适配设备）明确责任人与截止日，正式移交服务小团队进入 <strong>STAGE 02 诊断</strong>。</li>
+                  <li><strong>形成验收单并周知客户</strong>：验收单在我方内部闭环，将遗留项（如待研发适配设备）明确责任人与截止日，并向客户周知验收结果，正式移交服务小团队进入 <strong>STAGE 02 诊断</strong>。</li>
                 </ol>
               </div>
 
@@ -2301,11 +2309,11 @@
                 <div class="branch-grid">
                   <div class="branch-card branch-green">
                     <strong>全面通过 · 正常移交</strong>
-                    签署验收单，同步台账与运维联系人，正式进入“02 诊断”阶段。
+                    验收单内部闭环，向客户周知结果，同步台账与运维联系人，正式进入“02 诊断”阶段。
                   </div>
                   <div class="branch-card branch-orange">
                     <strong>部分通过 · 先交后补</strong>
-                    已适配核心范围先行签收进入诊断，未适配或受窗口限制项入遗留清单闭环跟踪。
+                    已适配核心范围先行内部闭环并周知客户，未适配或受窗口限制项入遗留清单闭环跟踪。
                   </div>
                   <div class="branch-card branch-red">
                     <strong>验收不通过 · 阻断修复</strong>
@@ -2320,8 +2328,8 @@
                 <h4 class="sub-title">角色协同</h4>
                 <dl class="role-kv">
                   <div class="role-kv-row"><dt>主责</dt><dd>客户经理</dd></div>
-                  <div class="role-kv-row"><dt>协作</dt><dd>实施工程师、平台运维、安全运营（接手方）</dd></div>
-                  <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人确认签收</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>实施工程师、平台运维、安全运营</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人知悉验收结果</dd></div>
                 </dl>
               </div>
 
@@ -2352,7 +2360,7 @@
                 <div class="dod-list">
                   <div class="dod-item">目标集合内全部探针与数据源部署完成</div>
                   <div class="dod-item">多租户隔离、敏感字段脱敏与告警链路验证通过</div>
-                  <div class="dod-item">客户签署验收单，安全运营团队完成接手</div>
+                  <div class="dod-item">验收单内部闭环并向客户周知，安全运营团队完成接手</div>
                 </div>
               </div>
             </div>
@@ -2380,7 +2388,7 @@
           <div class="gate-item">网关“一实例一客户”绑定与 TLS 校验通过</div>
           <div class="gate-item">端到端数据入库准确，无大面积丢数与解析失败</div>
           <div class="gate-item">多租户数据隔离与端侧脱敏验证通过</div>
-          <div class="gate-item">《部署验收单》与《接入台账》双方确认</div>
+          <div class="gate-item">《部署验收单》与《接入台账》内部闭环，并向客户周知</div>
           <div class="gate-item">遗留项均有唯一负责人、闭环排期与跟进机制</div>
         </div>
       </div>

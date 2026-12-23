@@ -1,3 +1,2263 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAGE 03 改进 · 金刚云接入步骤</title><style>:root{--bg:#f6f8fc;--surface:rgba(255,255,255,.86);--surface-solid:#fff;--surface-soft:#f8faff;--text:#111827;--text-soft:#344054;--muted:#7b8497;--line:rgba(15,23,42,.08);--primary:#4f46e5;--primary-2:#7c6cf5;--primary-soft:#eef0ff;--success:#0f9f76;--success-soft:#e8f8f2;--warning:#d97706;--warning-soft:#fff7e8;--danger:#e11d48;--danger-soft:#fff0f3;--info:#0891b2;--info-soft:#e8f8fc;--radius-lg:26px;--radius:18px;--radius-sm:12px;--shadow-sm:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04);--shadow-md:0 18px 50px rgba(30,41,59,.10);--shadow-primary:0 18px 45px rgba(79,70,229,.24)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 84% 4%,rgba(124,108,245,.11),transparent 26%),radial-gradient(circle at 4% 30%,rgba(8,145,178,.07),transparent 22%),var(--bg);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:24px;padding:12px 30px;background:rgba(255,255,255,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(24px)}.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:850;font-size:17px;background:linear-gradient(135deg,#6366f1,#4338ca);box-shadow:0 10px 24px rgba(79,70,229,.24)}.brand-title{font-size:14px;font-weight:760;letter-spacing:-.01em}.brand-sub{font-size:10px;color:#98a2b3;margin-top:1px;letter-spacing:.04em}.menu{display:flex;align-items:center;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{position:relative;padding:8px 12px;border-radius:10px;color:#667085;font-size:12px;font-weight:600;white-space:nowrap;transition:.18s ease}.menu a:hover{color:var(--primary);background:rgba(79,70,229,.06)}.menu a.active{color:var(--primary);background:var(--primary-soft)}.menu a.active:after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:99px;background:var(--primary)}.print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#475467;border-radius:10px;padding:8px 12px;font-size:11.5px;font-weight:650;cursor:pointer}.print-btn:hover{color:var(--primary);border-color:rgba(79,70,229,.25)}.page{max-width:1280px;margin:0 auto;padding:30px;display:grid;gap:26px}.hero{position:relative;overflow:hidden;isolation:isolate;padding:40px 42px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#171942 0%,#312e81 48%,#4f46e5 100%);box-shadow:var(--shadow-primary)}.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:-130px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}.hero:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;left:36%;bottom:-300px;border-radius:50%;border:75px solid rgba(255,255,255,.06)}.eyebrow{color:#c7d2fe;font-size:10.5px;font-weight:750;letter-spacing:.18em}.hero h1{margin:12px 0 10px;font-size:clamp(29px,3.4vw,44px);line-height:1.16;letter-spacing:-.04em;font-weight:790}.hero p{margin:0;max-width:900px;color:#dbe3ff;font-size:14px;line-height:1.85}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-meta span{padding:6px 11px;border-radius:999px;color:#e7ebff;font-size:11px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12.5px}.pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}.pill.gray{color:#98a2b3;background:#f2f4f7}.pill.blue{color:var(--primary);background:var(--primary-soft)}.pill.green{color:var(--success);background:var(--success-soft)}.stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.stage-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:230px;padding:22px 19px;border-radius:20px;transition:.2s ease}.stage-card:after{content:"↗";position:absolute;right:18px;bottom:16px;color:#c7cdda;font-size:17px;transition:.2s ease}.stage-card:hover{transform:translateY(-5px);border-color:rgba(79,70,229,.22);box-shadow:var(--shadow-md)}.stage-card:hover:after{color:var(--primary);transform:translate(2px,-2px)}.stage-card .stage-no{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;color:#fff;font-size:12px;font-weight:800;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 9px 20px rgba(79,70,229,.2)}.stage-card h3{margin:18px 0 7px;font-size:19px;letter-spacing:-.02em}.stage-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.75}.stage-card .count{margin-top:auto;padding-top:18px;color:var(--primary);font-size:11px;font-weight:700}.stage-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 18px;border-radius:15px;background:rgba(255,255,255,.72);border:1px solid var(--line)}.stage-path a{padding:6px 10px;border-radius:9px;color:#667085;font-size:11.5px;font-weight:650}.stage-path a:hover{color:var(--primary);background:var(--primary-soft)}.stage-path a.active{color:#fff;background:linear-gradient(135deg,var(--primary-2),var(--primary));box-shadow:0 8px 18px rgba(79,70,229,.2)}.stage-path span{color:#cbd2df;font-size:12px}.steps{display:grid;gap:14px}.step-detail{overflow:hidden;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:.2s ease}.step-detail[open]{border-color:rgba(79,70,229,.18);box-shadow:0 16px 40px rgba(30,41,59,.08)}.step-detail summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px 22px}.step-detail summary::-webkit-details-marker{display:none}.step-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--primary);background:var(--primary-soft);font-size:11px;font-weight:800;letter-spacing:.05em}.step-summary h3{margin:0 0 4px;font-size:16px;letter-spacing:-.015em}.step-summary p{margin:0;color:var(--muted);font-size:12.5px}.chevron{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#98a2b3;background:#f5f7fa;transition:.2s ease}.step-detail[open] .chevron{transform:rotate(180deg);color:var(--primary);background:var(--primary-soft)}.step-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 22px 22px 92px}.placeholder{padding:17px;border:1px dashed rgba(100,116,139,.22);border-radius:14px;background:linear-gradient(145deg,rgba(248,250,252,.92),rgba(255,255,255,.72));color:#98a2b3;font-size:12.5px;line-height:1.75}.placeholder strong{display:block;color:#475467;margin-bottom:5px;font-size:12.5px}.callout{padding:17px 19px;border-radius:16px;font-size:12.5px;line-height:1.75;background:var(--warning-soft);border:1px solid rgba(217,119,6,.14);color:#92400e}.callout strong{display:block;margin-bottom:4px;color:#7c2d12}.footer{padding:8px 30px 32px;color:#a0a8b8;font-size:11px;text-align:center}@media(max-width:1100px){.stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topnav{gap:14px;padding:11px 20px}.brand-sub{display:none}}@media(max-width:820px){.topnav{flex-wrap:wrap;gap:10px;padding:11px 16px}.menu{order:3;width:100%;margin-left:0;padding-bottom:2px}.print-btn{margin-left:auto}.page{padding:20px 16px}.hero{padding:32px 24px;border-radius:22px}.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.step-body{grid-template-columns:1fr;padding-left:22px}.step-detail summary{grid-template-columns:46px minmax(0,1fr) auto;padding:18px;gap:12px}.step-badge{width:40px;height:40px}.section-head{align-items:flex-start;flex-direction:column}}@media(max-width:560px){.stage-grid{grid-template-columns:1fr}.stage-card{min-height:190px}.brand-title{font-size:13px}.hero h1{font-size:29px}.step-summary p{font-size:12px}}@media print{.topnav,.stage-path{display:none!important}.page{max-width:none;padding:0}.hero,.stage-card,.step-detail{box-shadow:none;break-inside:avoid}.step-body{display:grid!important}.step-detail:not([open]) .step-body{display:none!important}}
-</style></head><body><header class="topnav"><a class="brand" href="index.html"><div class="brand-mark">金</div><div><div class="brand-title">金刚云 · 接入步骤框架</div><div class="brand-sub">Customer Onboarding Steps</div></div></a><nav class="menu"><a href="index.html" class="">总览</a><a href="stage-01.html" class="">01 部署</a><a href="stage-02.html" class="">02 诊断</a><a href="stage-03.html" class="active">03 改进</a><a href="stage-04.html" class="">04 持续运营</a><a href="stage-05.html" class="">05 结束</a></nav><button class="print-btn" onclick="window.print()">打印 / PDF</button></header><main class="page"><section class="hero"><div class="eyebrow">STAGE 03 · 改进</div><h1>改进</h1><p>从发现风险走向收敛风险。本阶段共 3 个步骤，点击步骤卡片展开查看待补充结构。</p><div class="hero-meta"><span>3 个步骤</span><span>细节待补充</span></div></section><div class="stage-path"><a href="stage-01.html" class="">01 部署</a><span>→</span><a href="stage-02.html" class="">02 诊断</a><span>→</span><a href="stage-03.html" class="active">03 改进</a><span>→</span><a href="stage-04.html" class="">04 持续运营</a><span>→</span><a href="stage-05.html" class="">05 结束</a></div><section><div class="section-head"><div><h2>阶段步骤</h2><p>步骤按执行顺序排列，后续逐项补充可落地细节。</p></div><span class="pill blue">STAGE 03</span></div><div class="steps"><details class="step-detail"><summary><div class="step-badge">03-01</div><div class="step-summary"><h3>改进项识别与优先级</h3><p>基于诊断结果识别改进项，确定优先级和目标。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details><details class="step-detail"><summary><div class="step-badge">03-02</div><div class="step-summary"><h3>改进方案确认</h3><p>与客户确认改进方案、责任分工和执行窗口。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details><details class="step-detail"><summary><div class="step-badge">03-03</div><div class="step-summary"><h3>改进实施与复测</h3><p>实施改进动作并复测，确认风险收敛和效果达成。</p></div><div class="chevron">⌄</div></summary><div class="step-body"><div class="placeholder"><strong>步骤目标</strong>明确本步骤要达成什么结果，以及完成后的状态。</div><div class="placeholder"><strong>负责角色</strong>明确主责角色、协作角色和审批角色。</div><div class="placeholder"><strong>前置条件</strong>列出进入本步骤前必须满足的条件。</div><div class="placeholder"><strong>输入材料</strong>列出所需资料、权限、样本或工具。</div><div class="placeholder"><strong>操作步骤</strong>按顺序拆解为可执行、可检查的操作动作。</div><div class="placeholder"><strong>输出物</strong>明确本步骤结束后应形成的文档、配置或记录。</div><div class="placeholder"><strong>验收标准</strong>定义可验证的完成标准和异常处理方式。</div><div class="placeholder"><strong>常见问题</strong>记录执行过程中的典型问题、原因和处理建议。</div></div></details></div></section><div class="callout"><strong>阶段出口</strong>双方确认阶段性改进目标与执行计划。</div><footer class="footer">金刚云 · 客户接入步骤框架｜STAGE 03 改进</footer></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 改进 · 金刚云客户接入工作指导</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-tinted: #f4f6ff;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #eef2f7;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+
+      --info: #0369a1;
+      --info-soft: #f0f9ff;
+      --info-border: #bae6fd;
+
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 88% -8%, rgba(79, 70, 229, 0.08), transparent 65%),
+        radial-gradient(700px 380px at 6% 14%, rgba(14, 165, 233, 0.05), transparent 60%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* ===== Top Navigation ===== */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 62px;
+      padding: 0 28px;
+      background: rgba(255, 255, 255, 0.86);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu a {
+      position: relative;
+      padding: 7px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.16s ease, background 0.16s ease;
+    }
+
+    .menu a:hover {
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.06);
+    }
+
+    .menu a.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .print-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .print-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ===== Main Container ===== */
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ===== Stage Header ===== */
+    .stage-header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stage-version {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stage-header h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .stage-header .lead {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 920px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .meta-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* ===== Execution Blueprint (3-Group Route Map) ===== */
+    .blueprint {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 20px 22px 22px;
+    }
+
+    .blueprint-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .blueprint-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .blueprint-head p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .place-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot-cloud { background: #0284c7; }
+    .dot-ours { background: #4f46e5; }
+    .dot-client { background: #d97706; }
+
+    .route-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .route-col {
+      position: relative;
+      min-width: 0;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route-col:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #94a3b8;
+      z-index: 2;
+    }
+
+    .route-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .group-letter {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .parallel-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--info);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .route-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .route-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: all 0.16s ease;
+    }
+
+    .route-node:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-tinted);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .route-node-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .route-node-left > div {
+      min-width: 0;
+    }
+
+    .place-bar {
+      width: 3px;
+      height: 28px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .bar-client { background: #d97706; }
+    .bar-ours { background: #4f46e5; }
+    .bar-cloud { background: #0284c7; }
+
+    .route-node-no {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .route-node-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .route-node-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .route-node-owner {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== Role Filter Bar ===== */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .role-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .role-chip {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .role-chip:hover {
+      background: var(--surface-subtle);
+      color: var(--primary);
+    }
+
+    .role-chip.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+    }
+
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .role-summary {
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .role-summary.visible {
+      display: inline-flex;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ===== Phase Sections ===== */
+    .phase {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 2px 2px;
+      flex-wrap: wrap;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .phase-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .phase-head .phase-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .phase-line {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      min-width: 40px;
+    }
+
+    /* ===== Executable Step Accordion ===== */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exec-step {
+      scroll-margin-top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .exec-step[open] {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .exec-step.role-lead {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.14), var(--shadow-sm);
+    }
+
+    .exec-step.role-collab {
+      border-color: #93c5fd;
+    }
+
+    .exec-step.role-dim {
+      opacity: 0.34;
+    }
+
+    .exec-step.role-dim:hover {
+      opacity: 0.78;
+    }
+
+    .exec-step.pulse {
+      animation: focusPulse 1.1s ease;
+    }
+
+    @keyframes focusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.12); }
+      100% { box-shadow: var(--shadow-md); }
+    }
+
+    .exec-step summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      transition: background 0.15s ease;
+    }
+
+    .exec-step summary:hover {
+      background: #fafbff;
+    }
+
+    .exec-step[open] summary {
+      background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .exec-step summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(79, 70, 229, 0.12);
+    }
+
+    .exec-step[open] .step-num {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-head-main {
+      min-width: 0;
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-row h3 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .role-flag {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .exec-step.role-lead .role-flag.lead-flag {
+      display: inline-flex;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .exec-step.role-collab .role-flag.collab-flag {
+      display: inline-flex;
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid var(--info-border);
+    }
+
+    .step-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .tag-owner {
+      background: var(--primary-soft);
+      color: #3730a3;
+      border-color: rgba(79, 70, 229, 0.14);
+    }
+
+    .tag-place-client {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .tag-place-ours {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border-color: var(--line);
+    }
+
+    .tag-place-cloud {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: var(--info-border);
+    }
+
+    .tag-output {
+      background: var(--success-soft);
+      color: #065f46;
+      border-color: var(--success-border);
+    }
+
+    .chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-soft);
+      transition: transform 0.2s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .exec-step[open] .chevron {
+      transform: rotate(180deg);
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* ===== Step Body: Clean 2-Column Split ===== */
+    .exec-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.92fr);
+    }
+
+    .exec-main {
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .exec-side {
+      padding: 22px 24px;
+      background: var(--surface-subtle);
+      border-left: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* CSC Page Entry Strip */
+    .csc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 8px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--info-soft);
+      border: 1px solid var(--info-border);
+    }
+
+    .csc-strip-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--info);
+      margin-right: 2px;
+    }
+
+    .csc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid #bae6fd;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0c4a6e;
+    }
+
+    .csc-pill small {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .csc-gap-note {
+      width: 100%;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 6px 10px;
+      line-height: 1.55;
+    }
+
+    .csc-gap-note strong {
+      color: #78350f;
+    }
+
+    .sub-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 12px;
+    }
+
+    .sub-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Numbered Timeline Flow */
+    .flow-list {
+      counter-reset: step;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .flow-list::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 14px;
+      bottom: 14px;
+      width: 1.5px;
+      background: var(--line);
+    }
+
+    .flow-list li {
+      position: relative;
+      counter-increment: step;
+      padding-left: 34px;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+    }
+
+    .flow-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .flow-list li strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    /* Decision Branches */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .branch-card {
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-left-width: 3.5px;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .branch-card strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .branch-green { border-left-color: var(--success); background: #f4fdf9; }
+    .branch-green strong { color: #065f46; }
+
+    .branch-orange { border-left-color: #d97706; background: #fffcf2; }
+    .branch-orange strong { color: #92400e; }
+
+    .branch-red { border-left-color: var(--danger); background: #fff5f7; }
+    .branch-red strong { color: #9f1239; }
+
+    .branch-blue { border-left-color: var(--primary); background: #f6f7ff; }
+    .branch-blue strong { color: #3730a3; }
+
+    /* Side Panel Sections */
+    .side-section + .side-section {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .role-kv {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+    }
+
+    .role-kv-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 8px;
+      font-size: 12.8px;
+      line-height: 1.55;
+    }
+
+    .role-kv-row dt {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .role-kv-row dd {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .io-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .io-col h5 {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .io-col ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .io-col li + li {
+      margin-top: 3px;
+    }
+
+    .dod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .dod-item {
+      position: relative;
+      padding-left: 20px;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .dod-item::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    /* Full-width Redline Footer inside each Step */
+    .step-redline {
+      grid-column: 1 / -1;
+      padding: 13px 24px;
+      background: var(--danger-soft);
+      border-top: 1px solid var(--danger-border);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .step-redline-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--danger);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-redline-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 12.5px;
+      color: #881337;
+    }
+
+    .step-redline-items span {
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .step-redline-items span::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    /* ===== Exit Gate ===== */
+    .exit-gate {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+      border: 1px solid var(--success-border);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.6fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .exit-gate h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #064e3b;
+    }
+
+    .exit-gate p {
+      margin: 0;
+      font-size: 13px;
+      color: #335c50;
+    }
+
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 20px;
+      margin-top: 14px;
+    }
+
+    .gate-item {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0f3d2e;
+    }
+
+    .gate-item::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .next-stage-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .next-stage-card:hover {
+      border-color: var(--primary-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .next-stage-card small {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .next-stage-card strong {
+      font-size: 16px;
+      color: var(--primary);
+    }
+
+    .next-stage-card span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 6px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1080px) {
+      .route-grid {
+        grid-template-columns: 1fr;
+      }
+      .route-col:not(:last-child)::after {
+        display: none;
+      }
+      .exec-body {
+        grid-template-columns: 1fr;
+      }
+      .exec-side {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+      }
+      .exit-gate {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .topnav {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 18px;
+        gap: 10px;
+      }
+      .menu {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        padding-bottom: 2px;
+      }
+      .print-btn {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 18px 16px 40px;
+      }
+      .stage-header {
+        padding: 22px 20px;
+      }
+      .branch-grid,
+      .io-grid,
+      .gate-grid {
+        grid-template-columns: 1fr;
+      }
+      .exec-step summary {
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        padding: 16px;
+        gap: 12px;
+      }
+      .step-num {
+        width: 44px;
+        height: 44px;
+        font-size: 12px;
+      }
+      .exec-main,
+      .exec-side {
+        padding: 18px 16px;
+      }
+      .step-redline {
+        padding: 12px 16px;
+      }
+      .bar-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media print {
+      .topnav,
+      .control-bar {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+      .stage-header,
+      .blueprint,
+      .exec-step,
+      .exit-gate {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .exec-step.role-dim {
+        opacity: 1;
+      }
+      .exec-step:not([open]) .exec-body {
+        display: grid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">金</div>
+      <div>
+        <div class="brand-title">金刚云 · 客户接入 SOP</div>
+        <div class="brand-sub">Customer Onboarding Guide</div>
+      </div>
+    </a>
+    <nav class="menu">
+      <a href="index.html">总览</a>
+      <a href="stage-01.html">01 部署</a>
+      <a href="stage-02.html">02 诊断</a>
+      <a href="stage-03.html" class="active">03 改进</a>
+      <a href="stage-04.html">04 持续运营</a>
+      <a href="stage-05.html">05 结束</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  </header>
+
+  <main class="page">
+
+    <!-- 1. Stage Header -->
+    <section class="stage-header">
+      <div>
+        <div class="stage-kicker">
+          <span class="stage-tag">STAGE 03 · 改进</span>
+          <span class="stage-version">聚焦客户侧安全架构与防线建设 · 对照 CSC v1.2</span>
+        </div>
+        <h1>基于诊断证据，推动客户落地网络、暴露面与防护体系改进</h1>
+        <p class="lead">
+          紧扣 <strong>STAGE 02 诊断</strong> 在 <strong>CSC（企业安全中心）</strong> 暴露出的真实安全问题，推动客户围绕 <strong>暴露面治理、网络区域划分、安全组最小权限建设、安全防护产品补齐（WAF / 主机安全 / 云防火墙 / 堡垒机等）</strong> 四大核心方向落地实质性安全建设，并在 CSC 中逐项复测确认风险收敛。
+        </p>
+        <div class="header-meta">
+          <span class="meta-chip"><strong>5</strong> 个标准步骤</span>
+          <span class="meta-chip"><strong>3</strong> 组推进（B 组 3 条改进线可并行）</span>
+          <span class="meta-chip"><strong>5</strong> 类角色协同</span>
+          <span class="meta-chip">核心抓手：<strong>暴露面 / 分域 / 安全组 / 防护产品</strong></span>
+          <span class="meta-chip">闭环方式：<strong>复测确认后内部闭环并向客户周知</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Execution Blueprint (3-Group Route Map) -->
+    <section class="blueprint">
+      <div class="blueprint-head">
+        <div>
+          <h2>客户安全改进路线图（对照 CSC 风险与拓扑视图）</h2>
+          <p>点击任意步骤节点直接定位并展开；先对齐改进方案与采购建议，再按客户维护窗口并行推进三大核心改进域，最后在 CSC 实景复测闭环。</p>
+        </div>
+        <div class="place-legend">
+          <span class="legend-pill"><span class="legend-dot dot-client"></span>客户方案评审与立项采购</span>
+          <span class="legend-pill"><span class="legend-dot dot-ours"></span>暴露面 / 网络 / 安全组治理</span>
+          <span class="legend-pill"><span class="legend-dot dot-cloud"></span>CSC 实景复测与成效核验</span>
+        </div>
+      </div>
+
+      <div class="route-grid">
+        <!-- Group A -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">A</span>方案与立项</div>
+            <span class="parallel-badge">先易后难</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-03-01" data-jump="step-03-01">
+              <div class="route-node-left">
+                <span class="place-bar bar-client"></span>
+                <div style="min-width:0">
+                  <div class="route-node-no">03-01</div>
+                  <div class="route-node-name">改进方案与采购建议确认</div>
+                  <div class="route-node-sub">诊断转化 / 零预算配置项 vs 产品选型 / 窗口与回滚</div>
+                </div>
+              </div>
+              <span class="route-node-owner">客户经理</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group B -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">B</span>核心安全建设落地</div>
+            <span class="parallel-badge">3 条线可并行</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-03-02" data-jump="step-03-02">
+              <div class="route-node-left">
+                <span class="place-bar bar-ours"></span>
+                <div style="min-width:0">
+                  <div class="route-node-no">03-02</div>
+                  <div class="route-node-name">暴露面治理与高危脆弱性收敛</div>
+                  <div class="route-node-sub">公网 IP 收口 / 数据库与管理端口断公网 / 高危组件修复</div>
+                </div>
+              </div>
+              <span class="route-node-owner">安全运营</span>
+            </a>
+
+            <a class="route-node" href="#step-03-03" data-jump="step-03-03">
+              <div class="route-node-left">
+                <span class="place-bar bar-ours"></span>
+                <div style="min-width:0">
+                  <div class="route-node-no">03-03</div>
+                  <div class="route-node-name">网络区域划分与安全组建设</div>
+                  <div class="route-node-sub">VPC 分域隔离 / 清 0.0.0.0/0 / 东西向最小权限与出口管控</div>
+                </div>
+              </div>
+              <span class="route-node-owner">安全运营</span>
+            </a>
+
+            <a class="route-node" href="#step-03-04" data-jump="step-03-04">
+              <div class="route-node-left">
+                <span class="place-bar bar-client"></span>
+                <div style="min-width:0">
+                  <div class="route-node-no">03-04</div>
+                  <div class="route-node-name">安全防护产品补齐与策略上线</div>
+                  <div class="route-node-sub">WAF / 主机安全 / 云防火墙 / 堡垒机选型、切拦截与纳管</div>
+                </div>
+              </div>
+              <span class="route-node-owner">客户经理</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Group C -->
+        <div class="route-col">
+          <div class="route-col-head">
+            <div class="route-col-title"><span class="group-letter">C</span>复测与闭环</div>
+            <span class="parallel-badge">证据销项</span>
+          </div>
+          <div class="route-nodes">
+            <a class="route-node" href="#step-03-05" data-jump="step-03-05">
+              <div class="route-node-left">
+                <span class="place-bar bar-cloud"></span>
+                <div style="min-width:0">
+                  <div class="route-node-no">03-05</div>
+                  <div class="route-node-name">改进复测与风险收敛确认</div>
+                  <div class="route-node-sub">拓扑刷新 / 资产风险归零 / 阻断验证与残余风险移交</div>
+                </div>
+              </div>
+              <span class="route-node-owner">安全运营</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Role Filter & Toolbar -->
+    <div class="control-bar" aria-label="角色筛选与视图控制">
+      <div class="role-group">
+        <span class="control-label">按角色聚焦：</span>
+        <button type="button" class="role-chip active" data-role="all">全部角色</button>
+        <button type="button" class="role-chip" data-role="secops">安全运营</button>
+        <button type="button" class="role-chip" data-role="delivery">客户经理</button>
+        <button type="button" class="role-chip" data-role="implementation">实施工程师</button>
+        <button type="button" class="role-chip" data-role="rd">研发工程师</button>
+        <button type="button" class="role-chip" data-role="sre">平台运维</button>
+      </div>
+      <div class="bar-right">
+        <span class="role-summary" id="roleSummary"></span>
+        <button type="button" class="tool-btn" id="expandAll">全部展开</button>
+        <button type="button" class="tool-btn" id="collapseAll">全部收起</button>
+      </div>
+    </div>
+
+    <!-- 4. Detailed Steps -->
+    <!-- GROUP A -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP A</span>
+        <h2>方案与立项</h2>
+        <span class="phase-desc">把 CSC 诊断出的风险转化为客户看得懂、能审批、能分期落地的改进路线与防护产品建设建议</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 03-01 -->
+        <details class="exec-step" id="step-03-01" data-lead="delivery" data-collab="secops implementation" open>
+          <summary>
+            <div class="step-num">03-01</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>改进方案与采购建议确认</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">依据 CSC 诊断证据拆分“立即可改的配置项”与“需采购开通的防护产品项”，锁定优先级、窗口与回滚方案。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：客户经理</span>
+                <span class="meta-tag tag-place-client">执行面：客户决策评审 / CSC 资产风险与拓扑</span>
+                <span class="meta-tag tag-output">产出：《客户安全改进方案与采购建议》</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 证据入口</span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <span class="csc-pill">资产管理 → 资产拓扑 <small>/asset-ledger/topology</small></span>
+                <span class="csc-pill">首页（安全全景） <small>/</small></span>
+                <span class="csc-pill">安全智能 → 安全响应 <small>/security-operations/security-response</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>当前 CSC「资产风险」为只读评估视图，尚不支持将风险项一键立项为整改计划或记录客户预算/豁免审批；改进排期、采购立项建议与豁免有效期需在仓外形成方案文档与纪要留痕。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>按四大抓手归类诊断问题：</strong>安全运营从 CSC <code>资产风险</code> 提取四类核心问题——<code>暴露面</code>、<code>脆弱性</code>、<code>出口风险</code>、<code>防护缺口</code> 及 <code>致命组合</code>，结合 <code>资产拓扑</code> 归拢为三条客户建设主线：① <strong>暴露面治理</strong>（公网 IP/高危端口/漏洞）；② <strong>网络分域与安全组建设</strong>（VPC/子网隔离、最小权限与出口控制）；③ <strong>安全防护产品补齐</strong>（WAF、主机安全、云防火墙、堡垒机等）。</li>
+                  <li><strong>优先筛选低成本断链动作：</strong>读取 CSC 致命组合中的<strong>断链方案（投入成本分级）</strong>与单条问题的<strong>业务影响范围与处置建议</strong>，区分<strong>零预算立即可改项</strong>（关端口、收安全组、下线僵尸测试面）与<strong>预算/立项建设项</strong>（购买或开通安全产品、跨 VPC 网络重构），避免一上来只推采购引发客户抵触。</li>
+                  <li><strong>出具证据化的防护产品建议：</strong>针对 <code>防护缺口</code> 与 <code>安全全景</code> 缺失的防线，逐项附上诊断期真实外部攻击日志、裸奔业务清单与潜在业务中断/数据泄露影响，给出针对性选型与覆盖范围建议（优先覆盖核心对外业务与关键服务器，明确云原生按量/包年或第三方设备方案）。</li>
+                  <li><strong>召开方案评审会锁定窗口与回滚：</strong>客户经理组织客户业务、运维、网络及管理层评审，利用 <code>资产拓扑</code> 核清上下游依赖，逐项敲定客户侧执行人、低峰维护窗口、先灰度后全量顺序与明确回滚预案；遇 <code>安全响应</code> 仍在途的事件风险优先走应急窗口止血。</li>
+                  <li><strong>明确分期范围与风险豁免边界：</strong>对因预算周期、停服限制或业务即将下线而暂缓的项，敲定临时补偿防护（如源 IP 白名单、专项重点监控）并登记豁免到期日，汇总形成《客户安全改进方案与排期计划》，内部对齐并向客户书面周知后触发实施。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">客户推进策略与分流</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-red">
+                    <strong>高危暴露 / 致命组合可立即断链（P0）</strong>
+                    无需采购预算的配置类止血动作（如数据库/SSH 断公网、收紧 0.0.0.0/0 安全组），优先锁定本周窗口立刻落地。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>存在明确防护缺口且需采购产品（P0/P1）</strong>
+                    用 CSC 攻击证据与业务影响支撑客户内部立项；若采购周期较长，建议先通过云厂商按量付费或安全组收口过渡止血。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>网络架构历史欠账大、无法一步到位</strong>
+                    拆分为“近期先做安全组逻辑隔离与出口收口 → 中期再按业务迭代迁移分域子网/VPC”，避免大拆大建引发生产事故。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>老旧系统暂缓或预算延后</strong>
+                    绝不口头搁置；落地补偿控制措施并登记《风险豁免备忘》（含原因、责任人与复审到期日），转入持续监控。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>客户经理</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>安全运营、实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>管理/采购负责人审批防护产品预算；业务与运维负责人确认变更窗口与回滚方案</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>《阶段安全诊断报告》与风险诊断清单</li>
+                      <li>CSC 资产风险（四类问题 + 致命组合）</li>
+                      <li>CSC 资产拓扑与安全全景防线现状</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《客户安全改进方案与排期计划》</li>
+                      <li>《安全防护产品补齐选型建议》（按需）</li>
+                      <li>《风险豁免与暂缓备忘》（含到期日）</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">每项改进建议均绑定 CSC 客观风险证据与业务影响，区分配置治理与产品建设</div>
+                  <div class="dod-item">纳入本阶段的暴露面、网络/安全组与防护建设项均已明确客户责任人与排期窗口</div>
+                  <div class="dod-item">涉及生产网络/端口/策略阻断的变更均具备灰度策略与可执行的回滚预案</div>
+                  <div class="dod-item">暂缓或预算待批项已落实补偿措施与豁免到期日，方案已向客户书面周知</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>推防护产品必须紧扣 CSC 防护缺口与真实攻击证据，严禁脱离诊断事实硬推无关产品</span>
+                <span>切忌把原始漏洞清单原样甩给客户，必须转化成“改哪里、怎么改、买什么能断哪条链”</span>
+                <span>任何客户侧生产变更必须由客户审批并明确回滚预案，我方严禁越权代改生产配置</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- GROUP B -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP B</span>
+        <h2>核心安全建设落地</h2>
+        <span class="phase-desc">围绕暴露面治理、网络分域与安全组、安全防护产品建设三条主线并行推动客户落地收敛</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 03-02 -->
+        <details class="exec-step" id="step-03-02" data-lead="secops" data-collab="delivery">
+          <summary>
+            <div class="step-num">03-02</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>暴露面治理与高危脆弱性收敛</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">最优先的零预算止血动作：回收闲置公网 IP、关闭高危管理/数据库公网端口、下线僵尸测试面并修复可被直接利用的致命漏洞。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：安全运营</span>
+                <span class="meta-tag tag-place-ours">执行面：客户云控制台 + CSC 公网IP / 资产风险</span>
+                <span class="meta-tag tag-output">产出：《公网暴露面收敛清单》与高危漏洞闭环记录</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 对照入口</span>
+                <span class="csc-pill">资产管理 → 公网IP <small>/asset-ledger/public-ips</small></span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <span class="csc-pill">资产管理 → 资产拓扑 <small>/asset-ledger/topology</small></span>
+                <span class="csc-pill">安全智能 → 安全响应 <small>/security-operations/security-response</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>在「资产风险」筛选 <code>暴露面</code> 与 <code>脆弱性</code> 可查看公网可达端口与组件漏洞，但页面为只读评估；端口关闭或补丁升级后，需在「资产拓扑」刷新单机并等待评估周期更新或结合外网探测即时确认。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>逐条核清公网 IP 与监听端口：</strong>对照 CSC <code>公网IP</code> 与 <code>资产风险</code>（筛选 <code>暴露面</code>）拉出全部公网可达资产与监听端口，联合客户逐一确认业务用途；凡无业务归属、测试遗留、临时开通后忘回收的 EIP/NAT 映射，直接列入首批清理清单。</li>
+                  <li><strong>彻底断离数据库与高危管理端口公网暴露：</strong>推动客户立即取消 MySQL/Redis/MongoDB/Elasticsearch/MQ 等数据组件以及 SSH（22）、RDP（3389）等管理端口对公网直接开放；确需远程运维的统一收口至内网，经 VPN 或堡垒机/跳板机接入。</li>
+                  <li><strong>清理非必要 Web 与调试管理后台：</strong>核查 <code>资产拓扑</code> 中的开放服务与软件清单，协助客户关闭或限制公网访问测试站点、Swagger/Actuator 调试接口、phpMyAdmin、Kibana、监控与运维管理后台，仅保留业务必需的 80/443（经负载均衡或 WAF 代理）对外。</li>
+                  <li><strong>优先收敛“公网可达 + 高危可利用”脆弱性：</strong>在 <code>资产风险</code>（筛选 <code>脆弱性</code> 与 <code>致命组合</code>）锁定高危远程代码执行、未授权访问与弱口令风险；推动客户在维护窗口完成版本升级、安全补丁、口令加固/密钥认证切换；对暂无法升级的老旧组件，前置 WAF 虚拟补丁或仅放通可信源 IP。</li>
+                  <li><strong>遇已失陷暴露资产先遏制再收口：</strong>若发现暴露端口已被爆破成功或存在异常外联/木马告警，立即联动客户通过 CSC <code>安全响应</code> 执行遏制与根除（隔离主机、清理后门、轮换凭据），严禁“仅关端口不查入侵”。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">暴露面处置分流策略</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-red">
+                    <strong>数据库 / 缓存 / 远程管理端口公网直连</strong>
+                    P0 最高优立刻收敛：先切内网/限源 IP 止血，再通过安全组或解绑公网 IP 彻底阻断公网访问。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>管理后台 / 调试接口误暴露公网</strong>
+                    优先改为仅内网或 VPN 可达；若确需公网运维访问，须叠加来源 IP 白名单、强认证/MFA 并纳入 WAF 防护。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>老旧业务组件存在高危漏洞但无法停机升级</strong>
+                    采用“先收缩公网入口 + WAF 虚拟补丁拦截利用特征 + 主机安全重点监测”组合补偿，并约定替换期限。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>闲置公网 IP / 僵尸测试机</strong>
+                    经业务负责人确认无流量后直接解绑公网 IP 或关停实例，同步降低安全暴露面与云资源成本。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>安全运营</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>客户经理</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>运维/应用负责人执行端口关闭、EIP 解绑、后台收口与漏洞补丁升级</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>CSC 公网 IP 台账与暴露面/脆弱性清单</li>
+                      <li>已确认的《客户安全改进方案与排期计划》</li>
+                      <li>客户业务端口用途确认表</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《公网暴露面收敛记录》（前后对比）</li>
+                      <li>高危漏洞修复或补偿防护落地台账</li>
+                      <li>下线/回收公网入口确认记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">核心数据库、中间件控制台及未受控 SSH/RDP 已全部退出公网直接暴露</div>
+                  <div class="dod-item">已确认的无主/测试/僵尸公网入口已解绑回收或收敛至内网</div>
+                  <div class="dod-item">构成致命组合的公网高危脆弱性已完成补丁修复或有效虚拟补丁阻断</div>
+                  <div class="dod-item">收口变更后核心对外业务访问正常，未发生未恢复的业务中断</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>关闭公网端口或解绑 EIP 前，必须确认无合法外部回调、合作伙伴接口或定时任务强依赖</span>
+                <span>对长期暴露在公网的数据库/SSH 主机，收口时必须同步排查历史登录日志与弱口令并轮换凭据</span>
+                <span>禁止用“修改非标准端口（如 SSH 改 2222）”替代真正的来源 IP 收敛或堡垒机接入</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- STEP 03-03 -->
+        <details class="exec-step" id="step-03-03" data-lead="secops" data-collab="implementation delivery">
+          <summary>
+            <div class="step-num">03-03</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>网络区域划分与安全组建设</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">治本的网络结构收敛：按业务与安全域规划 VPC/子网隔离，重构最小权限安全组并收紧东西向与出向访问控制。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：安全运营</span>
+                <span class="meta-tag tag-place-ours">执行面：客户云网络 / VPC + CSC 资产拓扑</span>
+                <span class="meta-tag tag-output">产出：《网络分域与安全组基线规范》与落地矩阵</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 对照入口</span>
+                <span class="csc-pill">资产管理 → 资产拓扑 <small>/asset-ledger/topology</small></span>
+                <span class="csc-pill">资产管理 → 网段 <small>/asset-ledger/network-segments</small></span>
+                <span class="csc-pill">资产管理 → 业务 <small>/asset-ledger/businesses</small></span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>CSC「资产拓扑」支持总览 → VPC → 主机三层钻取查看安全组/路由规则，「资产风险」提供 <code>出口风险</code>（基于网络配置判定）与横向移动致命组合；具体 VPC 子网划分、安全组创建与策略变更需在客户云平台/网络设备执行。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>盘点网络拓扑与域间混布现状：</strong>在 CSC <code>资产拓扑</code>、<code>网段</code> 与 <code>业务</code> 视图中，核查生产与开发/测试是否混在同网段、对外 Web 服务器与核心数据库是否扁平互通、是否存在多台不同角色主机共用同一宽松安全组的问题。</li>
+                  <li><strong>输出网络区域划分方案：</strong>协助客户按业务安全等级规划清晰的分域结构——<strong>公网接入区（DMZ/LB）</strong>、<strong>业务应用区</strong>、<strong>核心数据区（DB/缓存/对象存储）</strong>、<strong>运维管理区（堡垒机/跳板机）</strong>与<strong>开发测试隔离区</strong>；明确区域间访问矩阵（严禁测试区直连生产数据区，严禁公网直达数据区）。</li>
+                  <li><strong>按角色重构最小权限安全组：</strong>
+                    ① 彻底清理入方向 <code>0.0.0.0/0</code> 全端口放通与“默认允许同 VPC 全互通”的粗放规则；
+                    ② 按资产角色新建标准化安全组（如 Web 组、App 组、DB 组、Jumpbox 组），做到“一个角色对应清晰规则集”；
+                    ③ 东西向采用<strong>“引用源安全组 + 仅放行业务必需端口”</strong>（如 DB 组仅允许来自 App 组的 3306/6379，SSH/RDP 仅允许来自运维管理组），阻断单点失陷后横向渗透。</li>
+                  <li><strong>收紧出向访问控制（Egress）：</strong>对照 CSC <code>资产风险</code> 中的 <code>出口风险</code>，推动客户取消核心业务主机与数据库服务器的无限制主动访问公网能力；业务确需外联第三方 API 或软件源的，统一经 NAT 网关/出向代理白名单放行，切断反弹 Shell 与数据外泄链路。</li>
+                  <li><strong>先梳理调用、再灰度切换：</strong>对调用关系不清的存量业务，先开启 VPC 流日志或借助业务监控梳理真实端口访问关系；采用<strong>“新建规范安全组 → 先绑定测试/单台灰度实例观察 → 确认业务零阻断 → 分批替换生产实例”</strong>的方式平滑落地，保留旧安全组用于秒级回滚。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">不同网络现状的落地策略</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-blue">
+                    <strong>存量单 VPC 扁平混布（难以立即迁网段）</strong>
+                    先在原 VPC 内通过<strong>按角色拆分安全组 + 东西向最小权限</strong>实现逻辑微隔离，待后续业务扩容或重构时再按新子网/VPC 分域迁移。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>新建业务或具备多 VPC / 多子网条件</strong>
+                    一步到位按“生产 VPC / 测试 VPC”隔离，VPC 内划分 DMZ、应用、数据、管理子网，配合子网 ACL 与路由表双层隔离。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>东西向调用复杂、客户担心误阻断</strong>
+                    先依托流日志/抓包整理 7 天真实内网流量矩阵，每条规则标注业务归属人；低峰期单台灰度替换安全组并保留原组回滚。
+                  </div>
+                  <div class="branch-card branch-red">
+                    <strong>数据库或核心内网机存在无故主动出网</strong>
+                    优先收紧 Egress 出向策略阻断任意公网连接，同时联动安全运营排查该主机是否存在木马外联或数据外泄迹象。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>安全运营</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>实施工程师、客户经理</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>网络/云平台管理员负责子网、路由表、ACL 与安全组配置实施及灰度回滚</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>CSC 资产拓扑、网段与安全组规则快照</li>
+                      <li>业务间调用关系 / VPC 流日志统计</li>
+                      <li>CSC 出口风险与横向移动致命组合清单</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《客户网络区域划分与隔离方案》</li>
+                      <li>《标准化安全组与访问控制矩阵》（入向/东西向/出向）</li>
+                      <li>分批灰度切换与回滚验证记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">生产与测试/非核心环境实现清晰隔离（VPC/子网隔离或严格安全组逻辑隔离）</div>
+                  <div class="dod-item">核心业务已按资产角色完成安全组拆分，清除不合理的 0.0.0.0/0 与全互通规则</div>
+                  <div class="dod-item">数据库及核心内网主机已收紧主动出向公网能力，运维入口统一收敛至堡垒机/跳板机</div>
+                  <div class="dod-item">安全组收紧后，业务调用与金刚云日志/Agent 采集链路均保持正常连通</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁直接修改正在被全量生产主机共用的旧安全组，必须新建规范组按“单机灰度 → 分批替换”落地</span>
+                <span>收紧出向策略（Egress）前必须放通必要的云内网服务、时间同步、软件源及金刚云采集网关端口，防止自断采集</span>
+                <span>每条放行规则均须注明业务用途与负责人，杜绝后续继续堆积“没人敢删的临时放通规则”</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- STEP 03-04 -->
+        <details class="exec-step" id="step-03-04" data-lead="delivery" data-collab="secops implementation rd">
+          <summary>
+            <div class="step-num">03-04</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>安全防护产品补齐与策略上线</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">针对诊断发现的防护缺口，推动客户购买/开通 WAF、主机安全、云防火墙、堡垒机等安全产品，完成策略切拦截并回接 CSC 监测。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：客户经理</span>
+                <span class="meta-tag tag-place-client">执行面：客户采购/云市场 + CSC 防护与安全设备</span>
+                <span class="meta-tag tag-output">产出：新防线切拦截上线 + CSC 纳管闭环</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 缺口与纳管入口</span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <span class="csc-pill">首页（安全全景） <small>/</small></span>
+                <span class="csc-pill">资产管理 → 安全设备 <small>/asset-ledger/security-devices</small></span>
+                <span class="csc-pill">监控中心 → 安全监控 <small>/monitoring/security</small></span>
+                <span class="csc-pill">安全合规 → 数据管理 <small>/compliance/data</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>「安全设备」页当前单设备健康/离线状态与 30 日事件趋势为前端 Mock 模型，且日志量按设备类型汇总；新购防护产品接入后，请务必在「数据管理」「数据监控」与「安全监控」核实真实日志入库与阻断事件，切勿以安全设备页 Mock 状态作为上线凭证。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>按风险缺口精准匹配防护产品：</strong>对照 CSC <code>资产风险</code>（筛选 <code>防护缺口</code>）与 <code>安全全景</code> 底部防护能力卡片，向客户明确每类风险对应的防线补齐目标：
+                    ① <strong>公网 Web / API 业务无应用层防护</strong> → 推动开通/采购 <strong>WAF（云 WAF / 独立 WAF）</strong>，覆盖注入、XSS、WebShell 上传、CC 攻击与漏洞虚拟补丁；
+                    ② <strong>核心服务器缺少主机侧入侵与防勒索能力</strong> → 推动开通/采购 <strong>主机安全（如云主机安全 CWP/SAS 或 EDR）</strong>，补齐防暴力破解、木马查杀、反弹 Shell 阻断与基线合规核查；
+                    ③ <strong>多公网入口/跨 VPC 缺乏统一边界与东西向防护</strong> → 推动开通/采购 <strong>云防火墙 / 下一代防火墙（NGFW）</strong>，落地南北向与东西向 IPS 入侵防御与外联威胁阻断；
+                    ④ <strong>运维登录分散、共享账号无审计</strong> → 推动开通/采购 <strong>堡垒机 / 零信任访问（ZTNA）</strong>，收口所有主机运维入口并留存操作录像审计。</li>
+                  <li><strong>协助立项选型与接入兼容性前置评估：</strong>客户经理联合安全运营提供选型对比（优先覆盖核心业务/高危资产的最小有效规格，区分云原生即开即用与第三方独立设备）；若客户拟采购非云第三方安全设备，实施与研发提前核查日志外发能力及 <code>wparse</code> 规则适配周期，避免采购后难以纳管。</li>
+                  <li><strong>协助部署开通与先观察后拦截上线：</strong>产品开通/部署完成后，协助客户完成核心域名/主机纳管与默认基线策略配置；新防护策略严格遵循<strong>“先观察/告警模式运行 3～7 天 → 排查业务误拦并加白 → 分批切换至阻断/拦截模式”</strong>，严禁全量直接强拦截。</li>
+                  <li><strong>将新购防护产品纳入 CSC 统一监测：</strong>实施工程师与安全运营推动配置新产品的日志外发或云日志接口接入平台，在 CSC <code>数据管理</code> 完成数据源补登，在 <code>安全设备</code> 完善台账，在 <code>安全监控</code> 与 <code>日志中心</code>（<code>/logs</code>）核实拦截告警真实入库，形成“防护拦截 + 平台运营”闭环。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">防护建设推进场景分流</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-red">
+                    <strong>公网核心 Web 持续受攻且无 WAF</strong>
+                    P0 优先推动开通云 WAF（即开即用、免硬件上架周期），优先接入主站与核心 API 域名，灰度确认无误拦后开启高危规则拦截。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>核心主机无防护且存在爆破/高危漏洞</strong>
+                    P0 优先覆盖生产核心与公网暴露主机开通主机安全专业版/旗舰版，启用防爆破、防勒索与恶意进程阻断，而非仅装免费检测版。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>客户本季度预算受限、无法一步买齐</strong>
+                    给出分期建设方案：一期先用云产品按量付费或仅覆盖核心对外业务 + 安全组收口兜底，二期纳入年度安全预算扩面。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>采购非云独立 WAF / 防火墙 / 堡垒机</strong>
+                    上线前先确认支持标准 Syslog/HTTP/Kafka 外发；如无内置解析器，提取 20～50 条脱敏样本提前触发研发 WPL/OML 适配。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>客户经理</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>安全运营、实施工程师、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>采购/安全负责人决策下单，运维团队完成域名切流、Agent 安装与策略生效</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>CSC 防护缺口清单与安全监控攻击证据</li>
+                      <li>《安全防护产品补齐选型建议》</li>
+                      <li>客户安全预算与合规要求（如等保）</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>新开通/采购防护产品覆盖清单（WAF/主机安全/防火墙/堡垒机）</li>
+                      <li>观察期调优与切换拦截确认记录</li>
+                      <li>新防护产品接入 CSC 纳管核验记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">约定范围内的核心 Web 域名、核心主机或边界入口已完成目标防护产品部署覆盖</div>
+                  <div class="dod-item">新防线已完成观察期验证并切换至有效防护/拦截模式，无持续业务误拦</div>
+                  <div class="dod-item">新上线的防护产品日志已接入平台并在 CSC 数据管理/安全监控可见真实告警与拦截</div>
+                  <div class="dod-item">因预算延后的采购项已明确分期计划与过渡期补偿防护，不留无意识盲区</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>WAF / 云防火墙 / 主机安全主动阻断上线严禁跳过观察期直接全量切拦截，防止引发核心业务大面积误杀</span>
+                <span>新购防护产品绝不能只部署“观察不拦截”或“不接日志进 CSC”，避免花钱买了摆设</span>
+                <span>切勿把 CSC 安全设备页的 Mock 状态当作设备接入验收依据，必须以数据监控与安全监控真实日志为准</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- GROUP C -->
+    <section class="phase">
+      <div class="phase-head">
+        <span class="phase-badge">GROUP C</span>
+        <h2>复测与闭环</h2>
+        <span class="phase-desc">依托 CSC 实景刷新与对比验证暴露面、安全组、防护生效和致命组合断链，内部闭环并向客户周知后转入持续运营</span>
+        <span class="phase-line"></span>
+      </div>
+
+      <div class="steps">
+        <!-- STEP 03-05 -->
+        <details class="exec-step" id="step-03-05" data-lead="secops" data-collab="delivery implementation">
+          <summary>
+            <div class="step-num">03-05</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>改进复测与风险收敛确认</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">在 CSC 资产拓扑、资产风险、安全监控与合规中心逐项复测改进成效，输出前后对比小结并移交残余风险至 STAGE 04。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：安全运营</span>
+                <span class="meta-tag tag-place-cloud">执行面：CSC 资产拓扑 / 资产风险 / 安全监控 / 合规中心</span>
+                <span class="meta-tag tag-output">产出：《阶段安全改进复测小结》与残余风险移交清单</span>
+              </div>
+            </div>
+            <div class="chevron" aria-hidden="true">⌄</div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div class="csc-strip">
+                <span class="csc-strip-label">CSC 复测与留痕入口</span>
+                <span class="csc-pill">资产管理 → 资产拓扑 <small>/asset-ledger/topology</small></span>
+                <span class="csc-pill">监控中心 → 资产风险 <small>/asset-ledger/risks</small></span>
+                <span class="csc-pill">监控中心 → 安全监控 / 业务监控 <small>/monitoring/security</small></span>
+                <span class="csc-pill">安全智能 → 安全响应 <small>/security-operations/security-response</small></span>
+                <span class="csc-pill">合规中心 → 资产及风险 <small>/compliance/evidence/asset-risk</small></span>
+                <span class="csc-pill">服务管理 → 服务报告 <small>/reports/service</small></span>
+                <div class="csc-gap-note">
+                  <strong>CSC 边界提示：</strong>①「资产风险」暂无“一键立即复测”按钮，须在「资产拓扑」先刷新主机并结合外网端口探测/后端复扫即时确认，随后在新一轮评估周期复核风险归零；②「服务报告」仅支持日报/周报/月报，尚无“阶段改进复测专报”模板，复测小结暂离线汇总或附入周期报告。
+                </div>
+              </div>
+
+              <div>
+                <h4 class="sub-title">标准执行步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>暴露面与安全组配置实景复核：</strong>在 CSC <code>资产拓扑</code> 对完成整改的主机触发单机「刷新」，核验高危端口已关闭、安全组无残余 <code>0.0.0.0/0</code> 宽松规则、出向策略已生效，并在 <code>公网IP</code>（<code>/asset-ledger/public-ips</code>）核对闲置公网入口已回收，必要时辅以外部端口可达性复测。</li>
+                  <li><strong>风险收敛与致命组合断链核验：</strong>待新一轮评估/复扫刷新后，进入 CSC <code>资产风险</code> 逐类核对<code>暴露面</code>、<code>脆弱性</code>、<code>防护缺口</code>、<code>出口风险</code>数量变化，重点确认目标<strong>致命组合已断链或消除</strong>；事件类联动处置在 <code>安全响应</code> 完成 <code>VERIFYING</code> 二次取证并关闭。</li>
+                  <li><strong>新防线拦截成效与业务稳定性双核验：</strong>在 <code>安全监控</code> 验证新上线的 WAF / 防火墙 / 主机安全已产生有效阻断率与拦截日志，在 <code>业务监控</code>（<code>/monitoring/business</code>）与 <code>运维监控</code>（<code>/monitoring</code>）确认客户核心业务流量、可用性与主机资源平稳，无误拦遗留。</li>
+                  <li><strong>未通过项回炉与残余风险移交：</strong>复测未达标的项（如补丁未重启生效、安全组仍有宽松放行、WAF 仍停留在观察模式）附证据退回实施方重新排窗闭环；对跨季度的网络迁移、待预算审批的防护采购及经确认的豁免项，统一汇总为《残余风险与分期改进清单》移交 <code>STAGE 04 持续运营</code>。</li>
+                  <li><strong>合规留痕、内部闭环与向客户周知：</strong>对有等保或内审要求的客户，协助在 CSC <code>合规中心 → 资产及风险</code>（<code>/compliance/evidence/asset-risk</code>）登记整改记录（<code>remediation</code>）证据；客户经理与安全运营编制《阶段安全改进复测小结》（展示“暴露面减少、安全组规范、新防线上线、致命组合断链”前后量化对比），<strong>内部闭环并向客户周知</strong>，正式进入 STAGE 04 持续运营。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">复测结果分流处理</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-green">
+                    <strong>复测全部达标</strong>
+                    高危暴露面清零、安全组与分域生效、目标防护产品切拦截并入库，输出前后对比小结内部闭环并向客户周知，平滑进入 STAGE 04。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>部分配置复测未通过</strong>
+                    附 CSC 拓扑/风险截图或外网探测证据退回客户运维补改，锁定二次窗口复测，未验证通过不得提前销项。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>采购流程或大规模网络迁移尚未完结</strong>
+                    不强行卡死整体转入 STAGE 04，但须确认过渡期补偿防护已到位，并将采购/迁移里程碑带到期日移交持续运营跟进。
+                  </div>
+                  <div class="branch-card branch-red">
+                    <strong>变更窗口后出现业务误拦或采集断流</strong>
+                    第一时间按回滚预案或精细放行规则恢复业务与采集链路，定位根因后再择窗重测。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>安全运营</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>客户经理、实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>确认业务运行平稳，接收改进复测小结与后续分期/豁免复审清单</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>诊断期基线数据（用于前后量化对比）</li>
+                      <li>03-02/03/04 各线整改与上线完成记录</li>
+                      <li>CSC 拓扑刷新、资产风险与安全监控数据</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>《阶段安全改进复测小结》（前后量化对比）</li>
+                      <li>《残余风险与分期改进清单》（移交 04 阶段）</li>
+                      <li>CSC 合规中心整改证据记录（按需）</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">所有计划内 P0 暴露面、高危脆弱性与致命组合已完成实景复测确认收敛/断链</div>
+                  <div class="dod-item">网络分域与安全组变更已在 CSC 资产拓扑复核生效，且未破坏业务与采集连通</div>
+                  <div class="dod-item">新采购/开通的防护产品已切入有效防护状态并可在 CSC 安全监控看到真实数据</div>
+                  <div class="dod-item">《阶段安全改进复测小结》与残余清单已完成内部归档闭环，并向客户周知</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁仅凭客户口头反馈“已经改了”即销项，必须以 CSC 拓扑/风险刷新或实测探测证据为准</span>
+                <span>严禁隐瞒未闭环的采购排期项或老旧系统豁免项，必须如实移交 STAGE 04 设定复审闹钟</span>
+                <span>复测小结必须与客户登录 CSC 所见数据保持同源同口径，避免“报告写清零、页面仍标红”</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. Stage Exit Gate -->
+    <section class="exit-gate">
+      <div>
+        <h2>阶段出口门禁（Exit Gate）</h2>
+        <p>以下 6 项硬条件全部达标，即视为 <strong>STAGE 03 改进</strong> 执行完成，可正式转入持续运营阶段：</p>
+        <div class="gate-grid">
+          <div class="gate-item">高危公网暴露面（数据库/管理端口/僵尸公网 IP）已收口，致命漏洞完成修复或虚拟补丁阻断</div>
+          <div class="gate-item">核心业务完成网络分域与最小权限安全组重构，清除粗放 0.0.0.0/0 与非必要出向公网</div>
+          <div class="gate-item">本阶段立项的 WAF / 主机安全 / 云防火墙 / 堡垒机等防线已完成切拦截并纳入 CSC 监测</div>
+          <div class="gate-item">CSC「资产拓扑 / 资产风险 / 安全监控」复测确认核心致命组合断链，业务运行平稳无误拦</div>
+          <div class="gate-item">分期采购项、长期网络迁移项与豁免项已沉淀《残余风险与分期改进清单》移交 04 阶段</div>
+          <div class="gate-item">《阶段安全改进复测小结》（前后对比）已完成内部闭环并向客户周知</div>
+        </div>
+      </div>
+
+      <a class="next-stage-card" href="stage-04.html">
+        <small>下一阶段 · STAGE 04</small>
+        <strong>进入 04 持续运营 →</strong>
+        <span>承接收敛后的安全基线、新上线防线与残余观察清单，建立常态化监测值守、应急响应、周期汇报与持续加固机制。</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      金刚云 · 客户接入标准执行指南 ｜ STAGE 03 改进 ｜ 聚焦网络分域、安全组、暴露面治理与防护体系建设
+    </footer>
+
+  </main>
+
+  <script>
+    const roleChips = [...document.querySelectorAll('.role-chip')];
+    const stepCards = [...document.querySelectorAll('.exec-step')];
+    const roleSummary = document.getElementById('roleSummary');
+
+    function applyRoleFilter(role) {
+      roleChips.forEach(c => c.classList.toggle('active', c.dataset.role === role));
+
+      if (role === 'all') {
+        stepCards.forEach(step => {
+          step.classList.remove('role-lead', 'role-collab', 'role-dim');
+        });
+        roleSummary.classList.remove('visible');
+        roleSummary.textContent = '';
+        return;
+      }
+
+      let leadCount = 0;
+      let collabCount = 0;
+
+      stepCards.forEach(step => {
+        const isLead = step.dataset.lead === role;
+        const collabs = (step.dataset.collab || '').split(' ').filter(Boolean);
+        const isCollab = !isLead && collabs.includes(role);
+
+        step.classList.toggle('role-lead', isLead);
+        step.classList.toggle('role-collab', isCollab);
+        step.classList.toggle('role-dim', !isLead && !isCollab);
+
+        if (isLead) leadCount++;
+        if (isCollab) collabCount++;
+      });
+
+      const activeLabel = roleChips.find(c => c.dataset.role === role)?.textContent || '';
+      const parts = [];
+      if (leadCount) parts.push(`主责 ${leadCount} 步`);
+      if (collabCount) parts.push(`协作 ${collabCount} 步`);
+      roleSummary.textContent = `${activeLabel}：${parts.join(' · ') || '暂无直接步骤'}`;
+      roleSummary.classList.add('visible');
+    }
+
+    roleChips.forEach(chip => {
+      chip.addEventListener('click', () => applyRoleFilter(chip.dataset.role));
+    });
+
+    // Blueprint route node click -> expand target step & subtle focus pulse
+    document.querySelectorAll('[data-jump]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const targetId = link.dataset.jump;
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        e.preventDefault();
+        target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.remove('pulse');
+        void target.offsetWidth;
+        target.classList.add('pulse');
+      });
+    });
+
+    document.getElementById('expandAll').addEventListener('click', () => {
+      stepCards.forEach(s => { s.open = true; });
+    });
+
+    document.getElementById('collapseAll').addEventListener('click', () => {
+      stepCards.forEach(s => { s.open = false; });
+    });
+
+    // Expand all steps when printing, restore afterwards
+    let savedOpenState = [];
+    window.addEventListener('beforeprint', () => {
+      savedOpenState = stepCards.map(s => s.open);
+      stepCards.forEach(s => { s.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      stepCards.forEach((s, i) => { s.open = savedOpenState[i] ?? false; });
+    });
+  </script>
+</body>
+</html>

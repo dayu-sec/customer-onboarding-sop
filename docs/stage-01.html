@@ -1,50 +1,52 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<!-- AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY. Edit content/stage-01.json & templates/*.css, then run: python3 scripts/build.py -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>01 部署 · 金刚云客户接入工作指导</title>
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #f3f8fa;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --surface-tinted: #f4f6ff;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --line-soft: #eef2f7;
+      --surface-subtle: #f7fbfc;
+      --surface-tinted: #e8f7f9;
+      --text: #092030;
+      --text-secondary: #435b6b;
+      --muted: #6c8696;
+      --line: #e1edf2;
+      --line-soft: #edf4f7;
 
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
-      --primary-border: #c7d2fe;
+      --navy: #0a364e;
+      --navy-deep: #062134;
+      --cyan: #00b5c8;
+      --cyan-bright: #19d3e2;
+      --cyan-hover: #009cae;
+      --cyan-text: #008291;
+      --cyan-soft: #e2f6f8;
+      --cyan-border: #bae9ee;
 
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --success-border: #a7f3d0;
+      --success: #0d8a74;
+      --success-soft: #e7f7f4;
+      --success-border: #b6e5dc;
 
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
+      --warning: #b4690e;
+      --warning-soft: #fef8ec;
+      --warning-border: #f3dfb8;
 
-      --danger: #be123c;
-      --danger-soft: #fff1f2;
-      --danger-border: #fecdd3;
+      --danger: #e55353;
+      --danger-deep: #b53434;
+      --danger-soft: #fff4f4;
+      --danger-border: #f8d2d2;
 
-      --info: #0369a1;
-      --info-soft: #f0f9ff;
-      --info-border: #bae6fd;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
 
-      --radius-xl: 20px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-xs: 0 2px 6px rgba(7, 36, 55, 0.03);
+      --shadow-sm: 0 8px 24px rgba(7, 36, 55, 0.05), 0 1px 3px rgba(7, 36, 55, 0.03);
+      --shadow-md: 0 14px 34px rgba(7, 36, 55, 0.09), 0 2px 8px rgba(7, 36, 55, 0.04);
     }
 
     * {
@@ -58,10 +60,7 @@
     body {
       margin: 0;
       color: var(--text);
-      background:
-        radial-gradient(900px 420px at 88% -8%, rgba(79, 70, 229, 0.08), transparent 65%),
-        radial-gradient(700px 380px at 6% 14%, rgba(14, 165, 233, 0.05), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
       font-size: 14px;
       line-height: 1.65;
@@ -78,7 +77,17 @@
       cursor: pointer;
     }
 
-    /* ===== Top Navigation ===== */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #e9f5f8;
+      color: var(--navy);
+      border: 1px solid #cfe5ec;
+    }
+
+    /* ===== Top Navigation (Deep Marine Bar + Bright Cyan Active Pill) ===== */
     .topnav {
       position: sticky;
       top: 0;
@@ -86,11 +95,11 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      height: 62px;
+      height: 64px;
       padding: 0 28px;
-      background: rgba(255, 255, 255, 0.86);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-      backdrop-filter: blur(18px);
+      background: rgba(6, 33, 52, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px);
     }
 
     .brand {
@@ -101,36 +110,48 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: #ffffff;
       font-weight: 800;
       font-size: 16px;
-      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
     }
 
     .brand-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
+      color: #ffffff;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--muted);
+      color: #8cb4c7;
       margin-top: 1px;
     }
 
     .menu {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       margin-left: auto;
       overflow-x: auto;
       scrollbar-width: none;
@@ -142,9 +163,9 @@
 
     .menu a {
       position: relative;
-      padding: 7px 12px;
-      border-radius: 9px;
-      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #b7d3e0;
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
@@ -152,166 +173,194 @@
     }
 
     .menu a:hover {
-      color: var(--primary);
-      background: rgba(79, 70, 229, 0.06);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .menu a.active {
-      color: var(--primary);
-      background: var(--primary-soft);
+      color: #ffffff;
+      background: var(--cyan);
+      box-shadow: 0 4px 14px rgba(0, 181, 200, 0.34);
     }
 
     .print-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-radius: 9px;
-      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4f4f8;
+      border-radius: 999px;
+      padding: 7px 14px;
       font-size: 12.5px;
       font-weight: 600;
       transition: all 0.16s ease;
     }
 
     .print-btn:hover {
-      border-color: var(--primary-border);
-      color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+      background: rgba(0, 181, 200, 0.22);
     }
 
     /* ===== Main Container ===== */
     .page {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 28px 56px;
+      padding: 26px 28px 56px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    /* ===== Stage Header (Clean, high-signal light hero) ===== */
+    /* ===== Ocean-Teal Gradient Hero Header ===== */
     .stage-header {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background:
+        radial-gradient(520px 320px at 88% 8%, rgba(25, 211, 226, 0.28), transparent 62%),
+        radial-gradient(380px 260px at 14% 100%, rgba(0, 181, 200, 0.14), transparent 65%),
+        linear-gradient(132deg, #062134 0%, #093a52 54%, #0d5e76 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-sm);
-      padding: 28px 32px;
+      box-shadow: 0 18px 42px rgba(6, 33, 52, 0.22);
+      padding: 32px 34px;
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
-      gap: 28px;
+      grid-template-columns: 1fr;
+      gap: 20px;
       align-items: center;
       position: relative;
       overflow: hidden;
-    }
-
-    .stage-header::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+      color: #ffffff;
     }
 
     .stage-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .stage-tag {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 3px 10px;
+      color: #ffffff;
+      background: var(--cyan);
+      padding: 4px 12px;
       border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 181, 200, 0.32);
     }
 
     .stage-version {
       font-size: 12px;
-      color: var(--muted);
+      color: #a6cad9;
     }
 
     .stage-header h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.25;
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.24;
       letter-spacing: -0.025em;
-      color: var(--text);
+      color: #ffffff;
+    }
+
+    .hero-accent {
+      color: var(--cyan-bright);
     }
 
     .stage-header .lead {
       margin: 0;
-      color: var(--text-secondary);
+      color: #cde3ec;
       font-size: 14px;
-      line-height: 1.7;
-      max-width: 660px;
+      line-height: 1.72;
+      max-width: 920px;
+    }
+
+    .stage-header .lead strong {
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .header-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 20px;
     }
 
     .meta-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 12px;
-      color: var(--text-secondary);
+      color: #d9eef5;
       font-weight: 500;
+      backdrop-filter: blur(8px);
     }
 
     .meta-chip strong {
-      color: var(--text);
+      color: var(--cyan-bright);
       font-weight: 700;
     }
 
-    .redline-card {
-      background: linear-gradient(180deg, #fff5f6 0%, #fff1f2 100%);
-      border: 1px solid var(--danger-border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
+    /* ===== Shared Role Chips & Footer ===== */
+    .role-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
     }
 
-    .redline-card-title {
-      display: flex;
+    .role-chip:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+    }
+
+    .role-chip.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 181, 200, 0.28);
+    }
+
+    .role-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .role-summary.visible {
+      display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--danger);
-      margin-bottom: 8px;
+      gap: 6px;
     }
 
-    .redline-card ul {
-      margin: 0;
-      padding-left: 17px;
-      color: #881337;
-      font-size: 12.5px;
-      line-height: 1.65;
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0 12px;
     }
 
-    .redline-card li + li {
-      margin-top: 4px;
-    }
-
-    /* ===== Execution Blueprint (4-Group Route Map) ===== */
+    /* ===== Execution Blueprint (Route Map) ===== */
     .blueprint {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-sm);
-      padding: 20px 22px 22px;
+      padding: 22px 24px 24px;
     }
 
     .blueprint-head {
@@ -325,7 +374,7 @@
 
     .blueprint-head h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text);
     }
@@ -358,14 +407,14 @@
       border-radius: 50%;
     }
 
-    .dot-client { background: #d97706; }
-    .dot-ours { background: #4f46e5; }
-    .dot-cloud { background: #0284c7; }
+    .dot-client { background: var(--danger); }
+    .dot-ours { background: var(--navy); }
+    .dot-cloud { background: var(--cyan); }
 
     .route-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.18fr);
-      gap: 14px;
+      grid-template-columns: var(--route-grid-cols, repeat(3, minmax(0, 1fr)));
+      gap: 16px;
       align-items: stretch;
     }
 
@@ -384,7 +433,7 @@
     .route-col:not(:last-child)::after {
       content: "→";
       position: absolute;
-      right: -13px;
+      right: -14px;
       top: 50%;
       transform: translateY(-50%);
       width: 18px;
@@ -393,7 +442,7 @@
       place-items: center;
       font-size: 13px;
       font-weight: 700;
-      color: #94a3b8;
+      color: var(--muted);
       z-index: 2;
     }
 
@@ -410,28 +459,28 @@
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .group-letter {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       font-size: 11px;
       font-weight: 800;
-      background: var(--primary);
-      color: #fff;
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .parallel-badge {
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--info);
-      background: var(--info-soft);
-      border: 1px solid var(--info-border);
-      padding: 1px 7px;
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -439,7 +488,7 @@
     .route-nodes {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       flex: 1;
       justify-content: center;
       min-width: 0;
@@ -451,7 +500,7 @@
       justify-content: space-between;
       gap: 8px;
       min-width: 0;
-      padding: 9px 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -459,7 +508,7 @@
     }
 
     .route-node:hover {
-      border-color: var(--primary-border);
+      border-color: var(--cyan);
       background: var(--surface-tinted);
       transform: translateY(-1px);
       box-shadow: var(--shadow-xs);
@@ -468,7 +517,7 @@
     .route-node-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
@@ -479,30 +528,34 @@
 
     .place-bar {
       width: 3px;
-      height: 24px;
+      height: 28px;
       border-radius: 99px;
       flex-shrink: 0;
     }
 
-    .bar-client { background: #d97706; }
-    .bar-ours { background: #4f46e5; }
-    .bar-cloud { background: #0284c7; }
+    .bar-client { background: var(--danger); }
+    .bar-ours { background: var(--navy); }
+    .bar-cloud { background: var(--cyan); }
 
     .route-node-no {
       font-size: 11px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--cyan-text);
       line-height: 1.2;
     }
 
     .route-node-name {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text);
       line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .route-node-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
     }
 
     .route-node-owner {
@@ -510,20 +563,20 @@
       color: var(--muted);
       background: var(--surface-subtle);
       border: 1px solid var(--line-soft);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* ===== Role Filter Bar (Sticky-friendly clean bar) ===== */
+    /* ===== Role Filter Bar ===== */
     .control-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--line);
@@ -539,31 +592,9 @@
 
     .control-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-right: 4px;
-    }
-
-    .role-chip {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .role-chip:hover {
-      background: var(--surface-subtle);
-      color: var(--primary);
-    }
-
-    .role-chip.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
     }
 
     .bar-right {
@@ -573,35 +604,21 @@
       margin-left: auto;
     }
 
-    .role-summary {
-      font-size: 12px;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .role-summary.visible {
-      display: inline-flex;
-    }
-
     .tool-btn {
       border: 1px solid var(--line);
       background: var(--surface-subtle);
-      color: var(--text-secondary);
+      color: var(--navy);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
       transition: all 0.15s ease;
     }
 
     .tool-btn:hover {
-      border-color: var(--primary-border);
-      color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--cyan);
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
     }
 
     /* ===== Phase Sections ===== */
@@ -616,19 +633,19 @@
       align-items: center;
       gap: 12px;
       padding: 4px 2px 2px;
+      flex-wrap: wrap;
     }
 
     .phase-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 4px 10px;
-      border-radius: 8px;
+      color: #ffffff;
+      background: var(--navy);
+      padding: 4px 11px;
+      border-radius: 999px;
       letter-spacing: 0.04em;
     }
 
@@ -649,6 +666,7 @@
       flex: 1;
       height: 1px;
       background: var(--line);
+      min-width: 40px;
     }
 
     /* ===== Executable Step Accordion ===== */
@@ -659,7 +677,7 @@
     }
 
     .exec-step {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -669,17 +687,17 @@
     }
 
     .exec-step[open] {
-      border-color: var(--primary-border);
+      border-color: var(--cyan-border);
       box-shadow: var(--shadow-md);
     }
 
     .exec-step.role-lead {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.14), var(--shadow-sm);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 181, 200, 0.2), var(--shadow-sm);
     }
 
     .exec-step.role-collab {
-      border-color: #93c5fd;
+      border-color: var(--cyan-border);
     }
 
     .exec-step.role-dim {
@@ -695,8 +713,8 @@
     }
 
     @keyframes focusPulse {
-      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.12); }
+      0% { box-shadow: 0 0 0 0 rgba(0, 181, 200, 0.42); }
+      50% { box-shadow: 0 0 0 7px rgba(0, 181, 200, 0.16); }
       100% { box-shadow: var(--shadow-md); }
     }
 
@@ -712,11 +730,11 @@
     }
 
     .exec-step summary:hover {
-      background: #fafbff;
+      background: var(--surface-subtle);
     }
 
     .exec-step[open] summary {
-      background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+      background: linear-gradient(180deg, #effafc 0%, #ffffff 100%);
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -725,23 +743,23 @@
     }
 
     .step-num {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(79, 70, 229, 0.12);
+      letter-spacing: 0.02em;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .exec-step[open] .step-num {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 0 6px rgba(0, 181, 200, 0.2);
     }
 
     .step-head-main {
@@ -767,21 +785,21 @@
       display: none;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
     .exec-step.role-lead .role-flag.lead-flag {
       display: inline-flex;
-      background: var(--primary);
-      color: #fff;
+      background: var(--cyan);
+      color: #ffffff;
     }
 
     .exec-step.role-collab .role-flag.collab-flag {
       display: inline-flex;
-      background: var(--info-soft);
-      color: var(--info);
-      border: 1px solid var(--info-border);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
     }
 
     .step-desc {
@@ -802,69 +820,69 @@
       align-items: center;
       gap: 5px;
       font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
       border: 1px solid transparent;
     }
 
     .tag-owner {
-      background: var(--primary-soft);
-      color: #3730a3;
-      border-color: rgba(79, 70, 229, 0.14);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
     .tag-place-client {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border-color: var(--warning-border);
+      background: var(--danger-soft);
+      color: var(--danger-deep);
+      border-color: var(--danger-border);
     }
 
     .tag-place-ours {
-      background: #f1f5f9;
-      color: var(--text-secondary);
+      background: #edf3f7;
+      color: var(--navy);
       border-color: var(--line);
     }
 
     .tag-place-cloud {
-      background: var(--info-soft);
-      color: var(--info);
-      border-color: var(--info-border);
+      background: var(--surface-tinted);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
     .tag-output {
       background: var(--success-soft);
-      color: #065f46;
+      color: var(--success);
       border-color: var(--success-border);
     }
 
     .chevron {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       color: var(--muted);
       background: var(--surface-subtle);
-      border: 1px solid var(--line-soft);
+      border: 1px solid var(--line);
       transition: transform 0.2s ease, background 0.16s ease, color 0.16s ease;
     }
 
     .exec-step[open] .chevron {
       transform: rotate(180deg);
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary-border);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
-    /* ===== Step Body: Clean 2-Column Split (No nested card-in-card clutter) ===== */
+    /* ===== Step Body: Clean 2-Column Split ===== */
     .exec-body {
       display: grid;
       grid-template-columns: minmax(0, 1.48fr) minmax(320px, 0.92fr);
     }
 
     .exec-main {
-      padding: 22px 26px 22px 26px;
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -879,10 +897,65 @@
       gap: 18px;
     }
 
+    /* CSC Page Entry Strip */
+    .csc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-tinted);
+      border: 1px solid var(--cyan-border);
+    }
+
+    .csc-strip-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cyan-text);
+      margin-right: 2px;
+    }
+
+    .csc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--cyan-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .csc-pill small {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .csc-gap-note {
+      width: 100%;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--warning);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      line-height: 1.55;
+    }
+
+    .csc-gap-note strong {
+      color: #8c4f08;
+    }
+
     .sub-title {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--navy);
       letter-spacing: 0.02em;
       display: flex;
       align-items: center;
@@ -892,10 +965,10 @@
 
     .sub-title::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--cyan);
     }
 
     /* Numbered Timeline Flow */
@@ -940,8 +1013,8 @@
       display: grid;
       place-items: center;
       background: var(--surface);
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
+      border: 1.5px solid var(--cyan);
+      color: var(--navy);
       font-size: 11.5px;
       font-weight: 800;
     }
@@ -976,17 +1049,17 @@
       margin-bottom: 3px;
     }
 
-    .branch-green { border-left-color: var(--success); background: #f4fdf9; }
-    .branch-green strong { color: #065f46; }
+    .branch-green { border-left-color: var(--success); background: var(--success-soft); }
+    .branch-green strong { color: #09594d; }
 
-    .branch-orange { border-left-color: #d97706; background: #fffcf2; }
-    .branch-orange strong { color: #92400e; }
+    .branch-orange { border-left-color: #d4831a; background: var(--warning-soft); }
+    .branch-orange strong { color: var(--warning); }
 
-    .branch-red { border-left-color: var(--danger); background: #fff5f7; }
-    .branch-red strong { color: #9f1239; }
+    .branch-red { border-left-color: var(--danger); background: var(--danger-soft); }
+    .branch-red strong { color: var(--danger-deep); }
 
-    .branch-blue { border-left-color: var(--primary); background: #f6f7ff; }
-    .branch-blue strong { color: #3730a3; }
+    .branch-blue { border-left-color: var(--cyan); background: var(--surface-tinted); }
+    .branch-blue strong { color: var(--navy); }
 
     /* Side Panel Sections */
     .side-section + .side-section {
@@ -1063,11 +1136,11 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--success);
+      color: var(--cyan-text);
       font-weight: 800;
     }
 
-    /* Full-width Redline Footer inside each Step (balances left/right columns!) */
+    /* Full-width Redline Footer inside each Step */
     .step-redline {
       grid-column: 1 / -1;
       padding: 13px 24px;
@@ -1082,7 +1155,7 @@
     .step-redline-label {
       font-size: 12px;
       font-weight: 800;
-      color: var(--danger);
+      color: var(--danger-deep);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -1092,7 +1165,7 @@
       flex-wrap: wrap;
       gap: 6px 18px;
       font-size: 12.5px;
-      color: #881337;
+      color: var(--danger-deep);
     }
 
     .step-redline-items span {
@@ -1108,28 +1181,36 @@
       font-weight: 800;
     }
 
-    /* ===== Exit Gate ===== */
+    /* ===== Exit Gate (Ocean-Teal Gradient Anchor Block) ===== */
     .exit-gate {
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
-      border: 1px solid var(--success-border);
+      background:
+        radial-gradient(460px 280px at 90% 10%, rgba(25, 211, 226, 0.24), transparent 64%),
+        linear-gradient(132deg, #062134 0%, #093a52 56%, #0d5e76 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-xl);
-      padding: 24px 28px;
+      box-shadow: 0 16px 36px rgba(6, 33, 52, 0.18);
+      padding: 28px 32px;
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.6fr);
       gap: 24px;
       align-items: center;
+      color: #e4f4f8;
     }
 
     .exit-gate h2 {
       margin: 0 0 6px;
       font-size: 18px;
-      color: #064e3b;
+      color: #ffffff;
     }
 
     .exit-gate p {
       margin: 0;
       font-size: 13px;
-      color: #335c50;
+      color: #b7d7e3;
+    }
+
+    .exit-gate p strong {
+      color: var(--cyan-bright);
     }
 
     .gate-grid {
@@ -1144,23 +1225,23 @@
       padding-left: 20px;
       font-size: 13px;
       font-weight: 500;
-      color: #0f3d2e;
+      color: #e4f4f8;
     }
 
     .gate-item::before {
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--success);
+      color: var(--cyan-bright);
       font-weight: 800;
     }
 
     .next-stage-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1168,9 +1249,9 @@
     }
 
     .next-stage-card:hover {
-      border-color: var(--primary-border);
+      border-color: var(--cyan-bright);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 12px 28px rgba(4, 24, 38, 0.3);
     }
 
     .next-stage-card small {
@@ -1181,7 +1262,7 @@
 
     .next-stage-card strong {
       font-size: 16px;
-      color: var(--primary);
+      color: var(--cyan-text);
     }
 
     .next-stage-card span {
@@ -1189,21 +1270,10 @@
       color: var(--text-secondary);
     }
 
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 6px;
-    }
-
     /* ===== Responsive ===== */
     @media (max-width: 1080px) {
-      .stage-header {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
       .route-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--route-tablet-cols, 1), minmax(0, 1fr));
       }
       .route-col:not(:last-child)::after {
         display: none;
@@ -1243,7 +1313,7 @@
         padding: 18px 16px 40px;
       }
       .stage-header {
-        padding: 22px 20px;
+        padding: 24px 20px;
       }
       .route-grid,
       .branch-grid,
@@ -1287,9 +1357,29 @@
         padding: 0;
       }
       .stage-header,
-      .blueprint,
-      .exec-step,
       .exit-gate {
+        background: #f7fbfc !important;
+        color: #092030 !important;
+        border: 1px solid #d8e5ec !important;
+        box-shadow: none !important;
+      }
+      .stage-header h1,
+      .stage-header .lead,
+      .stage-header .lead strong,
+      .stage-version,
+      .meta-chip,
+      .exit-gate h2,
+      .exit-gate p,
+      .gate-item {
+        color: #092030 !important;
+      }
+      .hero-accent,
+      .meta-chip strong,
+      .exit-gate p strong {
+        color: #008291 !important;
+      }
+      .blueprint,
+      .exec-step {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -1299,6 +1389,11 @@
       .exec-step:not([open]) .exec-body {
         display: grid !important;
       }
+    }
+
+    :root {
+      --route-grid-cols: minmax(0, 0.92fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 1.18fr);
+      --route-tablet-cols: 1;
     }
   </style>
 </head>
@@ -1326,14 +1421,14 @@
 
   <main class="page">
 
-    <!-- 1. Clean Stage Header -->
+    <!-- 1. Stage Header -->
     <section class="stage-header">
       <div>
         <div class="stage-kicker">
           <span class="stage-tag">STAGE 01 · 部署</span>
           <span class="stage-version">标准执行指南 v1.0</span>
         </div>
-        <h1>把客户环境平稳接入金刚云</h1>
+        <h1>把客户环境平稳接入<span class="hero-accent">金刚云</span></h1>
         <p class="lead">
           由我方主导、客户极简配合，依次完成环境建档、兼容与容量评估、租户开通、网关部署及探针/安全设备接入，最终打通“客户数据源 → 专属网关 → 金刚云平台”的安全数据链路。
         </p>
@@ -1343,10 +1438,9 @@
           <span class="meta-chip"><strong>6</strong> 类角色协同</span>
         </div>
       </div>
-
     </section>
 
-    <!-- 2. Execution Blueprint (Strict 1:1 with the 4 Phase Groups below) -->
+    <!-- 2. Execution Blueprint -->
     <section class="blueprint">
       <div class="blueprint-head">
         <div>
@@ -1435,7 +1529,7 @@
                   <div class="route-node-name">方案确认与双边准备</div>
                 </div>
               </div>
-              <span class="route-node-owner">实施工程师</span>
+              <span class="route-node-owner">实施</span>
             </a>
           </div>
         </div>
@@ -1454,22 +1548,46 @@
                   <div class="route-node-name">网关部署与租户绑定</div>
                 </div>
               </div>
-              <span class="route-node-owner">实施工程师</span>
+              <span class="route-node-owner">实施</span>
             </a>
             <a class="route-node" href="#step-01-07" data-jump="step-01-07">
-              <div class="route-node-left"><span class="place-bar bar-client"></span><div><div class="route-node-no">01-07</div><div class="route-node-name">Agent 部署与采集接入</div></div></div>
-              <span class="route-node-owner">实施工程师</span>
+              <div class="route-node-left">
+                <span class="place-bar bar-client"></span>
+                <div>
+                  <div class="route-node-no">01-07</div>
+                  <div class="route-node-name">Agent 部署与采集接入</div>
+                </div>
+              </div>
+              <span class="route-node-owner">实施</span>
             </a>
             <a class="route-node" href="#step-01-08" data-jump="step-01-08">
-              <div class="route-node-left"><span class="place-bar bar-cloud"></span><div><div class="route-node-no">01-08</div><div class="route-node-name">云上安全设备接入</div></div></div>
-              <span class="route-node-owner">实施工程师</span>
+              <div class="route-node-left">
+                <span class="place-bar bar-cloud"></span>
+                <div>
+                  <div class="route-node-no">01-08</div>
+                  <div class="route-node-name">云上安全设备接入</div>
+                </div>
+              </div>
+              <span class="route-node-owner">实施</span>
             </a>
             <a class="route-node" href="#step-01-09" data-jump="step-01-09">
-              <div class="route-node-left"><span class="place-bar bar-client"></span><div><div class="route-node-no">01-09</div><div class="route-node-name">非云安全设备接入</div></div></div>
-              <span class="route-node-owner">实施工程师</span>
+              <div class="route-node-left">
+                <span class="place-bar bar-client"></span>
+                <div>
+                  <div class="route-node-no">01-09</div>
+                  <div class="route-node-name">非云安全设备接入</div>
+                </div>
+              </div>
+              <span class="route-node-owner">实施</span>
             </a>
             <a class="route-node" href="#step-01-10" data-jump="step-01-10">
-              <div class="route-node-left"><span class="place-bar bar-cloud"></span><div><div class="route-node-no">01-10</div><div class="route-node-name">数据链路验收与交付</div></div></div>
+              <div class="route-node-left">
+                <span class="place-bar bar-cloud"></span>
+                <div>
+                  <div class="route-node-no">01-10</div>
+                  <div class="route-node-name">数据链路验收与交付</div>
+                </div>
+              </div>
               <span class="route-node-owner">客户经理</span>
             </a>
           </div>
@@ -1478,7 +1596,7 @@
     </section>
 
     <!-- 3. Role Perspective Filter Bar -->
-    <div class="control-bar">
+    <div class="control-bar" aria-label="按角色视角筛选步骤">
       <div class="role-group">
         <span class="control-label">按角色视角查看</span>
         <button class="role-chip active" data-role="all">全部角色</button>
@@ -1487,6 +1605,7 @@
         <button class="role-chip" data-role="implementation">实施工程师</button>
         <button class="role-chip" data-role="rd">研发工程师</button>
         <button class="role-chip" data-role="sre">平台运维</button>
+        <button class="role-chip" data-role="secops">安全运营</button>
       </div>
       <div class="bar-right">
         <span class="role-summary" id="roleSummary"></span>
@@ -1506,7 +1625,7 @@
 
       <div class="steps">
         <!-- 01-01 -->
-        <details class="exec-step" id="step-01-01" data-lead="delivery" data-collab="architect customer" open>
+        <details class="exec-step" id="step-01-01" data-lead="delivery" data-collab="architect" open>
           <summary>
             <div class="step-num">01-01</div>
             <div class="step-head-main">
@@ -1618,7 +1737,7 @@
       </div>
     </section>
 
-    <!-- ===== GROUP B: 双维评估（可并行） ===== -->
+    <!-- ===== GROUP B: 双维评估 ===== -->
     <section class="phase">
       <div class="phase-head">
         <span class="phase-badge">GROUP B · 并行</span>
@@ -1629,7 +1748,7 @@
 
       <div class="steps">
         <!-- 01-02 -->
-        <details class="exec-step" id="step-01-02" data-lead="architect" data-collab="rd implementation customer">
+        <details class="exec-step" id="step-01-02" data-lead="architect" data-collab="rd implementation">
           <summary>
             <div class="step-num">01-02</div>
             <div class="step-head-main">
@@ -1740,7 +1859,7 @@
         </details>
 
         <!-- 01-03 -->
-        <details class="exec-step" id="step-01-03" data-lead="architect" data-collab="sre rd customer">
+        <details class="exec-step" id="step-01-03" data-lead="architect" data-collab="sre rd">
           <summary>
             <div class="step-num">01-03</div>
             <div class="step-head-main">
@@ -1801,7 +1920,7 @@
                 <h4 class="sub-title">角色协同</h4>
                 <dl class="role-kv">
                   <div class="role-kv-row"><dt>主责</dt><dd>解决方案架构师</dd></div>
-                  <div class="role-kv-row"><dt>协作</dt><dd>平台运维工程师、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>平台运维、研发工程师</dd></div>
                   <div class="role-kv-row"><dt>审批</dt><dd>涉及平台扩容由平台负责人审批</dd></div>
                 </dl>
               </div>
@@ -1851,7 +1970,7 @@
       </div>
     </section>
 
-    <!-- ===== GROUP C: 开通与准备（可并行） ===== -->
+    <!-- ===== GROUP C: 开通与准备 ===== -->
     <section class="phase">
       <div class="phase-head">
         <span class="phase-badge">GROUP C · 并行</span>
@@ -1873,7 +1992,7 @@
               </div>
               <p class="step-desc">在金刚云平台登记客户唯一标识、创建隔离租户与管理员账号，并分配资源与网关实例配额。</p>
               <div class="step-meta-row">
-                <span class="meta-tag tag-owner">主责：平台运维工程师</span>
+                <span class="meta-tag tag-owner">主责：平台运维</span>
                 <span class="meta-tag tag-place-cloud">地点：金刚云控制台</span>
                 <span class="meta-tag tag-output">产出：客户 ID + 租户 + 账号与配额</span>
               </div>
@@ -1922,7 +2041,7 @@
               <div class="side-section">
                 <h4 class="sub-title">角色协同</h4>
                 <dl class="role-kv">
-                  <div class="role-kv-row"><dt>主责</dt><dd>平台运维工程师</dd></div>
+                  <div class="role-kv-row"><dt>主责</dt><dd>平台运维</dd></div>
                   <div class="role-kv-row"><dt>协作</dt><dd>客户经理</dd></div>
                   <div class="role-kv-row"><dt>知会</dt><dd>实施工程师</dd></div>
                 </dl>
@@ -1972,7 +2091,7 @@
         </details>
 
         <!-- 01-05 -->
-        <details class="exec-step" id="step-01-05" data-lead="implementation" data-collab="delivery architect sre customer">
+        <details class="exec-step" id="step-01-05" data-lead="implementation" data-collab="delivery architect sre">
           <summary>
             <div class="step-num">01-05</div>
             <div class="step-head-main">
@@ -2033,7 +2152,7 @@
                 <h4 class="sub-title">角色协同</h4>
                 <dl class="role-kv">
                   <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
-                  <div class="role-kv-row"><dt>协作</dt><dd>客户经理、架构师、平台运维</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>客户经理、解决方案架构师、平台运维</dd></div>
                   <div class="role-kv-row"><dt>客户侧</dt><dd>项目负责人、运维、网络管理员</dd></div>
                 </dl>
               </div>
@@ -2094,7 +2213,7 @@
 
       <div class="steps">
         <!-- 01-06 -->
-        <details class="exec-step" id="step-01-06" data-lead="implementation" data-collab="sre rd customer">
+        <details class="exec-step" id="step-01-06" data-lead="implementation" data-collab="sre rd">
           <summary>
             <div class="step-num">01-06</div>
             <div class="step-head-main">
@@ -2147,7 +2266,7 @@
                 <h4 class="sub-title">角色协同</h4>
                 <dl class="role-kv">
                   <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
-                  <div class="role-kv-row"><dt>协作</dt><dd>平台运维工程师、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>平台运维、研发工程师</dd></div>
                   <div class="role-kv-row"><dt>客户侧</dt><dd>网络/安全管理员放通出站与内网策略</dd></div>
                 </dl>
               </div>
@@ -2195,83 +2314,351 @@
           </div>
         </details>
 
-<!-- 01-07 -->
-<details class="exec-step" id="step-01-07" data-lead="implementation" data-collab="customer rd sre">
-  <summary>
-    <div class="step-num">01-07</div>
-    <div class="step-head-main">
-      <div class="step-title-row"><h3>Agent 部署与采集接入</h3><span class="role-flag lead-flag">本角色主责</span><span class="role-flag collab-flag">本角色协作</span></div>
-      <p class="step-desc">在客户主机部署 Agent，绑定客户 ID，启用采集项并验证真实日志上行。</p>
-      <div class="step-meta-row"><span class="meta-tag tag-owner">主责：实施工程师</span><span class="meta-tag tag-place-client">地点：客户主机 / 办公终端</span><span class="meta-tag tag-output">产出：Agent 在线清单 + 真实日志上行</span></div>
-    </div>
-    <div class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-  </summary>
-  <div class="exec-body">
-    <div class="exec-main">
-      <div><h4 class="sub-title">标准操作步骤</h4><ol class="flow-list"><li><strong>签发安装码并试点安装</strong>：在网关管理面生成安装码，先选 1 台代表性主机执行安装，验证安装包完整性（可向客户出示与 GitHub 开源仓一致的 MD5）。</li><li><strong>检查服务与心跳</strong>：通过 systemctl status wist-agentd、journalctl 和中心实例状态确认服务正常、心跳稳定。</li><li><strong>绑定客户并启用采集项</strong>：绑定客户 ID，按评估清单启用需要采集的日志类型，确认解析规则已加载并回放验证；客户可自行关闭不需要的采集内容。</li><li><strong>分批推广并核验回执</strong>：试点机回执正常、真实样本到达网关且业务零异常后，按计划分批完成目标主机全量部署。</li></ol></div>
-      <div><h4 class="sub-title">接入策略与分支</h4><div class="branch-grid"><div class="branch-card branch-green"><strong>已适配主机</strong>直接试点后分批推广。</div><div class="branch-card branch-orange"><strong>未适配主机</strong>等待研发版本验证后增量接入，不阻塞主线。</div><div class="branch-card branch-blue"><strong>办公终端（如涉及）</strong>内网部署办公侧安全控制器，逻辑与服务器侧一致。</div><div class="branch-card branch-blue"><strong>主机审计日志</strong>使用标准审计基线，不随意复制非标规则。</div></div></div>
-    </div>
-    <div class="exec-side">
-      <div class="side-section"><h4 class="sub-title">角色协同</h4><dl class="role-kv"><div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div><div class="role-kv-row"><dt>协作</dt><dd>研发工程师、平台运维</dd></div><div class="role-kv-row"><dt>客户侧</dt><dd>运维配合主机执行与授权</dd></div></dl></div>
-      <div class="side-section"><h4 class="sub-title">输入与产出</h4><div class="io-grid"><div class="io-col"><h5>输入材料</h5><ul><li>网关签发的安装码</li><li>目标主机清单</li><li>已验证的规则版本</li><li>标准审计基线（如需要）</li></ul></div><div class="io-col"><h5>阶段产出</h5><ul><li>Agent 在线清单</li><li>客户 ID 绑定记录</li><li>采集项授权记录</li><li>样本与上行回执</li></ul></div></div></div>
-      <div class="side-section"><h4 class="sub-title">过关验收标准</h4><div class="dod-list"><div class="dod-item">目标 Agent 全部在线且心跳稳定</div><div class="dod-item">真实样本与上行回执正常</div><div class="dod-item">解析规则加载并回放验证通过</div><div class="dod-item">无大面积丢弃、重复或解析失败</div></div></div>
-    </div>
-    <div class="step-redline"><span class="step-redline-label">红线与避坑</span><div class="step-redline-items"><span>“Agent 在线”不等于“数据正在上送”，必须校验真实样本与回执</span><span>避免无脑全量采集海量原始系统噪声日志</span><span>主机审计规则必须使用标准基线</span></div></div>
-  </div>
-</details>
+        <!-- 01-07 -->
+        <details class="exec-step" id="step-01-07" data-lead="implementation" data-collab="rd sre">
+          <summary>
+            <div class="step-num">01-07</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>Agent 部署与采集接入</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">在客户主机部署 Agent，绑定客户 ID，启用采集项并验证真实日志上行。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：实施工程师</span>
+                <span class="meta-tag tag-place-client">地点：客户主机 / 办公终端</span>
+                <span class="meta-tag tag-output">产出：Agent 在线清单 + 真实日志上行</span>
+              </div>
+            </div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </summary>
 
-<!-- 01-08 -->
-<details class="exec-step" id="step-01-08" data-lead="implementation" data-collab="customer rd sre">
-  <summary>
-    <div class="step-num">01-08</div>
-    <div class="step-head-main">
-      <div class="step-title-row"><h3>云上安全设备与日志服务接入</h3><span class="role-flag lead-flag">本角色主责</span><span class="role-flag collab-flag">本角色协作</span></div>
-      <p class="step-desc">接入云平台提供的 WAF、云安全中心、日志服务、流量日志等云上安全能力。</p>
-      <div class="step-meta-row"><span class="meta-tag tag-owner">主责：实施工程师</span><span class="meta-tag tag-place-client">地点：客户云账号 / 云日志服务</span><span class="meta-tag tag-output">产出：云上安全源接入台账 + 持续上行</span></div>
-    </div>
-    <div class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-  </summary>
-  <div class="exec-body">
-    <div class="exec-main">
-      <div><h4 class="sub-title">标准操作步骤</h4><ol class="flow-list"><li><strong>盘点云上安全产品</strong>：确认 WAF、云安全中心、CLS/SLS、操作审计、流量日志等产品的日志类型与导出能力。</li><li><strong>申请最小权限授权</strong>：按只读原则开通日志订阅、API 或 Kafka 消费权限，凭据通过受控渠道交付。</li><li><strong>配置日志接入</strong>：将云日志服务通过订阅、API 或 Kafka 协议接入 D 端网关，确认 topic、日志集和消费组配置。</li><li><strong>验证样本与租户归属</strong>：抽查真实样本、解析结果、tenant_id 和时间戳，确认云资源与客户租户映射正确。</li><li><strong>监控消费与积压</strong>：持续观察消费位点、错误日志、解析丢弃和网络带宽，异常时按预案暂停或切换批次。</li></ol></div>
-      <div><h4 class="sub-title">接入策略与分支</h4><div class="branch-grid"><div class="branch-card branch-blue"><strong>云日志服务</strong>通过 Kafka / API / 订阅接入，确认 topic 与消费组。</div><div class="branch-card branch-blue"><strong>云安全中心</strong>通过厂商 API 或日志订阅接入，确认权限范围。</div><div class="branch-card branch-blue"><strong>云 WAF</strong>通过日志服务或厂商 API 接入，确认日志字段完整性。</div><div class="branch-card branch-orange"><strong>无导出能力</strong>记录限制，评估 API 拉取或本期不接入。</div></div></div>
-    </div>
-    <div class="exec-side">
-      <div class="side-section"><h4 class="sub-title">角色协同</h4><dl class="role-kv"><div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div><div class="role-kv-row"><dt>协作</dt><dd>解决方案架构师、平台运维、研发工程师</dd></div><div class="role-kv-row"><dt>客户侧</dt><dd>云平台管理员配合授权与日志订阅</dd></div></dl></div>
-      <div class="side-section"><h4 class="sub-title">输入与产出</h4><div class="io-grid"><div class="io-col"><h5>输入材料</h5><ul><li>云上安全产品清单</li><li>只读授权或临时凭据</li><li>日志集 / topic / 订阅信息</li><li>脱敏样本</li></ul></div><div class="io-col"><h5>阶段产出</h5><ul><li>云上安全源接入台账</li><li>消费组与订阅配置</li><li>样本与解析回执</li><li>租户映射记录</li></ul></div></div></div>
-      <div class="side-section"><h4 class="sub-title">过关验收标准</h4><div class="dod-list"><div class="dod-item">目标云上安全源均有持续数据</div><div class="dod-item">租户归属与资源映射正确</div><div class="dod-item">消费无异常积压</div><div class="dod-item">解析成功率与字段完整性达标</div></div></div>
-    </div>
-    <div class="step-redline"><span class="step-redline-label">红线与避坑</span><div class="step-redline-items"><span>不得在文档或群聊中保存云凭据</span><span>只申请最小权限，不默认使用管理员权限</span><span>云厂商 Kafka 兼容性需先验证再全量切换</span></div></div>
-  </div>
-</details>
+          <div class="exec-body">
+            <div class="exec-main">
+              <div>
+                <h4 class="sub-title">标准操作步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>签发安装码并试点安装</strong>：在网关管理面生成安装码，先选 1 台代表性主机执行安装，验证安装包完整性（可向客户出示与 GitHub 开源仓一致的 MD5）。</li>
+                  <li><strong>检查服务与心跳</strong>：通过 systemctl status wist-agentd、journalctl 和中心实例状态确认服务正常、心跳稳定。</li>
+                  <li><strong>绑定客户并启用采集项</strong>：绑定客户 ID，按评估清单启用需要采集的日志类型，确认解析规则已加载并回放验证；客户可自行关闭不需要的采集内容。</li>
+                  <li><strong>分批推广并核验回执</strong>：试点机回执正常、真实样本到达网关且业务零异常后，按计划分批完成目标主机全量部署。</li>
+                </ol>
+              </div>
 
-<!-- 01-09 -->
-<details class="exec-step" id="step-01-09" data-lead="implementation" data-collab="customer rd sre">
-  <summary>
-    <div class="step-num">01-09</div>
-    <div class="step-head-main">
-      <div class="step-title-row"><h3>非云安全设备与软件接入</h3><span class="role-flag lead-flag">本角色主责</span><span class="role-flag collab-flag">本角色协作</span></div>
-      <p class="step-desc">wparse 具备通用 Syslog / TCP / HTTP / Kafka 接入能力，但通用安全设备解析包有限；未适配设备需提供型号、版本和脱敏原始日志样本，研发补充规则并回放验证后再接入。</p>
-      <div class="step-meta-row"><span class="meta-tag tag-owner">主责：实施工程师</span><span class="meta-tag tag-place-client">地点：客户机房 / VPC / 主机</span><span class="meta-tag tag-output">产出：非云安全设备接入台账 + 日志上行</span></div>
-    </div>
-    <div class="chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
-  </summary>
-  <div class="exec-body">
-    <div class="exec-main">
-      <div><h4 class="sub-title">标准操作步骤</h4><ol class="flow-list"><li><strong>先查兼容矩阵</strong>：确认设备是否已有现成 WPL / OML；已适配直接配置外发，未适配需提供厂商、型号、版本和 20～50 条脱敏原始日志样本，由研发补充规则并回放验证。</li><li><strong>确认设备形态与版本</strong>：区分硬件设备、虚拟机、主机软件和容器化部署，记录厂商、型号、版本与日志格式。</li><li><strong>确认日志外发方式</strong>：优先使用 Syslog，其次文件采集、API 或 Kafka；同一日志源只选择一种主通道，避免重复。</li><li><strong>配置外发与网络放通</strong>：将设备日志发送到 D 端网关，按变更窗口配置防火墙、安全组和证书。</li><li><strong>验证样本与解析</strong>：抽查真实样本、时间戳、tenant_id 和关键字段，确认解析规则命中且无重复入库。</li><li><strong>登记资产与日志源</strong>：将设备、软件实例、日志类型、采集方式和负责人登记到接入台账。</li></ol></div>
-      <div><h4 class="sub-title">接入策略与分支</h4><div class="branch-grid"><div class="branch-card branch-blue"><strong>Syslog 设备</strong>同一设备仅启用 TCP 或 UDP 之一，严禁双开重复。</div><div class="branch-card branch-green"><strong>软件 WAF / 主机软件</strong>按文件或 Syslog 接入，确认日志路径与轮转。</div><div class="branch-card branch-blue"><strong>API / Kafka 设备</strong>确认接口权限、topic 与消费组。</div><div class="branch-card branch-orange"><strong>无法导出日志</strong>记录原因，评估改造或本期不接入。</div></div></div>
-    </div>
-    <div class="exec-side">
-      <div class="side-section"><h4 class="sub-title">角色协同</h4><dl class="role-kv"><div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div><div class="role-kv-row"><dt>协作</dt><dd>解决方案架构师、研发工程师</dd></div><div class="role-kv-row"><dt>客户侧</dt><dd>运维、网络/安全管理员配合外发配置</dd></div></dl></div>
-      <div class="side-section"><h4 class="sub-title">输入与产出</h4><div class="io-grid"><div class="io-col"><h5>输入材料</h5><ul><li>非云安全设备清单</li><li>设备型号 / 版本 / 日志样本</li><li>网络与证书信息</li><li>已验证的解析规则</li></ul></div><div class="io-col"><h5>阶段产出</h5><ul><li>非云安全设备接入台账</li><li>外发配置记录</li><li>样本与解析回执</li><li>资产映射记录</li></ul></div></div></div>
-      <div class="side-section"><h4 class="sub-title">过关验收标准</h4><div class="dod-list"><div class="dod-item">目标设备日志持续上行</div><div class="dod-item">无重复入库和大面积解析失败</div><div class="dod-item">设备资产与租户映射正确</div><div class="dod-item">日志外发配置已纳入客户变更记录</div></div></div>
-    </div>
-    <div class="step-redline"><span class="step-redline-label">红线与避坑</span><div class="step-redline-items"><span>严禁同一 Syslog 源同时启用 TCP 和 UDP</span><span>生产设备配置变更必须走客户变更窗口</span><span>未适配设备不得口头承诺“已支持”</span><span>敏感日志须在出域前完成脱敏</span></div></div>
-  </div>
-</details>
+              <div>
+                <h4 class="sub-title">接入策略与分支</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-green">
+                    <strong>已适配主机</strong>
+                    直接试点后分批推广。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>未适配主机</strong>
+                    等待研发版本验证后增量接入，不阻塞主线。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>办公终端（如涉及）</strong>
+                    内网部署办公侧安全控制器，逻辑与服务器侧一致。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>主机审计日志</strong>
+                    使用标准审计基线，不随意复制非标规则。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>研发工程师、平台运维</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>运维配合主机执行与授权</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>网关签发的安装码</li>
+                      <li>目标主机清单</li>
+                      <li>已验证的规则版本</li>
+                      <li>标准审计基线（如需要）</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>Agent 在线清单</li>
+                      <li>客户 ID 绑定记录</li>
+                      <li>采集项授权记录</li>
+                      <li>样本与上行回执</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">目标 Agent 全部在线且心跳稳定</div>
+                  <div class="dod-item">真实样本与上行回执正常</div>
+                  <div class="dod-item">解析规则加载并回放验证通过</div>
+                  <div class="dod-item">无大面积丢弃、重复或解析失败</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>“Agent 在线”不等于“数据正在上送”，必须校验真实样本与回执</span>
+                <span>避免无脑全量采集海量原始系统噪声日志</span>
+                <span>主机审计规则必须使用标准基线</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 01-08 -->
+        <details class="exec-step" id="step-01-08" data-lead="implementation" data-collab="architect sre rd">
+          <summary>
+            <div class="step-num">01-08</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>云上安全设备与日志服务接入</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">接入云平台提供的 WAF、云安全中心、日志服务、流量日志等云上安全能力。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：实施工程师</span>
+                <span class="meta-tag tag-place-client">地点：客户云账号 / 云日志服务</span>
+                <span class="meta-tag tag-output">产出：云上安全源接入台账 + 持续上行</span>
+              </div>
+            </div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div>
+                <h4 class="sub-title">标准操作步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>盘点云上安全产品</strong>：确认 WAF、云安全中心、CLS/SLS、操作审计、流量日志等产品的日志类型与导出能力。</li>
+                  <li><strong>申请最小权限授权</strong>：按只读原则开通日志订阅、API 或 Kafka 消费权限，凭据通过受控渠道交付。</li>
+                  <li><strong>配置日志接入</strong>：将云日志服务通过订阅、API 或 Kafka 协议接入 D 端网关，确认 topic、日志集和消费组配置。</li>
+                  <li><strong>验证样本与租户归属</strong>：抽查真实样本、解析结果、tenant_id 和时间戳，确认云资源与客户租户映射正确。</li>
+                  <li><strong>监控消费与积压</strong>：持续观察消费位点、错误日志、解析丢弃和网络带宽，异常时按预案暂停或切换批次。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">接入策略与分支</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-blue">
+                    <strong>云日志服务</strong>
+                    通过 Kafka / API / 订阅接入，确认 topic 与消费组。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>云安全中心</strong>
+                    通过厂商 API 或日志订阅接入，确认权限范围。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>云 WAF</strong>
+                    通过日志服务或厂商 API 接入，确认日志字段完整性。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>无导出能力</strong>
+                    记录限制，评估 API 拉取或本期不接入。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>解决方案架构师、平台运维、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>云平台管理员配合授权与日志订阅</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>云上安全产品清单</li>
+                      <li>只读授权或临时凭据</li>
+                      <li>日志集 / topic / 订阅信息</li>
+                      <li>脱敏样本</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>云上安全源接入台账</li>
+                      <li>消费组与订阅配置</li>
+                      <li>样本与解析回执</li>
+                      <li>租户映射记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">目标云上安全源均有持续数据</div>
+                  <div class="dod-item">租户归属与资源映射正确</div>
+                  <div class="dod-item">消费无异常积压</div>
+                  <div class="dod-item">解析成功率与字段完整性达标</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>不得在文档或群聊中保存云凭据</span>
+                <span>只申请最小权限，不默认使用管理员权限</span>
+                <span>云厂商 Kafka 兼容性需先验证再全量切换</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 01-09 -->
+        <details class="exec-step" id="step-01-09" data-lead="implementation" data-collab="architect rd">
+          <summary>
+            <div class="step-num">01-09</div>
+            <div class="step-head-main">
+              <div class="step-title-row">
+                <h3>非云安全设备与软件接入</h3>
+                <span class="role-flag lead-flag">本角色主责</span>
+                <span class="role-flag collab-flag">本角色协作</span>
+              </div>
+              <p class="step-desc">wparse 具备通用 Syslog / TCP / HTTP / Kafka 接入能力，但通用安全设备解析包有限；未适配设备需提供型号、版本和脱敏原始日志样本，研发补充规则并回放验证后再接入。</p>
+              <div class="step-meta-row">
+                <span class="meta-tag tag-owner">主责：实施工程师</span>
+                <span class="meta-tag tag-place-client">地点：客户机房 / VPC / 主机</span>
+                <span class="meta-tag tag-output">产出：非云安全设备接入台账 + 日志上行</span>
+              </div>
+            </div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </summary>
+
+          <div class="exec-body">
+            <div class="exec-main">
+              <div>
+                <h4 class="sub-title">标准操作步骤</h4>
+                <ol class="flow-list">
+                  <li><strong>先查兼容矩阵</strong>：确认设备是否已有现成 WPL / OML；已适配直接配置外发，未适配需提供厂商、型号、版本和 20～50 条脱敏原始日志样本，由研发补充规则并回放验证。</li>
+                  <li><strong>确认设备形态与版本</strong>：区分硬件设备、虚拟机、主机软件和容器化部署，记录厂商、型号、版本与日志格式。</li>
+                  <li><strong>确认日志外发方式</strong>：优先使用 Syslog，其次文件采集、API 或 Kafka；同一日志源只选择一种主通道，避免重复。</li>
+                  <li><strong>配置外发与网络放通</strong>：将设备日志发送到 D 端网关，按变更窗口配置防火墙、安全组和证书。</li>
+                  <li><strong>验证样本与解析</strong>：抽查真实样本、时间戳、tenant_id 和关键字段，确认解析规则命中且无重复入库。</li>
+                  <li><strong>登记资产与日志源</strong>：将设备、软件实例、日志类型、采集方式和负责人登记到接入台账。</li>
+                </ol>
+              </div>
+
+              <div>
+                <h4 class="sub-title">接入策略与分支</h4>
+                <div class="branch-grid">
+                  <div class="branch-card branch-blue">
+                    <strong>Syslog 设备</strong>
+                    同一设备仅启用 TCP 或 UDP 之一，严禁双开重复。
+                  </div>
+                  <div class="branch-card branch-green">
+                    <strong>软件 WAF / 主机软件</strong>
+                    按文件或 Syslog 接入，确认日志路径与轮转。
+                  </div>
+                  <div class="branch-card branch-blue">
+                    <strong>API / Kafka 设备</strong>
+                    确认接口权限、topic 与消费组。
+                  </div>
+                  <div class="branch-card branch-orange">
+                    <strong>无法导出日志</strong>
+                    记录原因，评估改造或本期不接入。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-side">
+              <div class="side-section">
+                <h4 class="sub-title">角色协同</h4>
+                <dl class="role-kv">
+                  <div class="role-kv-row"><dt>主责</dt><dd>实施工程师</dd></div>
+                  <div class="role-kv-row"><dt>协作</dt><dd>解决方案架构师、研发工程师</dd></div>
+                  <div class="role-kv-row"><dt>客户侧</dt><dd>运维、网络/安全管理员配合外发配置</dd></div>
+                </dl>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">输入与产出</h4>
+                <div class="io-grid">
+                  <div class="io-col">
+                    <h5>输入材料</h5>
+                    <ul>
+                      <li>非云安全设备清单</li>
+                      <li>设备型号 / 版本 / 日志样本</li>
+                      <li>网络与证书信息</li>
+                      <li>已验证的解析规则</li>
+                    </ul>
+                  </div>
+                  <div class="io-col">
+                    <h5>阶段产出</h5>
+                    <ul>
+                      <li>非云安全设备接入台账</li>
+                      <li>外发配置记录</li>
+                      <li>样本与解析回执</li>
+                      <li>资产映射记录</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="side-section">
+                <h4 class="sub-title">过关验收标准</h4>
+                <div class="dod-list">
+                  <div class="dod-item">目标设备日志持续上行</div>
+                  <div class="dod-item">无重复入库和大面积解析失败</div>
+                  <div class="dod-item">设备资产与租户映射正确</div>
+                  <div class="dod-item">日志外发配置已纳入客户变更记录</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-redline">
+              <span class="step-redline-label">红线与避坑</span>
+              <div class="step-redline-items">
+                <span>严禁同一 Syslog 源同时启用 TCP 和 UDP</span>
+                <span>生产设备配置变更必须走客户变更窗口</span>
+                <span>未适配设备不得口头承诺“已支持”</span>
+                <span>敏感日志须在出域前完成脱敏</span>
+              </div>
+            </div>
+          </div>
+        </details>
 
         <!-- 01-10 -->
-        <details class="exec-step" id="step-01-10" data-lead="delivery" data-collab="implementation sre customer">
+        <details class="exec-step" id="step-01-10" data-lead="delivery" data-collab="implementation sre secops">
           <summary>
             <div class="step-num">01-10</div>
             <div class="step-head-main">
@@ -2378,7 +2765,7 @@
       </div>
     </section>
 
-    <!-- 5. Stage Exit Gate -->
+    <!-- Stage Exit Gate -->
     <section class="exit-gate">
       <div>
         <h2>阶段出口门禁（Exit Gate）</h2>
@@ -2451,20 +2838,38 @@
       chip.addEventListener('click', () => applyRoleFilter(chip.dataset.role));
     });
 
+    function focusStepById(targetId, smooth = true) {
+      if (!targetId) return false;
+      const target = document.getElementById(targetId);
+      if (!target || !target.classList.contains('exec-step')) return false;
+      target.open = true;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      target.classList.remove('pulse');
+      void target.offsetWidth;
+      target.classList.add('pulse');
+      return true;
+    }
+
     // Blueprint route node click -> expand target step & subtle focus pulse
     document.querySelectorAll('[data-jump]').forEach(link => {
       link.addEventListener('click', (e) => {
         const targetId = link.dataset.jump;
-        const target = document.getElementById(targetId);
-        if (!target) return;
-        e.preventDefault();
-        target.open = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.classList.remove('pulse');
-        void target.offsetWidth;
-        target.classList.add('pulse');
+        if (focusStepById(targetId, true)) {
+          e.preventDefault();
+          history.replaceState(null, '', `#${targetId}`);
+        }
       });
     });
+
+    // Deep-link from index.html (#step-XX-YY) -> auto-expand & highlight
+    function handleHashTarget(smooth = false) {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (id) focusStepById(id, smooth);
+    }
+    window.addEventListener('hashchange', () => handleHashTarget(true));
+    if (window.location.hash) {
+      requestAnimationFrame(() => handleHashTarget(false));
+    }
 
     document.getElementById('expandAll').addEventListener('click', () => {
       stepCards.forEach(s => { s.open = true; });

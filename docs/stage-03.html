@@ -1,50 +1,52 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<!-- AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY. Edit content/stage-03.json & templates/*.css, then run: python3 scripts/build.py -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>03 改进 · 金刚云客户接入工作指导</title>
   <style>
     :root {
-      --bg: #f6f8fc;
+      --bg: #f3f8fa;
       --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --surface-tinted: #f4f6ff;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --line-soft: #eef2f7;
+      --surface-subtle: #f7fbfc;
+      --surface-tinted: #e8f7f9;
+      --text: #092030;
+      --text-secondary: #435b6b;
+      --muted: #6c8696;
+      --line: #e1edf2;
+      --line-soft: #edf4f7;
 
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-soft: #eef2ff;
-      --primary-border: #c7d2fe;
+      --navy: #0a364e;
+      --navy-deep: #062134;
+      --cyan: #00b5c8;
+      --cyan-bright: #19d3e2;
+      --cyan-hover: #009cae;
+      --cyan-text: #008291;
+      --cyan-soft: #e2f6f8;
+      --cyan-border: #bae9ee;
 
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --success-border: #a7f3d0;
+      --success: #0d8a74;
+      --success-soft: #e7f7f4;
+      --success-border: #b6e5dc;
 
-      --warning: #b45309;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
+      --warning: #b4690e;
+      --warning-soft: #fef8ec;
+      --warning-border: #f3dfb8;
 
-      --danger: #be123c;
-      --danger-soft: #fff1f2;
-      --danger-border: #fecdd3;
+      --danger: #e55353;
+      --danger-deep: #b53434;
+      --danger-soft: #fff4f4;
+      --danger-border: #f8d2d2;
 
-      --info: #0369a1;
-      --info-soft: #f0f9ff;
-      --info-border: #bae6fd;
+      --radius-xl: 22px;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
 
-      --radius-xl: 20px;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-
-      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-xs: 0 2px 6px rgba(7, 36, 55, 0.03);
+      --shadow-sm: 0 8px 24px rgba(7, 36, 55, 0.05), 0 1px 3px rgba(7, 36, 55, 0.03);
+      --shadow-md: 0 14px 34px rgba(7, 36, 55, 0.09), 0 2px 8px rgba(7, 36, 55, 0.04);
     }
 
     * {
@@ -58,10 +60,7 @@
     body {
       margin: 0;
       color: var(--text);
-      background:
-        radial-gradient(900px 420px at 88% -8%, rgba(79, 70, 229, 0.08), transparent 65%),
-        radial-gradient(700px 380px at 6% 14%, rgba(14, 165, 233, 0.05), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Inter, sans-serif;
       font-size: 14px;
       line-height: 1.65;
@@ -81,14 +80,14 @@
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11.5px;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #e9f5f8;
+      color: var(--navy);
+      border: 1px solid #cfe5ec;
     }
 
-    /* ===== Top Navigation ===== */
+    /* ===== Top Navigation (Deep Marine Bar + Bright Cyan Active Pill) ===== */
     .topnav {
       position: sticky;
       top: 0;
@@ -96,11 +95,11 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      height: 62px;
+      height: 64px;
       padding: 0 28px;
-      background: rgba(255, 255, 255, 0.86);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
-      backdrop-filter: blur(18px);
+      background: rgba(6, 33, 52, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px);
     }
 
     .brand {
@@ -111,36 +110,48 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: #ffffff;
       font-weight: 800;
       font-size: 16px;
-      background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
-      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
     }
 
     .brand-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
+      color: #ffffff;
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
 
     .brand-sub {
       font-size: 11px;
-      color: var(--muted);
+      color: #8cb4c7;
       margin-top: 1px;
     }
 
     .menu {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       margin-left: auto;
       overflow-x: auto;
       scrollbar-width: none;
@@ -152,9 +163,9 @@
 
     .menu a {
       position: relative;
-      padding: 7px 12px;
-      border-radius: 9px;
-      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: #b7d3e0;
       font-size: 13px;
       font-weight: 600;
       white-space: nowrap;
@@ -162,133 +173,194 @@
     }
 
     .menu a:hover {
-      color: var(--primary);
-      background: rgba(79, 70, 229, 0.06);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .menu a.active {
-      color: var(--primary);
-      background: var(--primary-soft);
+      color: #ffffff;
+      background: var(--cyan);
+      box-shadow: 0 4px 14px rgba(0, 181, 200, 0.34);
     }
 
     .print-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text-secondary);
-      border-radius: 9px;
-      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4f4f8;
+      border-radius: 999px;
+      padding: 7px 14px;
       font-size: 12.5px;
       font-weight: 600;
       transition: all 0.16s ease;
     }
 
     .print-btn:hover {
-      border-color: var(--primary-border);
-      color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+      background: rgba(0, 181, 200, 0.22);
     }
 
     /* ===== Main Container ===== */
     .page {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 28px 56px;
+      padding: 26px 28px 56px;
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    /* ===== Stage Header ===== */
+    /* ===== Ocean-Teal Gradient Hero Header ===== */
     .stage-header {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background:
+        radial-gradient(520px 320px at 88% 8%, rgba(25, 211, 226, 0.28), transparent 62%),
+        radial-gradient(380px 260px at 14% 100%, rgba(0, 181, 200, 0.14), transparent 65%),
+        linear-gradient(132deg, #062134 0%, #093a52 54%, #0d5e76 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-sm);
-      padding: 28px 32px;
+      box-shadow: 0 18px 42px rgba(6, 33, 52, 0.22);
+      padding: 32px 34px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
       position: relative;
       overflow: hidden;
-    }
-
-    .stage-header::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 55%, #0ea5e9 100%);
+      color: #ffffff;
     }
 
     .stage-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .stage-tag {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 3px 10px;
+      color: #ffffff;
+      background: var(--cyan);
+      padding: 4px 12px;
       border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 181, 200, 0.32);
     }
 
     .stage-version {
       font-size: 12px;
-      color: var(--muted);
+      color: #a6cad9;
     }
 
     .stage-header h1 {
-      margin: 0 0 10px;
-      font-size: 28px;
-      line-height: 1.25;
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.24;
       letter-spacing: -0.025em;
-      color: var(--text);
+      color: #ffffff;
+    }
+
+    .hero-accent {
+      color: var(--cyan-bright);
     }
 
     .stage-header .lead {
       margin: 0;
-      color: var(--text-secondary);
+      color: #cde3ec;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.72;
       max-width: 920px;
+    }
+
+    .stage-header .lead strong {
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .header-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 9px;
+      margin-top: 20px;
     }
 
     .meta-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 12px;
-      color: var(--text-secondary);
+      color: #d9eef5;
       font-weight: 500;
+      backdrop-filter: blur(8px);
     }
 
     .meta-chip strong {
-      color: var(--text);
+      color: var(--cyan-bright);
       font-weight: 700;
     }
 
-    /* ===== Execution Blueprint (3-Group Route Map) ===== */
+    /* ===== Shared Role Chips & Footer ===== */
+    .role-chip {
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .role-chip:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+    }
+
+    .role-chip.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 181, 200, 0.28);
+    }
+
+    .role-summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .role-summary.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 0 12px;
+    }
+
+    /* ===== Execution Blueprint (Route Map) ===== */
     .blueprint {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-sm);
-      padding: 20px 22px 22px;
+      padding: 22px 24px 24px;
     }
 
     .blueprint-head {
@@ -302,7 +374,7 @@
 
     .blueprint-head h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text);
     }
@@ -335,13 +407,13 @@
       border-radius: 50%;
     }
 
-    .dot-cloud { background: #0284c7; }
-    .dot-ours { background: #4f46e5; }
-    .dot-client { background: #d97706; }
+    .dot-client { background: var(--danger); }
+    .dot-ours { background: var(--navy); }
+    .dot-cloud { background: var(--cyan); }
 
     .route-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+      grid-template-columns: var(--route-grid-cols, repeat(3, minmax(0, 1fr)));
       gap: 16px;
       align-items: stretch;
     }
@@ -370,7 +442,7 @@
       place-items: center;
       font-size: 13px;
       font-weight: 700;
-      color: #94a3b8;
+      color: var(--muted);
       z-index: 2;
     }
 
@@ -387,28 +459,28 @@
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .group-letter {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       font-size: 11px;
       font-weight: 800;
-      background: var(--primary);
-      color: #fff;
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .parallel-badge {
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--info);
-      background: var(--info-soft);
-      border: 1px solid var(--info-border);
-      padding: 1px 7px;
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -436,7 +508,7 @@
     }
 
     .route-node:hover {
-      border-color: var(--primary-border);
+      border-color: var(--cyan);
       background: var(--surface-tinted);
       transform: translateY(-1px);
       box-shadow: var(--shadow-xs);
@@ -461,14 +533,14 @@
       flex-shrink: 0;
     }
 
-    .bar-client { background: #d97706; }
-    .bar-ours { background: #4f46e5; }
-    .bar-cloud { background: #0284c7; }
+    .bar-client { background: var(--danger); }
+    .bar-ours { background: var(--navy); }
+    .bar-cloud { background: var(--cyan); }
 
     .route-node-no {
       font-size: 11px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--cyan-text);
       line-height: 1.2;
     }
 
@@ -504,7 +576,7 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--line);
@@ -520,31 +592,9 @@
 
     .control-label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-right: 4px;
-    }
-
-    .role-chip {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .role-chip:hover {
-      background: var(--surface-subtle);
-      color: var(--primary);
-    }
-
-    .role-chip.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
     }
 
     .bar-right {
@@ -554,35 +604,21 @@
       margin-left: auto;
     }
 
-    .role-summary {
-      font-size: 12px;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .role-summary.visible {
-      display: inline-flex;
-    }
-
     .tool-btn {
       border: 1px solid var(--line);
       background: var(--surface-subtle);
-      color: var(--text-secondary);
+      color: var(--navy);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
       transition: all 0.15s ease;
     }
 
     .tool-btn:hover {
-      border-color: var(--primary-border);
-      color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--cyan);
+      color: var(--cyan-text);
+      background: var(--cyan-soft);
     }
 
     /* ===== Phase Sections ===== */
@@ -604,13 +640,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--primary);
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      padding: 4px 10px;
-      border-radius: 8px;
+      color: #ffffff;
+      background: var(--navy);
+      padding: 4px 11px;
+      border-radius: 999px;
       letter-spacing: 0.04em;
     }
 
@@ -642,7 +677,7 @@
     }
 
     .exec-step {
-      scroll-margin-top: 84px;
+      scroll-margin-top: 86px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -652,17 +687,17 @@
     }
 
     .exec-step[open] {
-      border-color: var(--primary-border);
+      border-color: var(--cyan-border);
       box-shadow: var(--shadow-md);
     }
 
     .exec-step.role-lead {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.14), var(--shadow-sm);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 181, 200, 0.2), var(--shadow-sm);
     }
 
     .exec-step.role-collab {
-      border-color: #93c5fd;
+      border-color: var(--cyan-border);
     }
 
     .exec-step.role-dim {
@@ -678,8 +713,8 @@
     }
 
     @keyframes focusPulse {
-      0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
-      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.12); }
+      0% { box-shadow: 0 0 0 0 rgba(0, 181, 200, 0.42); }
+      50% { box-shadow: 0 0 0 7px rgba(0, 181, 200, 0.16); }
       100% { box-shadow: var(--shadow-md); }
     }
 
@@ -695,11 +730,11 @@
     }
 
     .exec-step summary:hover {
-      background: #fafbff;
+      background: var(--surface-subtle);
     }
 
     .exec-step[open] summary {
-      background: linear-gradient(180deg, #fafbff 0%, #ffffff 100%);
+      background: linear-gradient(180deg, #effafc 0%, #ffffff 100%);
       border-bottom: 1px solid var(--line-soft);
     }
 
@@ -708,23 +743,23 @@
     }
 
     .step-num {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 13px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(79, 70, 229, 0.12);
+      letter-spacing: 0.02em;
+      transition: background 0.18s ease, box-shadow 0.18s ease;
     }
 
     .exec-step[open] .step-num {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 0 6px rgba(0, 181, 200, 0.2);
     }
 
     .step-head-main {
@@ -750,21 +785,21 @@
       display: none;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
     .exec-step.role-lead .role-flag.lead-flag {
       display: inline-flex;
-      background: var(--primary);
-      color: #fff;
+      background: var(--cyan);
+      color: #ffffff;
     }
 
     .exec-step.role-collab .role-flag.collab-flag {
       display: inline-flex;
-      background: var(--info-soft);
-      color: var(--info);
-      border: 1px solid var(--info-border);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
     }
 
     .step-desc {
@@ -785,59 +820,59 @@
       align-items: center;
       gap: 5px;
       font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
       border: 1px solid transparent;
     }
 
     .tag-owner {
-      background: var(--primary-soft);
-      color: #3730a3;
-      border-color: rgba(79, 70, 229, 0.14);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
     .tag-place-client {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border-color: var(--warning-border);
+      background: var(--danger-soft);
+      color: var(--danger-deep);
+      border-color: var(--danger-border);
     }
 
     .tag-place-ours {
-      background: #f1f5f9;
-      color: var(--text-secondary);
+      background: #edf3f7;
+      color: var(--navy);
       border-color: var(--line);
     }
 
     .tag-place-cloud {
-      background: var(--info-soft);
-      color: var(--info);
-      border-color: var(--info-border);
+      background: var(--surface-tinted);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
     .tag-output {
       background: var(--success-soft);
-      color: #065f46;
+      color: var(--success);
       border-color: var(--success-border);
     }
 
     .chevron {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       color: var(--muted);
       background: var(--surface-subtle);
-      border: 1px solid var(--line-soft);
+      border: 1px solid var(--line);
       transition: transform 0.2s ease, background 0.16s ease, color 0.16s ease;
     }
 
     .exec-step[open] .chevron {
       transform: rotate(180deg);
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: var(--primary-border);
+      background: var(--cyan-soft);
+      color: var(--cyan-text);
+      border-color: var(--cyan-border);
     }
 
     /* ===== Step Body: Clean 2-Column Split ===== */
@@ -868,16 +903,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 7px 8px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: var(--info-soft);
-      border: 1px solid var(--info-border);
+      background: var(--surface-tinted);
+      border: 1px solid var(--cyan-border);
     }
 
     .csc-strip-label {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--info);
+      color: var(--cyan-text);
       margin-right: 2px;
     }
 
@@ -885,42 +920,42 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
-      border-radius: 7px;
+      padding: 3px 10px;
+      border-radius: 8px;
       background: var(--surface);
-      border: 1px solid #bae6fd;
+      border: 1px solid var(--cyan-border);
       font-size: 12px;
       font-weight: 600;
-      color: #0c4a6e;
+      color: var(--navy);
     }
 
     .csc-pill small {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11px;
       font-weight: 500;
-      color: #64748b;
+      color: var(--muted);
     }
 
     .csc-gap-note {
       width: 100%;
-      margin-top: 2px;
+      margin-top: 3px;
       font-size: 12px;
-      color: #92400e;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 7px;
-      padding: 6px 10px;
+      color: var(--warning);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 7px 10px;
       line-height: 1.55;
     }
 
     .csc-gap-note strong {
-      color: #78350f;
+      color: #8c4f08;
     }
 
     .sub-title {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--navy);
       letter-spacing: 0.02em;
       display: flex;
       align-items: center;
@@ -930,10 +965,10 @@
 
     .sub-title::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--cyan);
     }
 
     /* Numbered Timeline Flow */
@@ -978,8 +1013,8 @@
       display: grid;
       place-items: center;
       background: var(--surface);
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
+      border: 1.5px solid var(--cyan);
+      color: var(--navy);
       font-size: 11.5px;
       font-weight: 800;
     }
@@ -1014,17 +1049,17 @@
       margin-bottom: 3px;
     }
 
-    .branch-green { border-left-color: var(--success); background: #f4fdf9; }
-    .branch-green strong { color: #065f46; }
+    .branch-green { border-left-color: var(--success); background: var(--success-soft); }
+    .branch-green strong { color: #09594d; }
 
-    .branch-orange { border-left-color: #d97706; background: #fffcf2; }
-    .branch-orange strong { color: #92400e; }
+    .branch-orange { border-left-color: #d4831a; background: var(--warning-soft); }
+    .branch-orange strong { color: var(--warning); }
 
-    .branch-red { border-left-color: var(--danger); background: #fff5f7; }
-    .branch-red strong { color: #9f1239; }
+    .branch-red { border-left-color: var(--danger); background: var(--danger-soft); }
+    .branch-red strong { color: var(--danger-deep); }
 
-    .branch-blue { border-left-color: var(--primary); background: #f6f7ff; }
-    .branch-blue strong { color: #3730a3; }
+    .branch-blue { border-left-color: var(--cyan); background: var(--surface-tinted); }
+    .branch-blue strong { color: var(--navy); }
 
     /* Side Panel Sections */
     .side-section + .side-section {
@@ -1101,7 +1136,7 @@
       position: absolute;
       left: 0;
       top: 0;
-      color: var(--success);
+      color: var(--cyan-text);
       font-weight: 800;
     }
 
@@ -1120,7 +1155,7 @@
     .step-redline-label {
       font-size: 12px;
       font-weight: 800;
-      color: var(--danger);
+      color: var(--danger-deep);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -1130,7 +1165,7 @@
       flex-wrap: wrap;
       gap: 6px 18px;
       font-size: 12.5px;
-      color: #881337;
+      color: var(--danger-deep);
     }
 
     .step-redline-items span {
@@ -1146,28 +1181,36 @@
       font-weight: 800;
     }
 
-    /* ===== Exit Gate ===== */
+    /* ===== Exit Gate (Ocean-Teal Gradient Anchor Block) ===== */
     .exit-gate {
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
-      border: 1px solid var(--success-border);
+      background:
+        radial-gradient(460px 280px at 90% 10%, rgba(25, 211, 226, 0.24), transparent 64%),
+        linear-gradient(132deg, #062134 0%, #093a52 56%, #0d5e76 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-xl);
-      padding: 24px 28px;
+      box-shadow: 0 16px 36px rgba(6, 33, 52, 0.18);
+      padding: 28px 32px;
       display: grid;
       grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.6fr);
       gap: 24px;
       align-items: center;
+      color: #e4f4f8;
     }
 
     .exit-gate h2 {
       margin: 0 0 6px;
       font-size: 18px;
-      color: #064e3b;
+      color: #ffffff;
     }
 
     .exit-gate p {
       margin: 0;
       font-size: 13px;
-      color: #335c50;
+      color: #b7d7e3;
+    }
+
+    .exit-gate p strong {
+      color: var(--cyan-bright);
     }
 
     .gate-grid {
@@ -1182,23 +1225,23 @@
       padding-left: 20px;
       font-size: 13px;
       font-weight: 500;
-      color: #0f3d2e;
+      color: #e4f4f8;
     }
 
     .gate-item::before {
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--success);
+      color: var(--cyan-bright);
       font-weight: 800;
     }
 
     .next-stage-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1206,9 +1249,9 @@
     }
 
     .next-stage-card:hover {
-      border-color: var(--primary-border);
+      border-color: var(--cyan-bright);
       transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 12px 28px rgba(4, 24, 38, 0.3);
     }
 
     .next-stage-card small {
@@ -1219,7 +1262,7 @@
 
     .next-stage-card strong {
       font-size: 16px;
-      color: var(--primary);
+      color: var(--cyan-text);
     }
 
     .next-stage-card span {
@@ -1227,17 +1270,10 @@
       color: var(--text-secondary);
     }
 
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 6px;
-    }
-
     /* ===== Responsive ===== */
     @media (max-width: 1080px) {
       .route-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(var(--route-tablet-cols, 1), minmax(0, 1fr));
       }
       .route-col:not(:last-child)::after {
         display: none;
@@ -1277,8 +1313,9 @@
         padding: 18px 16px 40px;
       }
       .stage-header {
-        padding: 22px 20px;
+        padding: 24px 20px;
       }
+      .route-grid,
       .branch-grid,
       .io-grid,
       .gate-grid {
@@ -1320,9 +1357,29 @@
         padding: 0;
       }
       .stage-header,
-      .blueprint,
-      .exec-step,
       .exit-gate {
+        background: #f7fbfc !important;
+        color: #092030 !important;
+        border: 1px solid #d8e5ec !important;
+        box-shadow: none !important;
+      }
+      .stage-header h1,
+      .stage-header .lead,
+      .stage-header .lead strong,
+      .stage-version,
+      .meta-chip,
+      .exit-gate h2,
+      .exit-gate p,
+      .gate-item {
+        color: #092030 !important;
+      }
+      .hero-accent,
+      .meta-chip strong,
+      .exit-gate p strong {
+        color: #008291 !important;
+      }
+      .blueprint,
+      .exec-step {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -1332,6 +1389,11 @@
       .exec-step:not([open]) .exec-body {
         display: grid !important;
       }
+    }
+
+    :root {
+      --route-grid-cols: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+      --route-tablet-cols: 1;
     }
   </style>
 </head>
@@ -1366,7 +1428,7 @@
           <span class="stage-tag">STAGE 03 · 改进</span>
           <span class="stage-version">聚焦客户侧安全架构与防线建设 · 对照 CSC v1.2</span>
         </div>
-        <h1>基于诊断证据，推动客户落地网络、暴露面与防护体系改进</h1>
+        <h1>基于诊断证据，推动客户落地<span class="hero-accent">网络、暴露面与防护体系</span>改进</h1>
         <p class="lead">
           紧扣 <strong>STAGE 02 诊断</strong> 在 <strong>CSC（企业安全中心）</strong> 暴露出的真实安全问题，推动客户围绕 <strong>暴露面治理、网络区域划分、安全组最小权限建设、安全防护产品补齐（WAF / 主机安全 / 云防火墙 / 堡垒机等）</strong> 四大核心方向落地实质性安全建设，并在 CSC 中逐项复测确认风险收敛。
         </p>
@@ -1380,7 +1442,7 @@
       </div>
     </section>
 
-    <!-- 2. Execution Blueprint (3-Group Route Map) -->
+    <!-- 2. Execution Blueprint -->
     <section class="blueprint">
       <div class="blueprint-head">
         <div>
@@ -1405,7 +1467,7 @@
             <a class="route-node" href="#step-03-01" data-jump="step-03-01">
               <div class="route-node-left">
                 <span class="place-bar bar-client"></span>
-                <div style="min-width:0">
+                <div>
                   <div class="route-node-no">03-01</div>
                   <div class="route-node-name">改进方案与采购建议确认</div>
                   <div class="route-node-sub">诊断转化 / 零预算配置项 vs 产品选型 / 窗口与回滚</div>
@@ -1426,7 +1488,7 @@
             <a class="route-node" href="#step-03-02" data-jump="step-03-02">
               <div class="route-node-left">
                 <span class="place-bar bar-ours"></span>
-                <div style="min-width:0">
+                <div>
                   <div class="route-node-no">03-02</div>
                   <div class="route-node-name">暴露面治理与高危脆弱性收敛</div>
                   <div class="route-node-sub">公网 IP 收口 / 数据库与管理端口断公网 / 高危组件修复</div>
@@ -1434,11 +1496,10 @@
               </div>
               <span class="route-node-owner">安全运营</span>
             </a>
-
             <a class="route-node" href="#step-03-03" data-jump="step-03-03">
               <div class="route-node-left">
                 <span class="place-bar bar-ours"></span>
-                <div style="min-width:0">
+                <div>
                   <div class="route-node-no">03-03</div>
                   <div class="route-node-name">网络区域划分与安全组建设</div>
                   <div class="route-node-sub">VPC 分域隔离 / 清 0.0.0.0/0 / 东西向最小权限与出口管控</div>
@@ -1446,11 +1507,10 @@
               </div>
               <span class="route-node-owner">安全运营</span>
             </a>
-
             <a class="route-node" href="#step-03-04" data-jump="step-03-04">
               <div class="route-node-left">
                 <span class="place-bar bar-client"></span>
-                <div style="min-width:0">
+                <div>
                   <div class="route-node-no">03-04</div>
                   <div class="route-node-name">安全防护产品补齐与策略上线</div>
                   <div class="route-node-sub">WAF / 主机安全 / 云防火墙 / 堡垒机选型、切拦截与纳管</div>
@@ -1471,7 +1531,7 @@
             <a class="route-node" href="#step-03-05" data-jump="step-03-05">
               <div class="route-node-left">
                 <span class="place-bar bar-cloud"></span>
-                <div style="min-width:0">
+                <div>
                   <div class="route-node-no">03-05</div>
                   <div class="route-node-name">改进复测与风险收敛确认</div>
                   <div class="route-node-sub">拓扑刷新 / 资产风险归零 / 阻断验证与残余风险移交</div>
@@ -1484,36 +1544,35 @@
       </div>
     </section>
 
-    <!-- 3. Role Filter & Toolbar -->
-    <div class="control-bar" aria-label="角色筛选与视图控制">
+    <!-- 3. Role Perspective Filter Bar -->
+    <div class="control-bar" aria-label="按角色视角筛选步骤">
       <div class="role-group">
-        <span class="control-label">按角色聚焦：</span>
-        <button type="button" class="role-chip active" data-role="all">全部角色</button>
-        <button type="button" class="role-chip" data-role="secops">安全运营</button>
-        <button type="button" class="role-chip" data-role="delivery">客户经理</button>
-        <button type="button" class="role-chip" data-role="implementation">实施工程师</button>
-        <button type="button" class="role-chip" data-role="rd">研发工程师</button>
-        <button type="button" class="role-chip" data-role="sre">平台运维</button>
+        <span class="control-label">按角色视角查看</span>
+        <button class="role-chip active" data-role="all">全部角色</button>
+        <button class="role-chip" data-role="secops">安全运营</button>
+        <button class="role-chip" data-role="delivery">客户经理</button>
+        <button class="role-chip" data-role="implementation">实施工程师</button>
+        <button class="role-chip" data-role="rd">研发工程师</button>
+        <button class="role-chip" data-role="sre">平台运维</button>
       </div>
       <div class="bar-right">
         <span class="role-summary" id="roleSummary"></span>
-        <button type="button" class="tool-btn" id="expandAll">全部展开</button>
-        <button type="button" class="tool-btn" id="collapseAll">全部收起</button>
+        <button class="tool-btn" id="expandAll">全部展开</button>
+        <button class="tool-btn" id="collapseAll">全部收起</button>
       </div>
     </div>
 
-    <!-- 4. Detailed Steps -->
-    <!-- GROUP A -->
+    <!-- ===== GROUP A: 方案与立项 ===== -->
     <section class="phase">
       <div class="phase-head">
         <span class="phase-badge">GROUP A</span>
         <h2>方案与立项</h2>
         <span class="phase-desc">把 CSC 诊断出的风险转化为客户看得懂、能审批、能分期落地的改进路线与防护产品建设建议</span>
-        <span class="phase-line"></span>
+        <div class="phase-line"></div>
       </div>
 
       <div class="steps">
-        <!-- STEP 03-01 -->
+        <!-- 03-01 -->
         <details class="exec-step" id="step-03-01" data-lead="delivery" data-collab="secops implementation" open>
           <summary>
             <div class="step-num">03-01</div>
@@ -1530,7 +1589,9 @@
                 <span class="meta-tag tag-output">产出：《客户安全改进方案与采购建议》</span>
               </div>
             </div>
-            <div class="chevron" aria-hidden="true">⌄</div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
           </summary>
 
           <div class="exec-body">
@@ -1636,17 +1697,17 @@
       </div>
     </section>
 
-    <!-- GROUP B -->
+    <!-- ===== GROUP B: 核心安全建设落地 ===== -->
     <section class="phase">
       <div class="phase-head">
         <span class="phase-badge">GROUP B</span>
         <h2>核心安全建设落地</h2>
         <span class="phase-desc">围绕暴露面治理、网络分域与安全组、安全防护产品建设三条主线并行推动客户落地收敛</span>
-        <span class="phase-line"></span>
+        <div class="phase-line"></div>
       </div>
 
       <div class="steps">
-        <!-- STEP 03-02 -->
+        <!-- 03-02 -->
         <details class="exec-step" id="step-03-02" data-lead="secops" data-collab="delivery">
           <summary>
             <div class="step-num">03-02</div>
@@ -1663,7 +1724,9 @@
                 <span class="meta-tag tag-output">产出：《公网暴露面收敛清单》与高危漏洞闭环记录</span>
               </div>
             </div>
-            <div class="chevron" aria-hidden="true">⌄</div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
           </summary>
 
           <div class="exec-body">
@@ -1767,7 +1830,7 @@
           </div>
         </details>
 
-        <!-- STEP 03-03 -->
+        <!-- 03-03 -->
         <details class="exec-step" id="step-03-03" data-lead="secops" data-collab="implementation delivery">
           <summary>
             <div class="step-num">03-03</div>
@@ -1784,7 +1847,9 @@
                 <span class="meta-tag tag-output">产出：《网络分域与安全组基线规范》与落地矩阵</span>
               </div>
             </div>
-            <div class="chevron" aria-hidden="true">⌄</div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
           </summary>
 
           <div class="exec-body">
@@ -1805,10 +1870,7 @@
                 <ol class="flow-list">
                   <li><strong>盘点网络拓扑与域间混布现状：</strong>在 CSC <code>资产拓扑</code>、<code>网段</code> 与 <code>业务</code> 视图中，核查生产与开发/测试是否混在同网段、对外 Web 服务器与核心数据库是否扁平互通、是否存在多台不同角色主机共用同一宽松安全组的问题。</li>
                   <li><strong>输出网络区域划分方案：</strong>协助客户按业务安全等级规划清晰的分域结构——<strong>公网接入区（DMZ/LB）</strong>、<strong>业务应用区</strong>、<strong>核心数据区（DB/缓存/对象存储）</strong>、<strong>运维管理区（堡垒机/跳板机）</strong>与<strong>开发测试隔离区</strong>；明确区域间访问矩阵（严禁测试区直连生产数据区，严禁公网直达数据区）。</li>
-                  <li><strong>按角色重构最小权限安全组：</strong>
-                    ① 彻底清理入方向 <code>0.0.0.0/0</code> 全端口放通与“默认允许同 VPC 全互通”的粗放规则；
-                    ② 按资产角色新建标准化安全组（如 Web 组、App 组、DB 组、Jumpbox 组），做到“一个角色对应清晰规则集”；
-                    ③ 东西向采用<strong>“引用源安全组 + 仅放行业务必需端口”</strong>（如 DB 组仅允许来自 App 组的 3306/6379，SSH/RDP 仅允许来自运维管理组），阻断单点失陷后横向渗透。</li>
+                  <li><strong>按角色重构最小权限安全组：</strong> ① 彻底清理入方向 <code>0.0.0.0/0</code> 全端口放通与“默认允许同 VPC 全互通”的粗放规则； ② 按资产角色新建标准化安全组（如 Web 组、App 组、DB 组、Jumpbox 组），做到“一个角色对应清晰规则集”； ③ 东西向采用<strong>“引用源安全组 + 仅放行业务必需端口”</strong>（如 DB 组仅允许来自 App 组的 3306/6379，SSH/RDP 仅允许来自运维管理组），阻断单点失陷后横向渗透。</li>
                   <li><strong>收紧出向访问控制（Egress）：</strong>对照 CSC <code>资产风险</code> 中的 <code>出口风险</code>，推动客户取消核心业务主机与数据库服务器的无限制主动访问公网能力；业务确需外联第三方 API 或软件源的，统一经 NAT 网关/出向代理白名单放行，切断反弹 Shell 与数据外泄链路。</li>
                   <li><strong>先梳理调用、再灰度切换：</strong>对调用关系不清的存量业务，先开启 VPC 流日志或借助业务监控梳理真实端口访问关系；采用<strong>“新建规范安全组 → 先绑定测试/单台灰度实例观察 → 确认业务零阻断 → 分批替换生产实例”</strong>的方式平滑落地，保留旧安全组用于秒级回滚。</li>
                 </ol>
@@ -1891,7 +1953,7 @@
           </div>
         </details>
 
-        <!-- STEP 03-04 -->
+        <!-- 03-04 -->
         <details class="exec-step" id="step-03-04" data-lead="delivery" data-collab="secops implementation rd">
           <summary>
             <div class="step-num">03-04</div>
@@ -1908,7 +1970,9 @@
                 <span class="meta-tag tag-output">产出：新防线切拦截上线 + CSC 纳管闭环</span>
               </div>
             </div>
-            <div class="chevron" aria-hidden="true">⌄</div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
           </summary>
 
           <div class="exec-body">
@@ -1928,11 +1992,7 @@
               <div>
                 <h4 class="sub-title">标准执行步骤</h4>
                 <ol class="flow-list">
-                  <li><strong>按风险缺口精准匹配防护产品：</strong>对照 CSC <code>资产风险</code>（筛选 <code>防护缺口</code>）与 <code>安全全景</code> 底部防护能力卡片，向客户明确每类风险对应的防线补齐目标：
-                    ① <strong>公网 Web / API 业务无应用层防护</strong> → 推动开通/采购 <strong>WAF（云 WAF / 独立 WAF）</strong>，覆盖注入、XSS、WebShell 上传、CC 攻击与漏洞虚拟补丁；
-                    ② <strong>核心服务器缺少主机侧入侵与防勒索能力</strong> → 推动开通/采购 <strong>主机安全（如云主机安全 CWP/SAS 或 EDR）</strong>，补齐防暴力破解、木马查杀、反弹 Shell 阻断与基线合规核查；
-                    ③ <strong>多公网入口/跨 VPC 缺乏统一边界与东西向防护</strong> → 推动开通/采购 <strong>云防火墙 / 下一代防火墙（NGFW）</strong>，落地南北向与东西向 IPS 入侵防御与外联威胁阻断；
-                    ④ <strong>运维登录分散、共享账号无审计</strong> → 推动开通/采购 <strong>堡垒机 / 零信任访问（ZTNA）</strong>，收口所有主机运维入口并留存操作录像审计。</li>
+                  <li><strong>按风险缺口精准匹配防护产品：</strong>对照 CSC <code>资产风险</code>（筛选 <code>防护缺口</code>）与 <code>安全全景</code> 底部防护能力卡片，向客户明确每类风险对应的防线补齐目标： ① <strong>公网 Web / API 业务无应用层防护</strong> → 推动开通/采购 <strong>WAF（云 WAF / 独立 WAF）</strong>，覆盖注入、XSS、WebShell 上传、CC 攻击与漏洞虚拟补丁； ② <strong>核心服务器缺少主机侧入侵与防勒索能力</strong> → 推动开通/采购 <strong>主机安全（如云主机安全 CWP/SAS 或 EDR）</strong>，补齐防暴力破解、木马查杀、反弹 Shell 阻断与基线合规核查； ③ <strong>多公网入口/跨 VPC 缺乏统一边界与东西向防护</strong> → 推动开通/采购 <strong>云防火墙 / 下一代防火墙（NGFW）</strong>，落地南北向与东西向 IPS 入侵防御与外联威胁阻断； ④ <strong>运维登录分散、共享账号无审计</strong> → 推动开通/采购 <strong>堡垒机 / 零信任访问（ZTNA）</strong>，收口所有主机运维入口并留存操作录像审计。</li>
                   <li><strong>协助立项选型与接入兼容性前置评估：</strong>客户经理联合安全运营提供选型对比（优先覆盖核心业务/高危资产的最小有效规格，区分云原生即开即用与第三方独立设备）；若客户拟采购非云第三方安全设备，实施与研发提前核查日志外发能力及 <code>wparse</code> 规则适配周期，避免采购后难以纳管。</li>
                   <li><strong>协助部署开通与先观察后拦截上线：</strong>产品开通/部署完成后，协助客户完成核心域名/主机纳管与默认基线策略配置；新防护策略严格遵循<strong>“先观察/告警模式运行 3～7 天 → 排查业务误拦并加白 → 分批切换至阻断/拦截模式”</strong>，严禁全量直接强拦截。</li>
                   <li><strong>将新购防护产品纳入 CSC 统一监测：</strong>实施工程师与安全运营推动配置新产品的日志外发或云日志接口接入平台，在 CSC <code>数据管理</code> 完成数据源补登，在 <code>安全设备</code> 完善台账，在 <code>安全监控</code> 与 <code>日志中心</code>（<code>/logs</code>）核实拦截告警真实入库，形成“防护拦截 + 平台运营”闭环。</li>
@@ -2018,17 +2078,17 @@
       </div>
     </section>
 
-    <!-- GROUP C -->
+    <!-- ===== GROUP C: 复测与闭环 ===== -->
     <section class="phase">
       <div class="phase-head">
         <span class="phase-badge">GROUP C</span>
         <h2>复测与闭环</h2>
         <span class="phase-desc">依托 CSC 实景刷新与对比验证暴露面、安全组、防护生效和致命组合断链，内部闭环并向客户周知后转入持续运营</span>
-        <span class="phase-line"></span>
+        <div class="phase-line"></div>
       </div>
 
       <div class="steps">
-        <!-- STEP 03-05 -->
+        <!-- 03-05 -->
         <details class="exec-step" id="step-03-05" data-lead="secops" data-collab="delivery implementation">
           <summary>
             <div class="step-num">03-05</div>
@@ -2045,7 +2105,9 @@
                 <span class="meta-tag tag-output">产出：《阶段安全改进复测小结》与残余风险移交清单</span>
               </div>
             </div>
-            <div class="chevron" aria-hidden="true">⌄</div>
+            <div class="chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
           </summary>
 
           <div class="exec-body">
@@ -2153,7 +2215,7 @@
       </div>
     </section>
 
-    <!-- 5. Stage Exit Gate -->
+    <!-- Stage Exit Gate -->
     <section class="exit-gate">
       <div>
         <h2>阶段出口门禁（Exit Gate）</h2>
@@ -2226,20 +2288,38 @@
       chip.addEventListener('click', () => applyRoleFilter(chip.dataset.role));
     });
 
+    function focusStepById(targetId, smooth = true) {
+      if (!targetId) return false;
+      const target = document.getElementById(targetId);
+      if (!target || !target.classList.contains('exec-step')) return false;
+      target.open = true;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      target.classList.remove('pulse');
+      void target.offsetWidth;
+      target.classList.add('pulse');
+      return true;
+    }
+
     // Blueprint route node click -> expand target step & subtle focus pulse
     document.querySelectorAll('[data-jump]').forEach(link => {
       link.addEventListener('click', (e) => {
         const targetId = link.dataset.jump;
-        const target = document.getElementById(targetId);
-        if (!target) return;
-        e.preventDefault();
-        target.open = true;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        target.classList.remove('pulse');
-        void target.offsetWidth;
-        target.classList.add('pulse');
+        if (focusStepById(targetId, true)) {
+          e.preventDefault();
+          history.replaceState(null, '', `#${targetId}`);
+        }
       });
     });
+
+    // Deep-link from index.html (#step-XX-YY) -> auto-expand & highlight
+    function handleHashTarget(smooth = false) {
+      const id = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (id) focusStepById(id, smooth);
+    }
+    window.addEventListener('hashchange', () => handleHashTarget(true));
+    if (window.location.hash) {
+      requestAnimationFrame(() => handleHashTarget(false));
+    }
 
     document.getElementById('expandAll').addEventListener('click', () => {
       stepCards.forEach(s => { s.open = true; });

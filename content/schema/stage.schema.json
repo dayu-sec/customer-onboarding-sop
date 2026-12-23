@@ -1,0 +1,567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./stage.schema.json",
+  "title": "金刚云客户接入 SOP 阶段内容文件",
+  "description": "定义单个阶段（stage-01 ～ stage-05）在总览页的摘要以及本阶段详情页的全部文案与步骤数据。行内格式支持：**加粗**、`代码/路径`、==标题高亮==，请勿直接写 HTML 标签。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "name",
+    "nav_label",
+    "page_title",
+    "overview",
+    "hero",
+    "blueprint",
+    "filter_roles",
+    "groups",
+    "steps",
+    "exit_gate",
+    "footer"
+  ],
+  "$defs": {
+    "roleId": {
+      "type": "string",
+      "enum": ["delivery", "architect", "implementation", "secops", "rd", "sre"],
+      "description": "内部协同角色 ID（须与 content/site.json 的 roles 保持一致）"
+    },
+    "placeType": {
+      "type": "string",
+      "enum": ["client", "ours", "cloud"],
+      "description": "执行面/地点色标：client（红色，客户侧/现场）、ours（深海军蓝，我方研发/研判）、cloud（海洋青，金刚云/CSC 平台）"
+    },
+    "branchTone": {
+      "type": "string",
+      "enum": ["green", "orange", "red", "blue"],
+      "description": "分支卡片语义色：green（正常过关）、orange（提醒/需调整）、red（阻断/高危）、blue（特殊分支/说明）"
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema 路径（用于编辑器自动校验与提示）"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9]{2}$",
+      "description": "两位阶段编号，如 01、02"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^stage-[0-9]{2}$",
+      "description": "阶段文件名标识，如 stage-01（生成 docs/stage-01.html）"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "阶段简称，如 部署、诊断、改进、持续运营、结束"
+    },
+    "nav_label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "顶部导航菜单显示文案，如 01 部署"
+    },
+    "page_title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "浏览器标签页标题（<title>）"
+    },
+    "overview": {
+      "type": "object",
+      "description": "本阶段在总览页（docs/index.html）快捷导航卡片与阶段详情卡片中的展示文案",
+      "additionalProperties": false,
+      "required": [
+        "quick_desc",
+        "quick_cta",
+        "owner_summary",
+        "csc_aligned",
+        "detail_title",
+        "detail_desc",
+        "enter_label",
+        "deliverables_summary",
+        "exit_gate_summary"
+      ],
+      "properties": {
+        "quick_desc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页五阶段快捷卡片的一句话简介"
+        },
+        "quick_cta": {
+          "type": "string",
+          "minLength": 1,
+          "description": "快捷卡片底部引导文案，如 进入部署阶段"
+        },
+        "owner_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页阶段详情卡片的核心主责标签文案"
+        },
+        "csc_aligned": {
+          "type": "boolean",
+          "description": "是否在总览页显示“CSC 实操对照”青色胶囊"
+        },
+        "detail_title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页阶段详情卡片标题"
+        },
+        "detail_desc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页阶段详情卡片说明文字"
+        },
+        "enter_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页右上角进入按钮文案，如 进入 01 部署 →"
+        },
+        "deliverables_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页“核心交付物”摘要"
+        },
+        "exit_gate_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页“阶段出口门禁”摘要"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "description": "阶段详情页顶部 Hero 区域",
+      "additionalProperties": false,
+      "required": ["tag", "version", "title", "lead", "meta_chips"],
+      "properties": {
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "description": "阶段标识胶囊，如 STAGE 01 · 部署"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "版本或实操口径说明"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "阶段主标题，支持 ==高亮文字== 渲染青色强调"
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1,
+          "description": "阶段目标导语，支持 **加粗** 与 `代码`"
+        },
+        "meta_chips": {
+          "type": "array",
+          "description": "Hero 底部指标胶囊列表，支持 **加粗**",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "blueprint": {
+      "type": "object",
+      "description": "推进路线图（横向分组看板）配置与图例",
+      "additionalProperties": false,
+      "required": ["title", "desc", "grid_columns", "legend"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "路线图标题"
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "路线图操作说明"
+        },
+        "grid_columns": {
+          "type": "string",
+          "minLength": 1,
+          "description": "桌面端 CSS Grid 列宽定义（须使用 minmax(0, ...) 防溢出）"
+        },
+        "tablet_columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "平板断点（<=1080px）列数，默认为 1"
+        },
+        "legend": {
+          "type": "array",
+          "description": "右上角执行面/地点颜色图例",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "label"],
+            "properties": {
+              "type": { "$ref": "#/$defs/placeType" },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "图例文字"
+              }
+            }
+          }
+        }
+      }
+    },
+    "filter_roles": {
+      "type": "array",
+      "description": "本阶段角色筛选条展示的内部角色 ID 列表（不含客户侧）",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/roleId" }
+    },
+    "groups": {
+      "type": "array",
+      "description": "阶段内分组列表（决定路线图列与下方步骤分组章节）",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "desc"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "单字母分组编号，如 A、B、C、D"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "分组名称"
+          },
+          "desc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "分组一句话说明"
+          },
+          "badge": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可选：路线图列头右侧胶囊（如 可并行、日/周滚动、1 个月缓冲）"
+          },
+          "phase_badge": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可选：下方章节标题徽标（缺省自动生成 GROUP <id>）"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "description": "本阶段标准执行步骤列表",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "no",
+          "group",
+          "title",
+          "desc",
+          "lead",
+          "collab",
+          "place",
+          "output_tag",
+          "flow_title",
+          "flows",
+          "branch_title",
+          "branches",
+          "inputs",
+          "outputs",
+          "dod",
+          "redlines"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^step-[0-9]{2}-[0-9]{2}$",
+            "description": "步骤全局唯一锚点 ID，如 step-01-01"
+          },
+          "no": {
+            "type": "string",
+            "pattern": "^[0-9]{2}-[0-9]{2}$",
+            "description": "步骤编号，如 01-01"
+          },
+          "group": {
+            "type": "string",
+            "minLength": 1,
+            "description": "所属分组 ID，必须匹配 groups 中的某一项 id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "步骤完整标题"
+          },
+          "route_title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可选：路线图节点紧凑标题（缺省使用 title）"
+          },
+          "route_sub": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可选：路线图节点副标题（如涉及的 CSC 页面简称）"
+          },
+          "route_place_type": {
+            "$ref": "#/$defs/placeType",
+            "description": "可选：覆盖路线图节点左侧色条类型（缺省与 place.type 一致）"
+          },
+          "desc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "步骤摘要说明，显示在折叠卡片标题下方"
+          },
+          "lead": {
+            "$ref": "#/$defs/roleId",
+            "description": "主责内部角色 ID"
+          },
+          "collab": {
+            "type": "array",
+            "description": "协作内部角色 ID 列表（可为空数组）",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/roleId" }
+          },
+          "customer_role": {
+            "type": "string",
+            "minLength": 1,
+            "description": "可选：客户侧配合角色与职责说明（无客户配合时可省略）"
+          },
+          "extra_roles": {
+            "type": "array",
+            "description": "可选：附加角色行（如“审批”“知会”）",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "value"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "角色行标签，如 审批、知会"
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "对应角色说明"
+                }
+              }
+            }
+          },
+          "place": {
+            "type": "object",
+            "description": "步骤执行地点/执行面标签",
+            "additionalProperties": false,
+            "required": ["type", "label"],
+            "properties": {
+              "type": { "$ref": "#/$defs/placeType" },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "标签完整文字，如 地点：客户现场 或 执行面：CSC 安全智能"
+              }
+            }
+          },
+          "output_tag": {
+            "type": "string",
+            "minLength": 1,
+            "description": "卡片摘要行“产出：”右侧的核心交付物短名称"
+          },
+          "default_open": {
+            "type": "boolean",
+            "description": "页面首次打开时是否默认展开该步骤卡片（通常每阶段第 1 步为 true）"
+          },
+          "csc": {
+            "type": "object",
+            "description": "可选：企业安全中心（CSC）实操页面入口与能力边界提示",
+            "additionalProperties": false,
+            "required": ["label", "pages"],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "CSC 入口条前缀标签，如 CSC 核验入口"
+              },
+              "pages": {
+                "type": "array",
+                "description": "对应的 CSC 页面与路由列表",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "path"],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "菜单名称，如 监控中心 → 数据监控"
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "页面路由路径，如 /monitoring/data"
+                    }
+                  }
+                }
+              },
+              "gap_note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "可选：CSC 能力边界与协同说明，支持 **加粗** 与 `代码`"
+              }
+            }
+          },
+          "flow_title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "操作步骤小节标题，通常为“标准操作步骤”"
+          },
+          "flows": {
+            "type": "array",
+            "description": "按序号排列的具体操作步骤，支持 **加粗** 与 `代码`",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "branch_title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "分支卡片区域标题，如 常见场景分支、异常场景与处置分支"
+          },
+          "branches": {
+            "type": "array",
+            "description": "场景/异常处置分支卡片列表",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tone", "title", "detail"],
+              "properties": {
+                "tone": { "$ref": "#/$defs/branchTone" },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "分支卡片标题"
+                },
+                "detail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "分支处理说明，支持 **加粗** 与 `代码`"
+                }
+              }
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "description": "输入材料清单",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "description": "阶段产出清单",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "dod": {
+            "type": "array",
+            "description": "过关验收标准（Definition of Done）条目",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "redlines": {
+            "type": "array",
+            "description": "红线与避坑条目",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "exit_gate": {
+      "type": "object",
+      "description": "阶段底部出口门禁（Exit Gate）与下一阶段引导卡",
+      "additionalProperties": false,
+      "required": ["title", "desc", "items", "next"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "出口门禁区域标题"
+        },
+        "desc": {
+          "type": "string",
+          "minLength": 1,
+          "description": "出口门禁导语，支持 **加粗**"
+        },
+        "items": {
+          "type": "array",
+          "description": "出口门禁硬条件列表",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "next": {
+          "type": "object",
+          "description": "右侧下一阶段（或返回总览）跳转卡片",
+          "additionalProperties": false,
+          "required": ["href", "kicker", "title", "desc"],
+          "properties": {
+            "href": {
+              "type": "string",
+              "minLength": 1,
+              "description": "目标页面相对路径，如 stage-02.html 或 index.html"
+            },
+            "kicker": {
+              "type": "string",
+              "minLength": 1,
+              "description": "小字引导标签，如 下一阶段 · STAGE 02"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "卡片大标题，如 进入 02 诊断 →"
+            },
+            "desc": {
+              "type": "string",
+              "minLength": 1,
+              "description": "下一阶段目标简介"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "页面底部页脚文案"
+    }
+  }
+}

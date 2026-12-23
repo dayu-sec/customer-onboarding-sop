@@ -1,0 +1,71 @@
+{
+  "$schema": "./schema/site.schema.json",
+  "brand": {
+    "mark": "金",
+    "title": "金刚云 · 客户接入 SOP",
+    "subtitle": "Customer Onboarding Guide",
+    "print_label": "打印 / 导出 PDF",
+    "overview_nav_label": "总览"
+  },
+  "roles": {
+    "delivery": {
+      "name": "客户经理",
+      "short_name": "客户经理"
+    },
+    "architect": {
+      "name": "解决方案架构师",
+      "short_name": "架构师"
+    },
+    "implementation": {
+      "name": "实施工程师",
+      "short_name": "实施"
+    },
+    "secops": {
+      "name": "安全运营",
+      "short_name": "安全运营"
+    },
+    "rd": {
+      "name": "研发工程师",
+      "short_name": "研发"
+    },
+    "sre": {
+      "name": "平台运维",
+      "short_name": "平台运维"
+    }
+  },
+  "stages": [
+    "stage-01",
+    "stage-02",
+    "stage-03",
+    "stage-04",
+    "stage-05"
+  ],
+  "overview_page": {
+    "page_title": "总览 · 金刚云客户接入工作指导",
+    "hero": {
+      "tag": "FULL LIFECYCLE · 客户全生命周期指南",
+      "version": "标准执行指南 v1.0",
+      "title": "金刚云客户接入与==运营工作指导==",
+      "lead": "按“部署 → 诊断 → 改进 → 持续运营 → 结束”五个阶段统一团队执行标准。每个阶段均明确标准操作步骤、角色协同、输入产出、出口门禁及企业安全中心（CSC）对应页面与边界。",
+      "extra_meta_chips": [
+        "**CSC** 实操页面对照"
+      ]
+    },
+    "principles": {
+      "title": "全局执行原则",
+      "items": [
+        "我方主导推进、客户极简配合；各阶段验收与小结均由内部闭环并向客户书面周知，不要求繁琐双签。",
+        "严禁虚报未适配设备能力或将占位指标当作真实数据，所有交付口径须与真实样本及 CSC 所见一致。",
+        "涉及生产网络、安全组、防护切拦截或停采操作，必须遵循变更窗口、灰度验证与回滚预案。",
+        "任何阶段发现正在发生的入侵或失陷迹象，须立即应急通报并响应，严禁拖延至例行汇报。"
+      ]
+    },
+    "lifecycle": {
+      "title": "五阶段全流程导航",
+      "desc": "点击任意阶段卡片直接进入对应标准执行页面。",
+      "status_template": "全流程 {stage_count} 阶段已完备 · 共 {step_count} 步"
+    },
+    "filter_label": "按角色视角查看分工：",
+    "footer": "金刚云 · 客户接入标准执行指南 ｜ 全生命周期总览（v1.0）｜ 覆盖部署、诊断、改进、持续运营与结束 5 个阶段 28 个步骤"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./site.schema.json",
+  "title": "金刚云客户接入 SOP 站点全局配置",
+  "description": "定义顶部品牌导航、全站角色字典、阶段顺序以及总览页（docs/index.html）的共享文案。修改后请运行 python3 scripts/build.py 重新生成 docs/*.html。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["brand", "roles", "stages", "overview_page"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema 路径（用于编辑器自动校验与提示）"
+    },
+    "brand": {
+      "type": "object",
+      "description": "顶部导航栏品牌标识与公共按钮文案",
+      "additionalProperties": false,
+      "required": ["mark", "title", "subtitle", "print_label", "overview_nav_label"],
+      "properties": {
+        "mark": {
+          "type": "string",
+          "minLength": 1,
+          "description": "左上角徽标单字或短标识（如“金”）"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "导航栏主标题"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "导航栏副标题（英文或补充说明）"
+        },
+        "print_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "右上角打印 / 导出 PDF 按钮文案"
+        },
+        "overview_nav_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "顶部菜单“总览”入口文案"
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "description": "内部协同角色字典（键为英文角色 ID，供各阶段 lead / collab / filter_roles 引用）",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "short_name"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "角色全称（用于筛选按钮、主责/协作详情）"
+          },
+          "short_name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "角色简称（用于总览步骤卡片与路线图紧凑标签）"
+          }
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "description": "阶段文件 slug 有序列表（对应 content/<slug>.json 与 docs/<slug>.html）",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^stage-[0-9]{2}$"
+      }
+    },
+    "overview_page": {
+      "type": "object",
+      "description": "总览页（docs/index.html）专属文案；阶段数、总步骤数、角色数及 28 个步骤目录由各阶段 JSON 自动汇总",
+      "additionalProperties": false,
+      "required": ["page_title", "hero", "principles", "lifecycle", "filter_label", "footer"],
+      "properties": {
+        "page_title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "浏览器标签页标题（<title>）"
+        },
+        "hero": {
+          "type": "object",
+          "description": "总览页顶部 Hero 区域",
+          "additionalProperties": false,
+          "required": ["tag", "version", "title", "lead"],
+          "properties": {
+            "tag": {
+              "type": "string",
+              "minLength": 1,
+              "description": "左上角阶段/文档分类胶囊标签"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "description": "版本号或说明文字"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "主标题，支持用 ==高亮文字== 标记青色强调词"
+            },
+            "lead": {
+              "type": "string",
+              "minLength": 1,
+              "description": "导语段落，支持 **加粗** 与 `代码`"
+            },
+            "extra_meta_chips": {
+              "type": "array",
+              "description": "追加在自动生成的“X 个核心阶段 / Y 个标准步骤 / Z 类内部角色协同”之后的补充指标胶囊",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "principles": {
+          "type": "object",
+          "description": "Hero 右侧“全局执行原则”卡片",
+          "additionalProperties": false,
+          "required": ["title", "items"],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "卡片标题"
+            },
+            "items": {
+              "type": "array",
+              "description": "全局执行原则条目列表，支持 **加粗** 与 `代码`",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "description": "五阶段全流程导航面板标题与状态文案",
+          "additionalProperties": false,
+          "required": ["title", "desc", "status_template"],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "面板标题"
+            },
+            "desc": {
+              "type": "string",
+              "minLength": 1,
+              "description": "面板副标题说明"
+            },
+            "status_template": {
+              "type": "string",
+              "minLength": 1,
+              "description": "右上角状态胶囊模板，支持 {stage_count} 与 {step_count} 占位符"
+            }
+          }
+        },
+        "filter_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页角色筛选条前缀文字"
+        },
+        "footer": {
+          "type": "string",
+          "minLength": 1,
+          "description": "总览页页脚文案（支持 {stage_count} 与 {step_count} 占位符）"
+        }
+      }
+    }
+  }
+}
